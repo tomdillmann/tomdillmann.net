@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tom Dillmann — Trophies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a08;--ink:#f2f2ee;--mute:#9a9a94;--y:#ffd200;--card:rgba(14,14,15,.82)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow:hidden}
+canvas{display:block;touch-action:none}
+#c{position:fixed;inset:0}
+header{position:fixed;top:0;left:0;right:0;padding:18px clamp(16px,3vw,32px);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+h1{margin:0;font:800 clamp(30px,4.6vw,48px)/1.02 "Barlow Condensed",sans-serif;letter-spacing:.2px}
+h1 span{display:block;font-weight:500;font-size:.42em;color:var(--mute);margin-top:6px;letter-spacing:.3px}
+h1 i{display:block;width:44px;height:4px;background:var(--y);margin:10px 0 0}
+header .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto}
+button{font:600 15px Barlow,sans-serif;color:var(--ink);background:rgba(24,24,26,.8);border:1px solid #333;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;backdrop-filter:blur(6px)}
+button:hover{border-color:var(--y)}
+button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+button.on{background:var(--y);color:#111;border-color:var(--y)}
+nav{position:fixed;left:0;right:0;bottom:0;padding:12px clamp(16px,3vw,32px) 16px;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}
+nav button{flex:none;scroll-snap-align:start;font-size:14px;padding:0 14px}
+nav button b{color:var(--y);font-weight:700;margin-left:6px}nav button.on b{color:#111}
+#card{position:fixed;right:clamp(16px,3vw,32px);top:50%;transform:translate(0,-50%);width:min(340px,calc(100vw - 32px));background:var(--card);border:1px solid #2a2a2a;border-left:4px solid var(--y);border-radius:10px;padding:20px 22px;backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
+#card.show{opacity:1;pointer-events:auto}
+#card h2{margin:0 0 2px;font:700 30px/1.05 "Barlow Condensed",sans-serif}
+#card .yr{font:800 46px/1 "Barlow Condensed",sans-serif;color:var(--y)}
+#card p{margin:8px 0 0;color:#cfcfca;font:600 20px/1.2 Barlow,sans-serif}
+#card .row{display:flex;gap:8px;margin-top:16px}
+#hint{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);color:var(--mute);font-size:14px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+#tip{position:fixed;pointer-events:none;background:#111;border:1px solid #333;color:var(--ink);font:600 13px Barlow,sans-serif;padding:5px 10px;border-radius:6px;opacity:0;transform:translate(-50%,-140%);white-space:nowrap}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);transition:opacity .8s;font:600 16px Barlow,sans-serif;color:var(--mute)}
+#load b{display:block;width:180px;height:3px;background:#222;margin-top:12px;overflow:hidden;border-radius:2px}
+#load b::after{content:"";display:block;height:100%;width:40%;background:var(--y);animation:ld 1.1s infinite ease-in-out}
+@keyframes ld{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+#note{position:fixed;right:clamp(16px,3vw,32px);bottom:76px;font-size:13px;color:#77776f;max-width:300px;text-align:right;pointer-events:none}
+@media(max-width:700px){#card{top:auto;bottom:76px;transform:none;right:16px}#note{display:none}#hint{bottom:78px}}
+@media(prefers-reduced-motion:reduce){#load b::after{animation:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>.sitebar a{color:#F2F2F0;text-decoration:none}.sitebar a:hover{color:#FFE14D}.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+body>header{top:76px!important}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
+<meta name="theme-color" content="#0D0E10">
+</head>
+<body>
+<div class="sitebar" style="position: fixed; top: 0; left: 0; right: 0; z-index: 30; background: rgba(13,14,16,0.72); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid rgba(255,255,255,0.08); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.55; padding: 14px clamp(20px, 4vw, 56px) !important; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; ">
+<a href="/" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.02em; text-transform: uppercase; min-height: 44px; display: flex; align-items: center; gap: 10px"><span style="width: 18px; height: 4px; background: #FFD400; display: inline-block"></span>Tom Dillmann</a>
+<div role="navigation" aria-label="Main" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; font-size: 15px; font-weight: 600; background: rgba(28,28,30,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10)">
+<a href="/" style="display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; color: #D4D6D9">My story</a>
+<a href="/season.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; color: #D4D6D9">Season 2027</a>
+<a href="/trophies.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #FFD400; color: #0D0E10" aria-current="page">Trophies</a>
+</div>
+</div>
+<div id="c"></div>
+<header>
+  <h1>Trophy wall</h1>
+  <div class="btns"><button id="reset">Full view</button></div>
+</header>
+<div id="hint">Drag to turn · scroll or pinch to zoom · click a trophy</div>
+<div id="tip"></div>
+<section id="card" aria-live="polite">
+  <div class="yr" id="cy"></div>
+  <h2 id="ct"></h2>
+  <p id="cp"></p>
+  <div class="row"><button id="prev" aria-label="Previous trophy">‹</button><button id="next" aria-label="Next trophy">›</button><button id="back">Back to cabinet</button></div>
+</section>
+<nav id="nav" aria-label="Trophies"></nav>
+<div id="load"><div>Polishing the silverware…<b></b></div></div>
+
+<script type="importmap">
+{"imports":{"three":"/assets/three/three.module.js","three/addons/":"/assets/three/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniformsLib.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const DATA=[
+ {id:'lm25',pc:'Winner LMP2',name:'24 Hours of Le Mans',year:'2025',d:'Winner’s trophy, 1st in the LMP2 category. Gold columns, black base and the clear “24h” disc.'},
+ {id:'seb',pc:'Winner LMP2',name:'Sebring 12 Hours',year:'2025',d:'Rolex first place driver plate from the 73rd running of the Mobil 1 Twelve Hours of Sebring.'},
+ {id:'lm26',pc:'Winner LMP2',name:'24 Hours of Le Mans',year:'2026',d:'A second Le Mans winner’s trophy, one year on.'},
+ {id:'wing',pc:'Fastest driver averages of the season',name:'ELMS Goodyear Wingfoot Award',year:'2025',d:'European Le Mans Series season award: the gold Goodyear winged foot.'},
+ {id:'bish',pc:'Driver\u2019s Champion LMP2',name:'IMSA Championship',year:'2024',d:'The IMSA championship trophy, for the 2024 LMP2 title.'},
+ {id:'lmc',pc:'Driver Champion LMP3',name:'Le Mans Cup',year:'2022',d:'Polished cup with the open vertical slot.'},
+ {id:'f3',pc:'Driver Champion',name:'German Formula 3',year:'2010',d:'German Formula 3 championship cup.'},
+ {id:'fr35',pc:'Driver Champion',name:'Formula Renault 3.5',year:'2016',d:'Black and gold block trophy with the chequered flag and the raised “1”.'},
+ {id:'mos',pc:'Winner Overall',name:'IMSA Mosport',year:'2024',d:'Race win at Canadian Tire Motorsport Park. First place driver, Le Mans Prototype 2.'},
+ {id:'plm25',pc:'2nd · LMP2',name:'Petit Le Mans',year:'2025',d:'Second place at Michelin Raceway Road Atlanta. Glass chequered flag on a glass sphere.'},
+ {id:'rda26',pc:'Winner LMP2',name:'IMSA Road America',year:'2026',d:''},
+ {id:'mos26',pc:'Winner LMP2',name:'IMSA Mosport',year:'2026',d:''},
+ {id:'gp2',pc:'Bahrain Winner',name:'GP2 Series',year:'2012',d:''},
+ {id:'fr16',pc:'Spa Winner',name:'Formula Renault 1.6',year:'2004',d:''},
+ {id:'fr20lm',pc:'Le Mans Winner',name:'Formula Renault 2.0',year:'2006',d:''},
+ {id:'fr20mc',pc:'Magny-Cours Winner',name:'Formula Renault 2.0',year:'2006',d:''},
+ {id:'elms24',pc:'Winner LMP2',name:'ELMS Le Castellet',year:'2024',d:''},
+ {id:'plm26',pc:'2nd · LMP2',name:'Petit Le Mans',year:'2026',d:'Second place at Michelin Raceway Road Atlanta, for the second year running.'}
+];
+
+await document.fonts.load('800 40px "Barlow Condensed"').catch(()=>{});
+await document.fonts.load('600 40px Barlow').catch(()=>{});
+
+const wrap=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.0;
+wrap.appendChild(renderer.domElement);
+RectAreaLightUniformsLib.init();
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x0d0805);
+scene.fog=new THREE.Fog(0x0d0805,18,34);
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.03).texture;
+scene.environmentIntensity=0.1;
+
+const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,0.05,60);
+const HOME={pos:new THREE.Vector3(0,2.9,11),tgt:new THREE.Vector3(0,2.9,0)};
+if(innerWidth<innerHeight)HOME.pos.set(0,2.7,19);
+camera.position.copy(HOME.pos);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.copy(HOME.tgt);
+controls.enableDamping=true;controls.dampingFactor=.07;
+controls.enablePan=false;
+controls.minDistance=1.1;controls.maxDistance=24;
+controls.minAzimuthAngle=-.8;controls.maxAzimuthAngle=.8;
+controls.minPolarAngle=.9;controls.maxPolarAngle=1.78;
+controls.rotateSpeed=.6;
+
+/* ---------- textures ---------- */
+const aniso=renderer.capabilities.getMaxAnisotropy();
+function ctex(w,h,draw,srgb=true){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const t=new THREE.CanvasTexture(c);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;return t}
+const F=(wt,px,fam='"Barlow Condensed"')=>`${wt} ${px}px ${fam},sans-serif`;
+function noise(x,w,h,a,base){x.fillStyle=base;x.fillRect(0,0,w,h);const d=x.getImageData(0,0,w,h);for(let i=0;i<d.data.length;i+=4){const n=(Math.random()-.5)*a;d.data[i]+=n;d.data[i+1]+=n;d.data[i+2]+=n}x.putImageData(d,0,0)}
+
+/* ---------- materials ---------- */
+const M={
+ chrome:new THREE.MeshStandardMaterial({color:0xf4f4f6,metalness:1,roughness:.06}),
+ silver:new THREE.MeshStandardMaterial({color:0xc9cacf,metalness:1,roughness:.3}),
+ gold:new THREE.MeshStandardMaterial({color:0xf0c25a,metalness:1,roughness:.16}),
+ brushedGold:new THREE.MeshStandardMaterial({color:0xd9b25c,metalness:1,roughness:.36}),
+ piano:new THREE.MeshPhysicalMaterial({color:0x050506,metalness:0,roughness:.18,clearcoat:1,clearcoatRoughness:.06}),
+ matteBlack:new THREE.MeshStandardMaterial({color:0x141415,metalness:.2,roughness:.62}),
+ frame:new THREE.MeshStandardMaterial({color:0x121213,metalness:.75,roughness:.38}),
+ glass:new THREE.MeshPhysicalMaterial({color:0xdff4ee,metalness:0,roughness:0,transparent:true,opacity:.045,envMapIntensity:.7,depthWrite:false,side:THREE.DoubleSide,specularIntensity:1}),
+ shelfGlass:new THREE.MeshPhysicalMaterial({color:0xbfe8dc,metalness:0,roughness:.02,transparent:true,opacity:.22,envMapIntensity:1,depthWrite:false}),
+ clear:new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:0,transparent:true,opacity:.035,clearcoat:.2,depthWrite:false,side:THREE.DoubleSide}),
+ clearEdge:new THREE.MeshPhysicalMaterial({color:0xdfeee8,metalness:0,roughness:.15,transparent:true,opacity:.35,clearcoat:.5}),
+ acrylic:new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.03,transmission:1,thickness:.02,ior:1.49,envMapIntensity:1.2}),
+ led:new THREE.MeshBasicMaterial({color:new THREE.Color(0xffd9a6).multiplyScalar(3.5)}),
+ yled:new THREE.MeshBasicMaterial({color:new THREE.Color(0xffd200).multiplyScalar(4)})
+};
+for(const k of['chrome','silver','gold','brushedGold','piano','acrylic','glass','shelfGlass'])M[k].envMap=scene.environment;
+M.piano.envMapIntensity=.35;M.blueMetal=new THREE.MeshPhysicalMaterial({color:0x0d1c46,metalness:0,roughness:.45,clearcoat:1,clearcoatRoughness:.12,envMap:M.chrome.envMap,envMapIntensity:.8});
+M.chrome.envMapIntensity=.55;M.silver.envMapIntensity=.4;M.gold.envMapIntensity=.6;M.brushedGold.envMapIntensity=.5;M.acrylic.envMapIntensity=.4;
+
+const box=(w,h,d,m)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+const cyl=(rt,rb,h,m,s=64)=>new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,s),m);
+const lathe=(pts,m,s=96,ps=0,pl=Math.PI*2)=>new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),s,ps,pl),m);
+function at(o,x,y,z){o.position.set(x,y,z);return o}
+
+/* plaque: text on metal */
+function plaque(w,h,lines,bg='#cfa755',ink='#141414',metal=.85){
+ const W=1024,H=Math.round(1024*h/w);
+ const t=ctex(W,H,(x)=>{x.fillStyle=bg;x.fillRect(0,0,W,H);
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'rgba(255,255,255,.18)');g.addColorStop(.5,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.18)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle=ink;x.textAlign='center';x.textBaseline='middle';
+  const n=lines.length,lh=H/(n+.6);
+  lines.forEach((l,i)=>{const s=typeof l==='string'?{t:l}:l;x.font=F(s.w||700,Math.min(lh*.72,s.s?lh*s.s:lh*.6));x.fillText(s.t,W/2,lh*(i+.8))});
+ });
+ return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,metalness:metal,roughness:.32}));
+}
+/* gold lettering cut out with alpha, stacked for thickness */
+function goldText(txt,w,h,font,mat=M.gold,layers=4,depth=.008){
+ const a=ctex(512,Math.round(512*h/w),(x,W,H)=>{x.fillStyle='#000';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font=font;x.fillText(txt,W/2,H/2+H*.04)},false);
+ const m=mat.clone();m.alphaMap=a;m.alphaTest=.5;m.side=THREE.DoubleSide;
+ const g=new THREE.Group();
+ for(let i=0;i<layers;i++){const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),i===0||i===layers-1?m:m);p.position.z=i*depth/(layers-1);g.add(p)}
+ return g;
+}
+
+/* ---------- trophies (base at y=0) ---------- */
+function leMans(year){
+ const g=new THREE.Group();
+ g.add(at(box(.46,.09,.3,M.piano),0,.045,0));
+ g.add(at(plaque(.4,.065,[{t:`24 HEURES DU MANS ${year}`,w:800,s:.5},{t:'1er Catégorie LMP2',w:600,s:.38},{t:'A.S.A. “24H” AUTOMOBILE CLUB DE L’OUEST',w:600,s:.34}]),0,.046,.151));
+ g.add(at(box(.37,.05,.23,M.piano),0,.115,0));
+ const y0=.14,ph=.56;
+ for(const sx of[-1,1])for(const sz of[-1,1])g.add(at(box(.042,ph,.03,M.gold),sx*.155,y0+ph/2,sz*.075));
+ g.add(at(box(.16,.05,.11,M.piano),0,y0+.025,0));
+ g.add(at(box(.12,.05,.09,M.piano),0,y0+.075,0));
+ const tr=new THREE.Shape();tr.moveTo(-.04,0);tr.lineTo(.04,0);tr.lineTo(.08,.21);tr.lineTo(-.08,.21);tr.closePath();
+ const tg=new THREE.ExtrudeGeometry(tr,{depth:.012,bevelEnabled:true,bevelThickness:.002,bevelSize:.002,bevelSegments:2});
+ g.add(at(new THREE.Mesh(tg,M.brushedGold),0,y0+.1,-.006));
+ const em=ctex(256,340,(x,W,H)=>{x.clearRect(0,0,W,H);x.strokeStyle='#2a2110';x.fillStyle='#2a2110';x.lineWidth=5;x.beginPath();x.arc(W/2,95,62,0,7);x.stroke();x.beginPath();x.arc(W/2,95,44,0,7);x.stroke();for(let i=0;i<16;i++){const a=i/16*6.283;x.fillRect(W/2+Math.cos(a)*53-3,95+Math.sin(a)*53-3,6,6)}x.textAlign='center';x.font=F(800,76);x.fillText('24h',W/2,232);x.font=F(700,32);x.fillText('LE MANS',W/2,272);x.font=F(800,30);x.fillText('WEC',W/2,316)});
+ g.add(at(new THREE.Mesh(new THREE.PlaneGeometry(.11,.146),new THREE.MeshStandardMaterial({map:em,transparent:true,metalness:.6,roughness:.4})),0,y0+.205,.0095));
+ g.add(at(box(.43,.07,.22,M.piano),0,y0+ph+.035,0));
+ g.add(at(box(.1,.065,.08,M.piano),0,y0+ph+.1,0));
+ const disc=cyl(.145,.145,.014,M.clear,72);disc.rotation.x=Math.PI/2;
+ const dy=y0+ph+.13+.13;g.add(at(disc,0,dy,0));
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(.145,.007,12,96),M.clearEdge);rim.position.set(0,dy,0);g.add(rim);
+ const t=goldText('24h',.27,.17,F(800,250));t.position.set(0,dy,.009);g.add(t);
+ g.userData.h=dy+.15;return g;
+}
+
+function sebring(){
+ const g=new THREE.Group();
+ const p=new THREE.Group();
+ const pts=[[0,0],[.19,0],[.205,.003],[.24,.016],[.275,.038],[.298,.05],[.31,.056],[.312,.06],[.305,.062],[.29,.056],[.27,.046],[.235,.024],[.2,.011],[.18,.008],[0,.008]];
+ p.add(lathe(pts,M.silver,128));
+ const ins=ctex(1024,1024,(x,W,H)=>{x.clearRect(0,0,W,H);const c='rgba(30,32,36,.6)';x.strokeStyle=c;x.fillStyle=c;x.lineWidth=5;x.beginPath();x.arc(512,512,490,0,7);x.stroke();
+  x.save();x.translate(512,210);x.lineWidth=7;x.beginPath();x.moveTo(-60,40);x.lineTo(-74,-24);x.lineTo(-36,16);x.lineTo(0,-38);x.lineTo(36,16);x.lineTo(74,-24);x.lineTo(60,40);x.closePath();x.fill();[[-74,-24],[-36,-6],[0,-38],[36,-6],[74,-24]].forEach(([a,b])=>{x.beginPath();x.arc(a,b-12,11,0,7);x.fill()});x.fillRect(-60,48,120,14);x.restore();
+  x.textAlign='center';x.font=F(700,64,'Barlow');x.fillText('ROLEX',512,320);
+  x.font=F(600,40,'Barlow');x.fillText('FIRST PLACE DRIVER',512,390);x.fillText('LE MANS PROTOTYPE 2',512,438);
+  x.font=F(500,36,'Barlow');x.fillText('Mobil 1',512,505);
+  x.font='italic '+F(800,150);x.fillText('SEBRING 12',512,640);
+  x.font=F(600,38,'Barlow');x.fillText('73RD RUNNING · MARCH 15, 2025',512,712);
+  x.font=F(600,32,'Barlow');x.fillText('WeatherTech',512,800)});
+ const face=new THREE.Mesh(new THREE.CircleGeometry(.19,96),new THREE.MeshStandardMaterial({map:ins,transparent:true,metalness:.7,roughness:.42,polygonOffset:true,polygonOffsetFactor:-2}));
+ face.rotation.x=-Math.PI/2;face.position.y=.0085;p.add(face);
+ p.rotation.x=Math.PI/2-.07;p.position.set(0,.335,-.02);g.add(p);
+ // wire stand
+ const sm=M.matteBlack;
+ g.add(at(box(.22,.012,.016,sm),0,.006,.05));
+ for(const s of[-1,1]){const l=cyl(.004,.004,.33,sm,8);l.position.set(s*.08,.16,-.06);l.rotation.x=-.32;g.add(l);const f=cyl(.004,.004,.05,sm,8);f.position.set(s*.07,.03,.065);f.rotation.x=.4;g.add(f)}
+ g.add(at(box(.2,.006,.03,sm),0,.035,.075));
+ g.userData.h=.66;return g;
+}
+
+function bishop(){
+ const g=new THREE.Group(),s=.0015,Y=v=>v*s,R=v=>v*s;
+ // black base block covered in silver winner plaques
+ const grid=ctex(1024,512,(x,W,H)=>{x.fillStyle='#090909';x.fillRect(0,0,W,H);const cols=8,rows=8,pw=(W-40)/cols,ph=(H-40)/rows;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const gx=20+c*pw+3,gy=20+r*ph+3;const gr=x.createLinearGradient(gx,gy,gx+pw,gy+ph);gr.addColorStop(0,'#eceef2');gr.addColorStop(.5,'#a5a8ae');gr.addColorStop(1,'#dcdee2');x.fillStyle=gr;x.fillRect(gx,gy,pw-6,ph-6);x.fillStyle='rgba(30,30,30,.55)';for(let l=0;l<3;l++)x.fillRect(gx+8,gy+10+l*12,(pw-22)*(.5+Math.random()*.5),3)}});
+ const gm=new THREE.MeshStandardMaterial({map:grid,metalness:.85,roughness:.22});
+ const bw=R(340),bh=Y(145);
+ g.add(at(new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bw),[gm,gm,M.piano,M.piano,gm,gm]),0,bh/2,0));
+ g.add(at(box(bw+.01,Y(8),bw+.01,M.piano),0,Y(4),0));
+ g.add(at(box(R(300),Y(20),R(300),M.piano),0,Y(155),0));
+ g.add(at(cyl(R(150),R(152),Y(14),M.chrome,96),0,Y(172),0));
+ g.add(at(cyl(R(122),R(122),Y(16),M.piano,96),0,Y(187),0));
+ // polished body
+ const prof=[[0,195],[104,195],[106,200],[104,210],[98,214],[100,224],[103,228],[103,318],[100,324],[96,332],[88,346],[78,360],[72,366],[72,396],[78,402],[86,408],[88,414],[88,484],[84,490],[72,496],[64,500],[0,500]].map(([r,y])=>[R(r),Y(y)]);
+ g.add(lathe(prof,M.chrome,128));
+ for(const [r,y] of[[104,228],[104,262],[104,318],[73,368],[73,394],[89,414],[89,450],[89,484]]){const t=new THREE.Mesh(new THREE.TorusGeometry(R(r),.0035,10,96),M.chrome);t.rotation.x=Math.PI/2;t.position.y=Y(y);g.add(t)}
+ // engraved bands
+ const band=(txt,r,y,h)=>{const t=ctex(2048,128,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(25,25,28,.7)';x.textAlign='center';x.textBaseline='middle';x.font=F(700,84,'Barlow');for(const cx of[W*.25,W*.75])x.fillText(txt,cx,H/2+4)});
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(R(r)+.001,R(r)+.001,Y(h),96,1,true),new THREE.MeshStandardMaterial({map:t,transparent:true,metalness:.6,roughness:.35,polygonOffset:true,polygonOffsetFactor:-2}));m.position.y=Y(y);g.add(m)};
+ band('B I S H O P',72,381,26);band('I N T E R N A T I O N A L',103,236,14);
+ // the crown: cluster of polished blades cut on a slant
+ const top=Y(500),n=20;
+ g.add(at(cyl(R(50),R(56),Y(60),M.chrome,64),0,top+Y(30),0));
+ for(let i=0;i<n;i++){const a=i/n*Math.PI*2,x=Math.sin(a),z=Math.cos(a);
+  const hh=Y(85)+Y(80)*(-x*.5+.5)+Y(i%3===0?24:i%3===1?0:12);
+  const f=box(R(28),hh,R(8),M.chrome);f.position.set(x*R(48),top+hh/2,z*R(50));f.rotation.y=a;g.add(f)}
+ for(const [dx,dz,h] of[[-.012,.0,Y(150)],[.01,.012,Y(120)],[.0,-.012,Y(135)]]){const b=cyl(R(20),R(20),h,M.chrome,24);b.position.set(dx,top+h/2,dz);g.add(b)}
+ g.userData.h=top+Y(175);return g;
+}
+
+function wingfoot(){
+ const g=new THREE.Group();
+ const gold=M.gold;
+ // round base: thin disc and drum with a flat plaque face
+ g.add(at(cyl(.17,.175,.022,gold,96),0,.011,0));
+ const drum=cyl(.125,.125,.11,gold,96);drum.position.y=.022+.055;g.add(drum);
+ g.add(at(box(.15,.085,.04,M.brushedGold),0,.077,.108));
+ g.add(at(plaque(.14,.075,[{t:'ELMS',w:800,s:.75},{t:'LMP2 · SEASON AWARD',w:700,s:.42},{t:'GOODYEAR WINGFOOT AWARD',w:700,s:.36}],'#d4ab55','#3a2a10'),0,.077,.1285));
+ // traced from the Goodyear winged foot: boot + wing, then the sculpted stem
+ const s=.00125,P=([u,v])=>new THREE.Vector2((u-170)*s,(560-v)*s);
+ const foot=[[95,295],[90,280],[150,248],[160,235],[200,218],[250,214],[330,212],[368,217],[342,234],[318,241],[323,246],[290,251],[301,257],[262,259],[272,265],[232,268],[205,274],[182,300],[170,330],[206,343],[219,381],[50,498],[38,485],[44,472],[118,398],[112,352]].map(P);
+ const stem=new THREE.Shape([P([125,445]),P([219,381])]);
+ stem.quadraticCurveTo(...P([214,470]),...P([238,560]));stem.lineTo(...P([128,560]));stem.quadraticCurveTo(...P([150,500]),...P([125,445]));
+ const ex={depth:.032,bevelEnabled:true,bevelThickness:.005,bevelSize:.004,bevelSegments:4,curveSegments:32};
+ const fg=new THREE.Group();fg.position.set(0,.132,-.02);g.add(fg);
+ fg.add(new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(foot),ex),gold));
+ fg.add(new THREE.Mesh(new THREE.ExtrudeGeometry(stem,{...ex,depth:.03}),gold));
+ // engraved lines on the boot and feathers
+ const ln=new THREE.MeshStandardMaterial({color:0x6a4b16,metalness:1,roughness:.5});
+ const line=(a,b,w=.0035)=>{const A=P(a),B=P(b),L=A.distanceTo(B);const m=box(L,w,.003,ln);m.position.set((A.x+B.x)/2,(A.y+B.y)/2,.0385);m.rotation.z=Math.atan2(B.y-A.y,B.x-A.x);fg.add(m)};
+ line([100,325],[168,300]);line([115,395],[180,345]);line([140,372],[205,350]);line([100,325],[118,398]);
+ line([215,238],[245,232]);line([232,246],[262,241]);line([175,262],[200,250],.003);
+ // "2025" on the stem
+ const yr=ctex(256,96,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(90,62,18,.9)';x.textAlign='center';x.font=F(800,76);x.fillText('2025',W/2,74)});
+ const yp=new THREE.Mesh(new THREE.PlaneGeometry(.07,.026),new THREE.MeshStandardMaterial({map:yr,transparent:true,metalness:.8,roughness:.4}));yp.position.set(P([190,525]).x,P([190,525]).y,.0375);fg.add(yp);
+ g.userData.h=.132+(560-212)*s+.02;return g;
+}
+
+function lmCup(mat=M.blueMetal,l1='LE MANS CUP',l2='2022',pl='LE MANS CUP · 2022',ink='rgba(14,20,40,.9)'){
+ const g=new THREE.Group();
+ g.add(at(cyl(.13,.135,.04,M.piano,96),0,.02,0));
+ const y=.04;
+ // slanted rim: cut the vase with a tilted clipping plane once it is placed
+ const vm=mat.clone();vm.side=THREE.DoubleSide;
+ const low=[[0,0],[.108,0],[.108,.03],[.092,.04],[.085,.06],[.07,.075],[.05,.1],[.046,.14]].map(([r,h])=>[r,h+y]);
+ const mid=[[.046,.14],[.044,.22],[.047,.3],[.056,.4],[.07,.5],[.088,.6],[.105,.68],[.12,.74],[.128,.8]].map(([r,h])=>[r,h+y]);
+ g.add(lathe(low,mat,128));
+ const body=lathe(mid,vm,128,.22,Math.PI*2-.44);g.add(body);
+ const lip=lathe(mid.map(([r,h])=>[r-.004,h]),vm,128,.22,Math.PI*2-.44);g.add(lip);
+ g.add(at(cyl(.046,.046,.004,mat,48),0,y+.14,0));
+ // slot edges
+ for(const s of[-1,1]){const e=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(mid.map(([r,h])=>new THREE.Vector3(Math.sin(s*.22)*(r-.002),h,Math.cos(s*.22)*(r-.002)))),48,.0025,8),vm);g.add(e)}
+ // logo badge inside the top
+ const lg=ctex(512,160,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle=ink;x.textAlign='center';x.font='italic '+F(800,l1.length>8?86:110);x.fillText(l1,W/2,86);x.font=F(700,40);x.fillText(l2,W/2,136)});
+ const bd=new THREE.Mesh(new THREE.PlaneGeometry(.17,.053),new THREE.MeshStandardMaterial({map:lg,transparent:true,metalness:.5,roughness:.35,side:THREE.DoubleSide}));bd.position.set(0,y+.71,-.095);bd.rotation.x=-.12;g.add(bd);
+ g.add(at(plaque(.12,.03,[{t:pl,w:800,s:.7}],'#d7d8dc'),0,.02,.1335));
+ g.userData.onPlace=(grp)=>{grp.updateMatrixWorld(true);const pl=new THREE.Plane(new THREE.Vector3(-.42,-1,0).normalize(),0);pl.translate(new THREE.Vector3(0,y+.72,0));pl.applyMatrix4(grp.matrixWorld);vm.clippingPlanes=[pl];renderer.localClippingEnabled=true};
+ g.userData.h=y+.84;return g;
+}
+
+function mosport(){
+ const g=new THREE.Group();
+ const slate=new THREE.MeshStandardMaterial({color:0x3a3d42,metalness:.6,roughness:.35});
+ g.add(at(cyl(.14,.145,.045,slate,96),0,.0225,0));
+ g.add(at(cyl(.115,.12,.04,slate,96),0,.065,0));
+ g.add(at(plaque(.12,.03,[{t:'CANADIAN TIRE MOTORSPORT PARK 2024',w:700,s:.5}],'#d9dadf'),0,.0225,.1435));
+ g.add(at(plaque(.07,.022,[{t:'IMSA',w:800,s:.8}],'#d9dadf'),0,.065,.119));
+ const blade=(w,h,slant,mat,x,z,ry,tex)=>{const sh=new THREE.Shape([[-w/2,0],[w/2,0],[w/2,h-slant],[-w/2,h]].map(([u,v])=>new THREE.Vector2(u,v)));
+  const geo=new THREE.ExtrudeGeometry(sh,{depth:.008,bevelEnabled:true,bevelThickness:.001,bevelSize:.001,bevelSegments:1});
+  const m=new THREE.Mesh(geo,mat);m.position.set(x,.085,z);m.rotation.y=ry;m.rotation.z=.06;g.add(m);
+  if(tex){const p=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshStandardMaterial({map:tex,metalness:.5,roughness:.35}));p.position.z=.0095;const uv=p.geometry.attributes.uv,pos=p.geometry.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,(pos.getX(i)+w/2)/w,pos.getY(i)/h);m.add(p)}
+  return m};
+ const chk=ctex(256,1024,(x,W,H)=>{x.fillStyle='#5c5f64';x.fillRect(0,0,W,H);for(let r=0;r<16;r++)for(let c=0;c<4;c++)if((r+c)%2){x.fillStyle='#3a3c40';x.fillRect(c*64,r*64,64,64)}x.save();x.translate(150,60);x.rotate(Math.PI/2);x.fillStyle='#111';x.font=F(800,58);x.fillText('FIRST PLACE DRIVER',0,0);x.font='italic '+F(600,40);x.fillText('Le Mans Prototype 2',30,48);x.restore()});
+ const trk=ctex(256,1024,(x,W,H)=>{const gr=x.createLinearGradient(0,0,W,0);gr.addColorStop(0,'#b9bcc2');gr.addColorStop(.5,'#e8e9ec');gr.addColorStop(1,'#a9acb2');x.fillStyle=gr;x.fillRect(0,0,W,H);x.strokeStyle='#d8262c';x.lineWidth=7;x.beginPath();x.moveTo(90,700);x.bezierCurveTo(30,640,60,560,120,590);x.lineTo(170,540);x.bezierCurveTo(230,560,210,660,180,690);x.lineTo(200,760);x.bezierCurveTo(180,830,110,820,120,760);x.closePath();x.stroke()});
+ blade(.12,.62,.16,slate,-.035,-.03,.08,chk);
+ blade(.06,.56,.12,new THREE.MeshPhysicalMaterial({color:0xc41e24,roughness:.15,clearcoat:1,transparent:true,opacity:.9}),.01,-.012,-.05);
+ blade(.08,.5,.1,M.silver,.04,0,-.12,trk);
+ blade(.05,.44,.12,new THREE.MeshStandardMaterial({color:0x26282c,metalness:.5,roughness:.4}),.085,-.02,-.2);
+ const bd=ctex(512,300,(x,W,H)=>{x.fillStyle='#0d0f14';x.beginPath();x.moveTo(20,20);x.lineTo(W-20,20);x.lineTo(W-20,200);x.lineTo(W/2,H-10);x.lineTo(20,200);x.closePath();x.fill();x.strokeStyle='#c9ccd2';x.lineWidth=6;x.stroke();x.fillStyle='#fff';x.textAlign='center';x.font='italic '+F(800,56);x.fillText('IMSA',W/2,78);x.font=F(800,84);x.fillText('WeatherTech',W/2,160);x.font=F(600,28);x.fillText('SPORTSCAR CHAMPIONSHIP',W/2,200);x.fillStyle='#d8262c';x.beginPath();x.arc(W/2,248,22,0,7);x.fill()});
+ const b=new THREE.Mesh(new THREE.PlaneGeometry(.2,.117),new THREE.MeshStandardMaterial({map:bd,transparent:true,metalness:.4,roughness:.3}));b.position.set(.02,.085+.36,.03);g.add(b);
+ g.userData.h=.72;return g;
+}
+function petitLM(year){
+ const g=new THREE.Group();
+ const wood=new THREE.MeshPhysicalMaterial({color:0x4a0d10,roughness:.25,clearcoat:1,clearcoatRoughness:.06});
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(.095,.12,.12,4,1),wood);base.rotation.y=Math.PI/4;base.position.y=.06;g.add(base);
+ const cap=new THREE.Mesh(new THREE.CylinderGeometry(.07,.095,.03,4,1),wood);cap.rotation.y=Math.PI/4;cap.position.y=.135;g.add(cap);
+ const pl=plaque(.11,.075,[{t:'PETIT LE MANS',w:800,s:.5},{t:year,w:700,s:.5},{t:'SECOND PLACE DRIVER',w:700,s:.38}],'#d1aa58','#1a1206');
+ pl.position.set(0,.06,.077);pl.rotation.x=-.2;pl.scale.setScalar(.85);g.add(pl);
+ const glassM=new THREE.MeshPhysicalMaterial({color:0xf2fbff,metalness:0,roughness:.02,transmission:1,thickness:.08,ior:1.5,envMapIntensity:1});
+ g.add(at(new THREE.Mesh(new THREE.SphereGeometry(.068,48,32),glassM),0,.15+.068,0));
+ g.add(at(new THREE.Mesh(new THREE.SphereGeometry(.03,32,24),glassM),-.01,.15+.136+.028,0));
+ // wavy frosted chequered flag
+ const ck=ctex(512,930,(x,W,H)=>{x.clearRect(0,0,W,H);for(let r=0;r<11;r++)for(let c=0;c<8;c++){const f=Math.max(0,1-r/12)*(.5+c/16);x.fillStyle=(r+c)%2?`rgba(225,238,245,${.16*f})`:'rgba(255,255,255,0)';x.fillRect(c*64,r*64,64,64)}x.strokeStyle='rgba(235,245,255,.55)';x.lineWidth=7;x.strokeRect(4,4,W-8,H-8);x.fillStyle='rgba(240,248,255,.8)';x.font='italic '+F(800,44);x.textAlign='center';x.fillText('MICHELIN',W/2,760);x.fillText('RACEWAY',W/2,805);x.font='italic '+F(800,52);x.fillText('Road Atlanta',W/2,862)});
+ const fg=new THREE.PlaneGeometry(.22,.4,32,48),pp=fg.attributes.position;
+ for(let i=0;i<pp.count;i++){const u=pp.getX(i),v=pp.getY(i);pp.setZ(i,Math.sin(u*20+v*5)*.02+Math.sin(v*9)*.01);pp.setX(i,u+v*.18+Math.sin(v*7)*.01)}
+ fg.computeVertexNormals();
+ const flag=new THREE.Mesh(fg,new THREE.MeshPhysicalMaterial({map:ck,transparent:true,roughness:.35,metalness:0,side:THREE.DoubleSide,depthWrite:false,envMapIntensity:.4}));
+ flag.position.set(.05,.15+.17+.2,0);flag.rotation.z=-.1;g.add(flag);
+ const edge=new THREE.Mesh(new THREE.PlaneGeometry(.22,.4,32,48),new THREE.MeshPhysicalMaterial({color:0xe8f4f4,transparent:true,opacity:.06,roughness:.1,side:THREE.DoubleSide,depthWrite:false}));
+ edge.geometry.attributes.position.array.set(fg.attributes.position.array);edge.position.copy(flag.position);edge.rotation.copy(flag.rotation);edge.position.z=-.004;g.add(edge);
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.009,.013,.1,16),glassM);stem.position.set(-.02,.15+.17+.03,0);stem.rotation.z=-.25;g.add(stem);
+ g.userData.h=.74;return g;
+}
+
+function trackCanvas(W,H,pts,fillChk=true,red='#d8262c',lw=26){return ctex(W,H,(x)=>{x.clearRect(0,0,W,H);const path=()=>{x.beginPath();pts.forEach(([u,v],i)=>i?x.lineTo(u*W,v*H):x.moveTo(u*W,v*H));x.closePath()};
+ if(fillChk){x.save();path();x.clip();const q=W/14;for(let r=0;r<H/q+1;r++)for(let c=0;c<15;c++){x.fillStyle=(r+c)%2?'#f2f2f2':'#c9cbd0';x.fillRect(c*q,r*q,q,q)}x.restore()}
+ path();x.lineJoin='round';x.strokeStyle='#fff';x.lineWidth=lw*1.9;x.stroke();x.strokeStyle=red;x.lineWidth=lw;x.stroke()})}
+function roadAmerica(){
+ const g=new THREE.Group();
+ const dark=new THREE.MeshStandardMaterial({color:0x1b1c1f,metalness:.4,roughness:.35});
+ g.add(at(cyl(.1,.105,.09,dark,64),0,.045,0));
+ g.add(at(cyl(.104,.104,.01,M.silver,64),0,.092,0));
+ g.add(at(cyl(.102,.102,.008,M.silver,64),0,.004,0));
+ g.add(at(plaque(.1,.04,[{t:'Le Mans Prototype 2',w:700,s:.4},{t:'Road America',w:700,s:.4},{t:'August 2, 2026',w:600,s:.36}],'#d9dadf'),0,.05,.101));
+ // tapered black blade with "1 PLACE DRIVER"
+ const sh=new THREE.Shape([[-.035,0],[.035,0],[.085,.3],[-.075,.3]].map(([u,v])=>new THREE.Vector2(u,v)));
+ const bl=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.02,bevelEnabled:true,bevelThickness:.002,bevelSize:.002,bevelSegments:1}),dark);bl.position.set(0,.097,-.01);g.add(bl);
+ const ft=ctex(256,480,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='#fff';x.textAlign='center';x.font=F(800,150);x.fillText('1',W/2+14,180);x.font=F(700,46);x.fillText('PLACE',W/2+8,270);x.fillText('DRIVER',W/2+6,318);x.strokeStyle='#fff';x.lineWidth=5;x.strokeRect(W/2-24,350,52,40);x.font=F(800,26);x.fillText('RA',W/2+2,380)});
+ const fp=new THREE.Mesh(new THREE.PlaneGeometry(.13,.244),new THREE.MeshStandardMaterial({map:ft,transparent:true,roughness:.5}));fp.position.set(.004,.097+.15,.0125);g.add(fp);
+ // the Road America track outline on top
+ const ra=[[0.122,0.567],[0.314,0.610],[0.451,0.666],[0.588,0.727],[0.715,0.764],[0.729,0.751],[0.729,0.555],[0.715,0.543],[0.597,0.549],[0.583,0.537],[0.446,0.310],[0.432,0.304],[0.369,0.365],[0.314,0.383],[0.273,0.334],[0.264,0.273],[0.286,0.218],[0.323,0.187],[0.505,0.150],[0.542,0.163],[0.606,0.224],[0.697,0.322],[0.807,0.408],[0.907,0.451],[0.925,0.482],[0.907,0.567],[0.861,0.641],[0.848,0.709],[0.866,0.801],[0.871,0.886],[0.843,0.917],[0.131,0.917],[0.108,0.886],[0.090,0.653],[0.095,0.592]];
+ const tt=trackCanvas(1008,750,ra,true,'#d8262c',22);
+ const tm=new THREE.MeshStandardMaterial({map:tt,transparent:true,alphaTest:.4,roughness:.35,metalness:.2,side:THREE.DoubleSide});
+ for(let k=0;k<3;k++){const p=new THREE.Mesh(new THREE.PlaneGeometry(.4,.3),tm);p.position.set(-.005,.097+.3+.12,-.004+k*.006);p.rotation.z=.1;g.add(p)}
+ g.userData.h=.72;return g;
+}
+function mosport26(){
+ const g=new THREE.Group();
+ const grey=new THREE.MeshStandardMaterial({color:0x4a4d52,metalness:.5,roughness:.35});
+ g.add(at(box(.3,.035,.14,grey),0,.0175,0));
+ g.add(at(box(.26,.045,.11,new THREE.MeshStandardMaterial({color:0x2a2c30,metalness:.4,roughness:.4})),0,.0575,0));
+ g.add(at(plaque(.16,.028,[{t:'Le Mans Prototype 2',w:700,s:.6}],'#d9dadf'),0,.0575,.0555));
+ // tall curved slab with a wide top
+ const o=new THREE.Shape();o.moveTo(-.05,0);o.lineTo(.05,0);o.quadraticCurveTo(.03,.25,.09,.5);o.quadraticCurveTo(.1,.58,.04,.6);o.lineTo(-.06,.57);o.quadraticCurveTo(-.11,.55,-.1,.45);o.quadraticCurveTo(-.04,.25,-.05,0);
+ const slab=new THREE.Mesh(new THREE.ExtrudeGeometry(o,{depth:.025,bevelEnabled:true,bevelThickness:.003,bevelSize:.003,bevelSegments:2,curveSegments:24}),grey);slab.position.set(0,.08,-.012);g.add(slab);
+ const tex=ctex(400,1000,(x,W,H)=>{x.fillStyle='#f4f4f4';x.fillRect(0,0,W,H);const q=40;for(let r=0;r<14;r++)for(let c=0;c<10;c++)if((r+c)%2){x.fillStyle=`rgba(150,155,165,${.5-r*.035})`;x.fillRect(c*q,r*q,q,q)}
+  x.fillStyle='#222';x.font=F(700,30,'Barlow');x.textAlign='center';x.fillText('CHEVROLET GRAND PRIX',W/2,120);x.font=F(800,40);x.fillText('CTMP',W/2,170);
+  x.strokeStyle='#fff';x.lineWidth=40;const pth=()=>{x.beginPath();x.moveTo(120,260);x.bezierCurveTo(220,200,330,240,300,330);x.bezierCurveTo(280,420,250,480,280,560);x.bezierCurveTo(300,640,240,700,200,760);x.lineTo(150,880);x.lineTo(110,760);x.bezierCurveTo(140,640,90,560,120,460);x.bezierCurveTo(140,380,70,320,120,260);x.closePath()};pth();x.stroke();x.strokeStyle='#d8262c';x.lineWidth=20;pth();x.stroke();
+  x.fillStyle='#0d0f14';x.fillRect(70,440,260,110);x.strokeStyle='#c9ccd2';x.lineWidth=4;x.strokeRect(70,440,260,110);x.fillStyle='#fff';x.font='italic '+F(800,30);x.fillText('IMSA',W/2,475);x.font=F(800,48);x.fillText('WeatherTech',W/2,520);x.font=F(600,16);x.fillText('SPORTSCAR CHAMPIONSHIP',W/2,542);
+  x.fillStyle='#222';x.font=F(700,30,'Barlow');x.fillText('1st PLACE DRIVER',W/2,960)});
+ const inner=new THREE.Shape();inner.moveTo(-.035,.02);inner.lineTo(.035,.02);inner.quadraticCurveTo(.02,.25,.075,.49);inner.quadraticCurveTo(.08,.55,.035,.565);inner.lineTo(-.05,.545);inner.quadraticCurveTo(-.09,.53,-.085,.45);inner.quadraticCurveTo(-.025,.25,-.035,.02);
+ const ig=new THREE.ShapeGeometry(inner,24),uv=ig.attributes.uv,ps=ig.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,(ps.getX(i)+.1)/.2,ps.getY(i)/.6);
+ const ip=new THREE.Mesh(ig,new THREE.MeshStandardMaterial({map:tex,roughness:.35,metalness:.1}));ip.position.set(0,.08,.0165);g.add(ip);
+ g.userData.h=.7;return g;
+}
+
+function imsaChamp(){
+ const g=new THREE.Group(),s=.0006,Y=v=>(1880-v)*s,R=v=>v*s;
+ g.add(at(cyl(R(375),R(380),R(55),M.piano,96),0,R(27),0));
+ const y0=R(55);
+ const prof=[[0,1880],[340,1880],[338,1820],[320,1760],[300,1700],[292,1650],[292,1640],[290,1560],[296,1555],[296,1540],[272,1532],[270,1190],[292,1182],[292,1150],[275,1146],[262,1110],[240,1075],[222,1050],[222,1040],[205,1030],[198,1000],[198,915],[210,905],[226,880],[240,840],[246,800],[262,790],[262,768],[248,762],[246,450],[258,445],[258,418],[230,412],[0,412]].map(([r,y])=>[R(r),Y(y)+y0]);
+ const pm=new THREE.MeshStandardMaterial({color:0xcfd1d6,metalness:1,roughness:.13,envMap:M.chrome.envMap,envMapIntensity:.5});g.add(lathe(prof,pm,160));
+ for(const [r,y] of[[297,1548],[293,1166],[263,779],[259,432]]){const t=new THREE.Mesh(new THREE.TorusGeometry(R(r),.0025,8,128),M.chrome);t.rotation.x=Math.PI/2;t.position.y=Y(y)+y0;g.add(t)}
+ const band=(txt,r,y1,y2,bg,ink,fs,rep=2)=>{const t=ctex(2048,128,(x,W,H)=>{if(bg){x.fillStyle=bg;x.fillRect(0,0,W,H)}else x.clearRect(0,0,W,H);x.fillStyle=ink;x.textAlign='center';x.textBaseline='middle';x.font=F(700,fs,'Georgia');for(let i=0;i<rep;i++)x.fillText(txt,W*(i+.5)/rep,H/2+4)});
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(R(r)+.0015,R(r)+.0015,Y(y2)-Y(y1),128,1,true),new THREE.MeshStandardMaterial({map:t,transparent:!bg,metalness:.75,roughness:.3,polygonOffset:true,polygonOffsetFactor:-2}));m.position.y=(Y(y1)+Y(y2))/2+y0;g.add(m)};
+ band('INTERNATIONAL MOTOR SPORTS ASSOCIATION  ·',291,1640,1560,'#b9bcc2','#111',62,2);
+ band('BISHOP  ◆  FRANCE  ◆',198,1000,915,'#8d9096','#2a2b2e',78,3);
+ // IMSA logo + plaque on the front
+ const lg=ctex(256,64,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(30,30,34,.85)';x.font='italic '+F(800,52);x.textAlign='center';x.fillText('IMSA',W/2,50)});
+ const lp=new THREE.Mesh(new THREE.PlaneGeometry(.065,.016),new THREE.MeshStandardMaterial({map:lg,transparent:true,metalness:.6,roughness:.3}));lp.position.set(0,Y(1490)+y0,R(271)+.002);g.add(lp);
+ const pq=plaque(.11,.04,[{t:'2024',w:600,s:.5},{t:'LE MANS PROTOTYPE 2',w:600,s:.45},{t:'DRIVER CHAMPION',w:600,s:.45}],'#d9dadf','#1a1a1a',.9);
+ pq.position.set(0,Y(1770)+y0,R(318)+.004);pq.rotation.x=-.3;g.add(pq);
+ // satin swirl on top with "2024"
+ const sat=new THREE.MeshStandardMaterial({color:0xdcdde2,metalness:1,roughness:.32,side:THREE.DoubleSide,envMap:M.chrome.envMap,envMapIntensity:.6});
+ const top=Y(412)+y0;
+ [[R(150),R(130),0,4.2,0,0],[R(105),R(170),1.2,3.6,R(40),R(20)],[R(70),R(110),2.6,3.2,R(-30),R(40)]].forEach(([r,h,t0,tl,dx,dz])=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,48,1,true,t0,tl),sat);m.position.set(dx,top+h/2,dz);g.add(m)});
+ const yr=ctex(256,96,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='#c9cbd0';x.font=F(800,84,'Georgia');x.textAlign='center';x.fillText('2024',W/2,80)});
+ const yp=new THREE.Mesh(new THREE.PlaneGeometry(.06,.022),new THREE.MeshStandardMaterial({map:yr,transparent:true,metalness:.8,roughness:.3}));yp.position.set(R(120),top+.012,R(150));yp.rotation.y=.6;g.add(yp);
+ g.userData.h=top+R(175);return g;
+}
+function elmsCup(){
+ const g=new THREE.Group();
+ const blk=new THREE.MeshPhysicalMaterial({color:0x0a0a0b,roughness:.2,clearcoat:1});
+ const pl=new THREE.Mesh(new THREE.CylinderGeometry(.165,.17,.03,3),blk);pl.rotation.y=Math.PI/3;pl.position.y=.015;g.add(pl);
+ const hb=.27,rt=.045,rb=.14;
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,hb,3),blk);base.rotation.y=Math.PI/3;base.position.y=.03+hb/2;g.add(base);
+ // text on the front face
+ const tx=ctex(256,320,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='#e9e9ec';x.textAlign='center';x.font=F(800,40);x.fillText('2024',W/2,150);x.font=F(800,34);x.fillText('LMP2',W/2,205);x.fillText('WINNING TEAM',W/2,240);x.font=F(800,30);x.fillText('LE CASTELLET',W/2,300)});
+ const ang=Math.atan((rb-rt)/2/hb);
+ const tp=new THREE.Mesh(new THREE.PlaneGeometry(.11,.14),new THREE.MeshStandardMaterial({map:tx,transparent:true,roughness:.5}));tp.position.set(0,.03+hb*.38,(rt+(rb-rt)*.62)/2+.003);tp.rotation.x=-ang;g.add(tp);
+ // chrome bowl with black logo band
+ const y=.03+hb;
+ const prof=[[0,0],[.045,0],[.05,.01],[.07,.06],[.1,.13],[.13,.22],[.15,.3],[.158,.34],[.153,.342],[.145,.3],[.125,.22],[.095,.13],[.0,.06]].map(([r,h])=>[r,h+y]);
+ const bm=M.chrome.clone();bm.side=THREE.DoubleSide;g.add(lathe(prof,bm,128));
+ const lg=ctex(1024,96,(x,W,H)=>{x.fillStyle='#111';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.font='italic '+F(800,56);x.textAlign='center';for(let i=0;i<4;i++)x.fillText('ELMS',W*(i+.5)/4,62)});
+ const band=new THREE.Mesh(new THREE.CylinderGeometry(.16,.157,.045,96,1,true),new THREE.MeshStandardMaterial({map:lg,roughness:.4,metalness:.2,side:THREE.DoubleSide}));band.position.y=y+.32;g.add(band);
+ // satin blades forming the V crown
+ const sat=new THREE.MeshStandardMaterial({color:0xd8d9de,metalness:1,roughness:.38,envMap:M.chrome.envMap,envMapIntensity:.6});
+ for(const sx of[-1,1])for(const [ry,len,w,off] of[[0,.42,.07,.0],[.5,.36,.06,.02],[-.5,.36,.06,.02]]){const b=box(w,len,.008,sat);const pv=new THREE.Group();pv.position.set(sx*.02,y-.06,0);pv.rotation.y=ry*sx;g.add(pv);b.position.set(sx*(len/2*Math.sin(.42)+off),len/2*Math.cos(.42),0);b.rotation.z=-sx*.42;pv.add(b)}
+ g.userData.h=y+.4;return g;
+}
+
+function f3cup(mark='F3',l1='GERMAN F3 CHAMPIONSHIP',l2='2010'){
+ const g=new THREE.Group();
+ g.add(at(box(.28,.085,.28,M.piano),0,.0425,0));
+ g.add(at(box(.23,.05,.23,M.piano),0,.11,0));
+ g.add(at(plaque(.2,.05,[{t:l1,w:800,s:.5},{t:l2,w:700,s:.5}],'#d7d8dc'),0,.0425,.1405));
+ const y=.135;
+ const prof=[[0,0],[.095,0],[.095,.012],[.075,.022],[.05,.045],[.026,.07],[.02,.13],[.036,.145],[.036,.155],[.02,.168],[.023,.18],[.055,.2],[.1,.24],[.132,.3],[.145,.38],[.15,.44],[.157,.452],[.152,.458],[.142,.448],[.137,.39],[.125,.31],[.09,.255],[.03,.225],[0,.22]].map(([r,h])=>[r,h+y]);
+ g.add(lathe(prof,M.chrome,128));
+ for(const s of[-1,1]){const t=new THREE.Mesh(new THREE.TorusGeometry(.075,.011,16,64,Math.PI),M.chrome);t.rotation.z=-s*Math.PI/2;t.position.set(s*.13,y+.34,0);t.scale.set(1,1.15,1);g.add(t)}
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(.153,.006,12,128),M.chrome);rim.rotation.x=Math.PI/2;rim.position.y=y+.452;g.add(rim);
+ const et=ctex(512,160,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(20,22,26,.92)';x.textAlign='center';x.textBaseline='middle';x.font=F(800,mark.length>3?96:130);x.fillText(mark,W/2,H/2+6)});
+ const en=new THREE.Mesh(new THREE.CylinderGeometry(.1535,.148,.07,64,1,true,-.75,1.5),new THREE.MeshStandardMaterial({map:et,transparent:true,metalness:.7,roughness:.35,polygonOffset:true,polygonOffsetFactor:-2}));en.position.y=y+.395;g.add(en);
+ g.userData.h=y+.5;return g;
+}
+
+function fr35(){
+ const g=new THREE.Group();
+ g.add(at(box(.36,.075,.17,M.brushedGold),0,.0375,0));
+ g.add(at(plaque(.3,.05,[{t:'2016',w:700,s:.42},{t:'FORMULA RENAULT 3.5',w:800,s:.42},{t:'CHAMPION',w:700,s:.42}],'#d0a958','#2a210f'),0,.0375,.0855));
+ const W=600,H=1330;
+ const front=ctex(W,H,(x)=>{noise(x,W,H,14,'#18181a');
+  const gd=x.createLinearGradient(0,0,W,0);gd.addColorStop(0,'#a27c2c');gd.addColorStop(.5,'#f0cb72');gd.addColorStop(1,'#a8822f');x.fillStyle=gd;
+  const q=66;for(let r=0;r<4;r++)for(let c=0;c<7;c++){if((r+c)%2||r*1.6+c*.4>5.2)continue;x.save();x.translate(c*q*1.15-10+r*20,40+r*q*.95);x.rotate(-.25);x.fillRect(0,0,q*.9,q*.75);x.restore()}
+  x.strokeStyle='#e8e8e8';x.lineWidth=5;x.beginPath();x.moveTo(60,690);x.bezierCurveTo(120,640,210,650,260,636);x.lineTo(370,626);x.lineTo(400,600);x.lineTo(470,600);x.lineTo(500,640);x.lineTo(560,650);x.lineTo(560,690);x.closePath();x.stroke();
+  x.beginPath();x.arc(150,690,26,0,7);x.arc(470,690,26,0,7);x.stroke();
+  x.fillStyle='#bbb';x.fillRect(0,742,W,4);x.fillRect(0,1060,W,4);x.fillRect(0,1190,W,4);
+  x.fillStyle=gd;x.textAlign='center';x.font='italic '+F(800,108);x.fillText('FORMULA',W/2,860);x.font='italic '+F(800,118);x.fillText('RENAULT',W/2,1000);x.font='italic '+F(800,150);x.fillText('3.5',W/2,1290)});
+ const fm=new THREE.MeshStandardMaterial({map:front,metalness:.55,roughness:.42});
+ const blk=new THREE.Mesh(new THREE.BoxGeometry(.28,.62,.07),[M.matteBlack,M.matteBlack,M.matteBlack,M.matteBlack,fm,M.matteBlack]);
+ blk.position.y=.075+.31;g.add(blk);
+ const one=new THREE.Shape();one.moveTo(0,0);one.lineTo(.052,0);one.lineTo(.052,.19);one.lineTo(.012,.19);one.quadraticCurveTo(-.01,.19,-.02,.17);one.lineTo(-.02,.15);one.lineTo(0,.15);one.closePath();
+ const o=new THREE.Mesh(new THREE.ExtrudeGeometry(one,{depth:.012,bevelEnabled:true,bevelThickness:.003,bevelSize:.003,bevelSegments:3}),M.gold);
+ o.position.set(-.018,.075+.62-.29,.034);g.add(o);
+ g.userData.h=.72;return g;
+}
+
+/* ---------- trophy wall: dark panelled shelving, floor to ceiling ---------- */
+const CEIL=5.75,SEC=2.45,IW=SEC*3,HW=IW/2,Y0=.5,SH=[Y0,1.72,2.94,4.16],YT=5.38;
+const cab=new THREE.Group();scene.add(cab);
+M.brass=M.chrome;
+const lac=M.piano;
+// tongue-and-groove boards
+const boards=(base,w=1024,h=1024,n=10)=>ctex(w,h,(x,W,H)=>{noise(x,W,H,6,base);const bw=W/n;for(let i=0;i<n;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*.025})`;x.fillRect(i*bw,0,bw,H);x.fillStyle='rgba(0,0,0,.55)';x.fillRect(i*bw,0,3,H);x.fillStyle='rgba(255,255,255,.06)';x.fillRect(i*bw+3,0,2,H)}});
+const bT=boards('#2a3337');bT.wrapS=bT.wrapT=THREE.RepeatWrapping;
+const bB=ctex(1024,64,(x,W,H)=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);for(let i=0;i<10;i++){x.fillStyle='#000';x.fillRect(i*W/10,0,4,H)}},false);bB.wrapS=bB.wrapT=THREE.RepeatWrapping;
+const panel=(w,h)=>{const t=bT.clone();t.repeat.set(w/1.2,h/3);t.needsUpdate=true;const b=bB.clone();b.repeat.set(w/1.2,1);b.needsUpdate=true;return new THREE.MeshStandardMaterial({map:t,bumpMap:b,bumpScale:1.2,roughness:.75,color:0xb8c2c6})};
+const paintM=new THREE.MeshStandardMaterial({color:0x232b2f,roughness:.6});
+const edgeM=new THREE.MeshStandardMaterial({color:0x2a3337,roughness:.5});
+// back wall of boards behind the shelving and across the room
+const backW=new THREE.Mesh(new THREE.PlaneGeometry(40,CEIL),panel(40,CEIL));backW.position.set(0,CEIL/2,-.42);scene.add(backW);
+// base plinth
+cab.add(at(box(IW+.3,Y0,.62,paintM),0,Y0/2,-.1));
+cab.add(at(box(IW+.3,.06,.64,edgeM),0,Y0-.03,-.1));
+// pilasters between sections and at the ends
+for(let k=0;k<=3;k++){const x=-HW+k*SEC;
+ cab.add(at(box(.16,CEIL-Y0,.6,paintM),x,(CEIL+Y0)/2,-.11));
+ for(const s of[-1,1])cab.add(at(box(.012,CEIL-Y0-.2,.01,new THREE.MeshStandardMaterial({color:0x151b1e,roughness:.7})),x+s*.045,(CEIL+Y0)/2,.193));
+}
+// cornice
+cab.add(at(box(IW+.4,.24,.66,paintM),0,CEIL-.12,-.09));
+cab.add(at(box(IW+.44,.04,.7,edgeM),0,CEIL-.26,-.08));
+// shelves: thick painted boards with a lit strip underneath
+for(const y of [...SH.slice(1),YT]){
+ cab.add(at(box(IW,.055,.58,paintM),0,y-.0275,-.12));
+ cab.add(at(box(IW,.06,.02,edgeM),0,y-.03,.17));
+}
+cab.add(at(box(IW,.02,.58,paintM),0,Y0+.01,-.12));
+// side walls (same boards), to close the alcove
+for(const sx of[-1,1]){const p=new THREE.Mesh(new THREE.PlaneGeometry(1.2,CEIL),panel(1.2,CEIL));p.rotation.y=-sx*Math.PI/2;p.position.set(sx*(HW+.08),CEIL/2,.18);}
+const bays=SH.map((lo,i)=>[lo,SH[i+1]||YT]);
+bays.forEach(([lo,hi])=>{
+ const ra=new THREE.RectAreaLight(0xffd2a0,2.4,IW-.2,.3);ra.position.set(0,hi-.07,.08);ra.lookAt(0,lo,.0);cab.add(ra);
+});
+// floor: dark oiled boards
+const parq=ctex(1024,1024,(x,W,H)=>{x.fillStyle='#120c08';x.fillRect(0,0,W,H);const bw=128;
+ for(let c=0;c<W/bw;c++){let y=-Math.random()*600;while(y<H){const L=420+Math.random()*420;x.fillStyle=`hsl(${24+Math.random()*6},${30+Math.random()*8}%,${12+Math.random()*5}%)`;x.fillRect(c*bw+1,y+1,bw-2,L-2);y+=L}}});
+parq.wrapS=parq.wrapT=THREE.RepeatWrapping;parq.repeat.set(9,9);parq.rotation=Math.PI/2;
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshPhysicalMaterial({map:parq,roughness:.4,clearcoat:.4,clearcoatRoughness:.3}));
+floor.rotation.x=-Math.PI/2;scene.add(floor);
+scene.add(new THREE.HemisphereLight(0xffe6c8,0x0a0806,.14));
+const key=new THREE.SpotLight(0xffd8a8,4,18,.5,.9,1.6);key.position.set(1.5,6,7);key.target.position.set(0,2.4,0);scene.add(key,key.target);
+const WZ=.2,OX=HW;
+// shadow-ish
+const shadowT=ctex(256,256,(x,W,H)=>{const r=x.createRadialGradient(W/2,H/2,0,W/2,H/2,W/2);r.addColorStop(0,'rgba(0,0,0,.75)');r.addColorStop(.6,'rgba(0,0,0,.25)');r.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=r;x.fillRect(0,0,W,H)});
+const shM=new THREE.MeshBasicMaterial({map:shadowT,transparent:true,depthWrite:false});
+
+/* ---------- place trophies ---------- */
+const build={lm25:()=>leMans('2025'),lm26:()=>leMans('2026'),seb:sebring,wing:wingfoot,bish:imsaChamp,lmc:lmCup,f3:()=>lmCup(M.gold,'F3','2010','GERMAN F3 · 2010','rgba(60,40,10,.9)'),fr35:fr35,mos:mosport,plm25:()=>petitLM('2025'),plm26:()=>petitLM('2026'),rda26:roadAmerica,mos26:mosport26,elms24:elmsCup,gp2:()=>f3cup('GP2','GP2 SERIES · BAHRAIN','2012 · WINNER'),fr16:()=>f3cup('FR 1.6','FORMULA RENAULT 1.6 · SPA','2004 · WINNER'),fr20lm:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · LE MANS','2006 · WINNER'),fr20mc:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · MAGNY-COURS','2006 · WINNER')};
+const BIG={mos:1.15,mos26:1.15,rda26:1.15,elms24:1.15};
+const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.55],lm26:[3,.55],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC],rda26:[2,-SEC+.72],wing:[2,-.55],elms24:[2,.55],plm25:[2,SEC-.5],plm26:[2,SEC+.5],fr16:[1,-SEC],fr20lm:[1,-.55],fr20mc:[1,.55],gp2:[1,SEC]};
+const S=1.06;const pick=[];
+DATA.forEach((d,i)=>{
+ const [b,x]=layout[d.id];const g=build[d.id]();const sc=S*(BIG[d.id]||1);g.scale.setScalar(sc);
+ g.position.set(x,SH[b]+.001,-.14);cab.add(g);g.userData.onPlace?.(g);
+ const sh=new THREE.Mesh(new THREE.PlaneGeometry(.62,.42),shM);sh.rotation.x=-Math.PI/2;sh.position.set(x,SH[b]+.002,-.14);cab.add(sh);
+ const top=bays[b][1];
+ const sp=new THREE.SpotLight(0xffe2bc,d.id==='seb'?1.6:3.2,2.2,.36,.7,1.2);sp.position.set(x,top-.07,.05);sp.target.position.set(x,SH[b]+.3,-.14);cab.add(sp,sp.target);
+ cab.add(at(cyl(.025,.025,.008,M.led,24),x,top-.06,.05));
+ const lab=plaque(.36,.05,[{t:`${d.name.toUpperCase()} · ${d.year}`,w:700,s:.62}],'#1b1b1c','#ffd200',.2);
+ lab.position.set(x,SH[b]-.03,.181);lab.scale.setScalar(.8);cab.add(lab);
+ 
+ d.g=g;d.h=g.userData.h*sc;d.c=new THREE.Vector3(x,SH[b]+d.h/2,-.14);
+ g.traverse(o=>{if(o.isMesh){o.userData.tid=i;pick.push(o)}});
+});
+
+/* ---------- post ---------- */
+const rt=new THREE.WebGLRenderTarget(innerWidth,innerHeight,{type:THREE.HalfFloatType,samples:4});
+const composer=new EffectComposer(renderer,rt);
+composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.3,.35,1.4);composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* ---------- UI ---------- */
+const $=i=>document.getElementById(i);
+$('nav').innerHTML=DATA.map((d,i)=>`<button data-i="${i}">${d.name}<b>${d.year}</b></button>`).join('');
+let focus=-1,anim=null,idle=0,touched=false;
+function fly(pos,tgt,ms=1100){anim={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:tgt,s:performance.now(),ms}}
+function show(i){
+ focus=i;const d=DATA[i];
+ const dist=Math.max(1.35,d.h*2.7)*(innerWidth<innerHeight?1.5:1);
+ fly(d.c.clone().add(new THREE.Vector3(d.c.x*.25,.12,dist)),d.c.clone());
+ $('cy').textContent=d.year;$('ct').textContent=d.name;$('cp').textContent=d.pc||'';$('cp').hidden=!d.pc;$('card').classList.add('show');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+ controls.minDistance=.5;
+}
+function home(){focus=-1;fly(HOME.pos.clone(),HOME.tgt.clone());$('card').classList.remove('show');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));controls.minDistance=1.1}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+$('reset').onclick=home;$('back').onclick=home;
+$('next').onclick=()=>show((focus+1)%DATA.length);$('prev').onclick=()=>show((focus+DATA.length-1)%DATA.length);
+addEventListener('keydown',e=>{if(e.key==='Escape')home();if(focus>=0&&e.key==='ArrowRight')$('next').onclick();if(focus>=0&&e.key==='ArrowLeft')$('prev').onclick()});
+
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let down=null;
+function hit(e){const r=renderer.domElement.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,camera);const h=ray.intersectObjects(pick,false)[0];return h?h.object.userData.tid:-1}
+renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];touched=true;anim=null;$('hint').style.opacity=0});
+renderer.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const t=hit(e);if(t>=0)show(t)}down=null});
+const tip=$('tip');
+renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||down){tip.style.opacity=0;return}const t=hit(e);renderer.domElement.style.cursor=t>=0?'pointer':'grab';if(t>=0){tip.textContent=DATA[t].name+' · '+DATA[t].year;tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.style.opacity=1}else tip.style.opacity=0});
+controls.addEventListener('start',()=>{idle=0});
+
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight)});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+const clock=new THREE.Clock();
+function frame(){
+ const dt=Math.min(clock.getDelta(),.05);
+ if(anim){const k=Math.min(1,(performance.now()-anim.s)/(reduce?1:anim.ms)),e=ease(k);camera.position.lerpVectors(anim.p0,anim.p1,e);controls.target.lerpVectors(anim.t0,anim.t1,e);if(k>=1)anim=null}
+ idle+=dt;
+ if(!touched&&!anim&&!reduce&&focus<0){const a=Math.sin(clock.elapsedTime*.18)*.32;const r=HOME.pos.z;camera.position.x=Math.sin(a)*r;camera.position.z=Math.cos(a)*r}
+ controls.update();
+ composer.render();
+ requestAnimationFrame(frame);
+}
+frame();
+setTimeout(()=>{$('load').style.opacity=0;setTimeout(()=>$('load').remove(),900)},150);
+setTimeout(()=>{$('hint').style.opacity=0},9000);
+window.__ready=true;
+</script>
+</body>
+</html>
