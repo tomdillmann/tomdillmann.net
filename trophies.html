@@ -534,7 +534,7 @@ function lmCupTitle(){
 // ELMS Spa 2026 winner: navy cone base, dark red stem bars, crossing laser-cut navy truss blades (from Tom's podium photo)
 function elmsSpa(){
  const g=new THREE.Group();
- const navy=new THREE.MeshPhysicalMaterial({color:0x2a3566,metalness:.5,roughness:.3,clearcoat:1,clearcoatRoughness:.1});
+ const navy=new THREE.MeshPhysicalMaterial({color:0x34407a,metalness:.6,roughness:.25,clearcoat:1,clearcoatRoughness:.1});
  const red=new THREE.MeshPhysicalMaterial({color:0x7a1622,metalness:.4,roughness:.3,clearcoat:.8});
  // cone base with red rim and the ELMS logo
  const ch=.13;g.add(at(cyl(.062,.094,ch,navy,96),0,ch/2,0));
@@ -821,7 +821,7 @@ const shM=new THREE.MeshBasicMaterial({map:shadowT,transparent:true,depthWrite:f
 
 /* ---------- place trophies ---------- */
 const build={lm25:()=>leMans('2025'),lm26:()=>leMans('2026'),seb:sebring,wing:wingfoot,bish:imsaChamp,lmc:lmCupTitle,f3:()=>lmCup(M.gold,'F3','2010','GERMAN F3 · 2010','rgba(60,40,10,.9)'),fr35:fr35,mos:mosport,plm25:()=>petitLM('2025'),plm26:()=>petitLM('2026'),rda26:roadAmerica,mos26:mosport26,elms24:elmsCup,spa26:elmsSpa,mon15:monacoCup,vc24:()=>elmsVC('2024'),vc25:()=>elmsVC('2025'),gp2:()=>f3cup('GP2','GP2 SERIES · BAHRAIN','2012 · WINNER'),fr16:()=>f3cup('FR 1.6','FORMULA RENAULT 1.6 · SPA','2004 · WINNER'),fr20lm:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · LE MANS','2006 · WINNER'),fr20mc:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · MAGNY-COURS','2006 · WINNER')};
-const BIG={plm25:1.1,plm26:1.1,mon15:1.35,f3:1.15,mos:1.15,mos26:1.15,rda26:1.35,elms24:1.15};
+const BIG={spa26:1.15,plm25:1.1,plm26:1.1,mon15:1.35,f3:1.15,mos:1.15,mos26:1.15,rda26:1.35,elms24:1.15};
 const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.55],lm26:[3,.55],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC],rda26:[2,-SEC+.72],elms24:[2,-.75],spa26:[2,0],wing:[2,.75],mon15:[2,SEC],vc24:[1,-.55],vc25:[1,.55],plm25:[1,-SEC-.5],plm26:[1,-SEC+.5],fr16:[1,SEC-.84],fr20lm:[1,SEC-.28],fr20mc:[1,SEC+.28],gp2:[1,SEC+.84]};
 const S=1.06;const pick=[];
 DATA.forEach((d,i)=>{
