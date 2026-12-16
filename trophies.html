@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tom Dillmann — Trophies</title>
+<title>Tom Dillmann — Trophy wall</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ nav button b{color:var(--y);font-weight:700;margin-left:6px}nav button.on b{colo
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>.sitebar a{color:#F2F2F0;text-decoration:none}.sitebar a:hover{color:#FFE14D}.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
-body>header{top:76px!important}body>header h1,body>header h1 span{text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.8)}</style>
+body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!important}body>header{justify-content:flex-end!important}body>header h1,body>header h1 span{text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.8)}</style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
@@ -54,7 +54,7 @@ body>header{top:76px!important}body>header h1,body>header h1 span{text-shadow:0 
 <div role="navigation" aria-label="Main" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; font-size: 15px; font-weight: 600; background: rgba(28,28,30,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10)">
 <a href="/" style="display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; color: #D4D6D9">My story</a>
 <a href="/season.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; color: #D4D6D9">Season 2027</a>
-<a href="/trophies.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #FFD400; color: #0D0E10" aria-current="page">Trophies</a>
+<a href="/trophies.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #FFD400; color: #0D0E10" aria-current="page">Trophy wall</a>
 </div>
 </div>
 <div id="c"></div>
@@ -107,6 +107,7 @@ const DATA=[
  {id:'fr20mc',pc:'Magny-Cours Winner',name:'Formula Renault 2.0',year:'2006',d:''},
  {id:'elms24',pc:'Winner LMP2',name:'ELMS Le Castellet',year:'2024',d:''},
  {id:'mon15',pc:'3rd Place',name:'Formula Renault 3.5 Monaco',year:'2015',d:''},
+ {id:'spa26',pc:'Winner LMP2',name:'ELMS Spa',year:'2026',d:''},
  {id:'vc24',pc:'Vice Champion LMP2',name:'European Le Mans Series',year:'2024',d:''},
  {id:'vc25',pc:'Vice Champion LMP2',name:'European Le Mans Series',year:'2025',d:''},
  {id:'plm26',pc:'2nd · LMP2',name:'Petit Le Mans',year:'2026',d:'Second place at Michelin Raceway Road Atlanta, for the second year running.'}
@@ -530,6 +531,35 @@ function lmCupTitle(){
  g.userData.h=c1+55*p;return g;
 }
 
+// ELMS Spa 2026 winner: navy cone base, dark red stem bars, crossing laser-cut navy truss blades (from Tom's podium photo)
+function elmsSpa(){
+ const g=new THREE.Group();
+ const navy=new THREE.MeshPhysicalMaterial({color:0x2a3566,metalness:.5,roughness:.3,clearcoat:1,clearcoatRoughness:.1});
+ const red=new THREE.MeshPhysicalMaterial({color:0x7a1622,metalness:.4,roughness:.3,clearcoat:.8});
+ // cone base with red rim and the ELMS logo
+ const ch=.13;g.add(at(cyl(.062,.094,ch,navy,96),0,ch/2,0));
+ g.add(at(new THREE.Mesh(new THREE.TorusGeometry(.062,.003,10,96).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:0xc4202a,roughness:.3})),0,ch,0));
+ g.add(at(cyl(.058,.058,.004,navy,64),0,ch+.002,0));
+ const lg=ctex(512,200,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='#f2f2f2';x.font='italic 900 92px "Arial Black",Arial,sans-serif';x.textAlign='left';x.save();x.transform(1,0,-.18,1,0,0);x.fillText('ELMS',110,110);x.restore();
+  x.font='700 24px Arial,sans-serif';x.fillText('EUROPEAN',110,150);x.fillText('SERIES',110,178);x.fillStyle='#e2542a';x.fillRect(260,128,130,30);x.fillStyle='#fff';x.font='800 22px Arial,sans-serif';x.fillText('LE MANS',272,151)});
+ const sl=Math.atan2(.03,ch);const lm=new THREE.Mesh(new THREE.CylinderGeometry(.0785+.001,.0875+.001,.05,48,1,true,-.55,1.1),new THREE.MeshStandardMaterial({map:lg,transparent:true,roughness:.35,polygonOffset:true,polygonOffsetFactor:-2}));lm.position.y=.047;g.add(lm);
+ // stem: three dark red bars rising and splaying slightly
+ const y0=ch+.004,y1=.255;
+ for(const [ax,tz] of[[-.012,0],[.012,0],[0,.012]]){const b=box(.007,y1-y0,.004,red);b.position.set(ax*1.2,(y0+y1)/2,tz*.6);b.rotation.z=-ax*2.2;b.rotation.x=tz*2;g.add(b)}
+ // truss blades: triangle outlines split by a rib, laser cut from navy sheet
+ const blade=(P0,P1,P2,az,tilt)=>{const M=[(P1[0]+P2[0])/2,(P1[1]+P2[1])/2];
+  const sh=new THREE.Shape([P0,P1,P2].map(([a,b])=>new THREE.Vector2(a,b)));
+  const Q=[P0[0]+.62*(P1[0]-P0[0]),P0[1]+.62*(P1[1]-P0[1])];for(const t of[[P0,Q,M],[Q,P1,M],[P0,M,P2]]){const h=insetPoly(t,.0065);if(Math.abs(h[0][0]-h[1][0])+Math.abs(h[0][1]-h[1][1])>.02)sh.holes.push(new THREE.Path(h.map(([a,b])=>new THREE.Vector2(a,b))))}
+  const me=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.004,bevelEnabled:false}),navy);me.geometry.translate(0,0,-.002);
+  const piv=new THREE.Group();piv.position.y=y1-.03;piv.rotation.y=az;me.rotation.z=tilt;piv.add(me);g.add(piv)};
+ blade([0,0],[-.13,.43],[.035,.39],.45,0);
+ blade([0,0],[.11,.47],[-.045,.38],-.5,0);
+ blade([0,0],[-.04,.44],[.085,.34],1.6,0);
+ blade([0,0],[-.17,.27],[-.03,.34],2.5,0);
+ blade([0,0],[.15,.3],[.04,.37],-2.3,0);
+ g.userData.h=y1-.03+.47;return g;
+}
+
 // IMSA Mosport 2024: traced from Tom's photo (drawing = photo pixels, 900x1200)
 function mosport(){
  const g=new THREE.Group(),k=.000716,ox=525,oy=1078;
@@ -790,9 +820,9 @@ const shadowT=ctex(256,256,(x,W,H)=>{const r=x.createRadialGradient(W/2,H/2,0,W/
 const shM=new THREE.MeshBasicMaterial({map:shadowT,transparent:true,depthWrite:false});
 
 /* ---------- place trophies ---------- */
-const build={lm25:()=>leMans('2025'),lm26:()=>leMans('2026'),seb:sebring,wing:wingfoot,bish:imsaChamp,lmc:lmCupTitle,f3:()=>lmCup(M.gold,'F3','2010','GERMAN F3 · 2010','rgba(60,40,10,.9)'),fr35:fr35,mos:mosport,plm25:()=>petitLM('2025'),plm26:()=>petitLM('2026'),rda26:roadAmerica,mos26:mosport26,elms24:elmsCup,mon15:monacoCup,vc24:()=>elmsVC('2024'),vc25:()=>elmsVC('2025'),gp2:()=>f3cup('GP2','GP2 SERIES · BAHRAIN','2012 · WINNER'),fr16:()=>f3cup('FR 1.6','FORMULA RENAULT 1.6 · SPA','2004 · WINNER'),fr20lm:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · LE MANS','2006 · WINNER'),fr20mc:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · MAGNY-COURS','2006 · WINNER')};
+const build={lm25:()=>leMans('2025'),lm26:()=>leMans('2026'),seb:sebring,wing:wingfoot,bish:imsaChamp,lmc:lmCupTitle,f3:()=>lmCup(M.gold,'F3','2010','GERMAN F3 · 2010','rgba(60,40,10,.9)'),fr35:fr35,mos:mosport,plm25:()=>petitLM('2025'),plm26:()=>petitLM('2026'),rda26:roadAmerica,mos26:mosport26,elms24:elmsCup,spa26:elmsSpa,mon15:monacoCup,vc24:()=>elmsVC('2024'),vc25:()=>elmsVC('2025'),gp2:()=>f3cup('GP2','GP2 SERIES · BAHRAIN','2012 · WINNER'),fr16:()=>f3cup('FR 1.6','FORMULA RENAULT 1.6 · SPA','2004 · WINNER'),fr20lm:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · LE MANS','2006 · WINNER'),fr20mc:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · MAGNY-COURS','2006 · WINNER')};
 const BIG={plm25:1.1,plm26:1.1,mon15:1.35,f3:1.15,mos:1.15,mos26:1.15,rda26:1.35,elms24:1.15};
-const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.55],lm26:[3,.55],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC],rda26:[2,-SEC+.72],elms24:[2,-.55],wing:[2,.55],mon15:[2,SEC],vc24:[1,-.55],vc25:[1,.55],plm25:[1,-SEC-.5],plm26:[1,-SEC+.5],fr16:[1,SEC-.84],fr20lm:[1,SEC-.28],fr20mc:[1,SEC+.28],gp2:[1,SEC+.84]};
+const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.55],lm26:[3,.55],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC],rda26:[2,-SEC+.72],elms24:[2,-.75],spa26:[2,0],wing:[2,.75],mon15:[2,SEC],vc24:[1,-.55],vc25:[1,.55],plm25:[1,-SEC-.5],plm26:[1,-SEC+.5],fr16:[1,SEC-.84],fr20lm:[1,SEC-.28],fr20mc:[1,SEC+.28],gp2:[1,SEC+.84]};
 const S=1.06;const pick=[];
 DATA.forEach((d,i)=>{
  const [b,x]=layout[d.id];const g=build[d.id]();const sc=S*(BIG[d.id]||1);g.scale.setScalar(sc);
