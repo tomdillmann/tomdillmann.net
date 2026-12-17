@@ -346,9 +346,9 @@ function petitLM(year){
  g.add(new THREE.Mesh(fg,flagGlass));
  // frosted chequers + lettering, drawn in photo coordinates
  let cells='';const C=3,R=8;for(let r=0;r<R;r++)for(let c=0;c<C;c++)if((r+c)%2===0){const q=[[c/C,r/R],[(c+1)/C,r/R],[(c+1)/C,(r+1)/R],[c/C,(r+1)/R]].map(([u,v])=>P(u,v).join(','));cells+=`<polygon points="${q.join(' ')}"/>`}
- const frost=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${y0} ${wB} ${hB}" width="${wB*3}" height="${hB*3}"><g fill="#e8eef2" fill-opacity=".3">${cells}</g>
+ const frost=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${y0} ${wB} ${hB}" width="${wB*2}" height="${hB*2}"><g fill="#e8eef2" fill-opacity=".3">${cells}</g>
   <g fill="#fff" fill-opacity=".6" font-family="Arial Black,Arial,sans-serif" font-style="italic" font-weight="900" transform="rotate(-4 315 400)"><text x="312" y="389" text-anchor="middle" font-size="15" letter-spacing="1">MICHELIN</text><text x="318" y="402" text-anchor="middle" font-size="11" letter-spacing="2">RACEWAY</text><text x="306" y="421" text-anchor="middle" font-size="16">Road Atlanta</text></g></svg>`;
- const fm=new THREE.MeshStandardMaterial({map:svgTex(frost,wB*3,hB*3),transparent:true,depthWrite:false,roughness:.6,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2});
+ const fm=new THREE.MeshStandardMaterial({map:svgTex(frost,wB*2,hB*2),transparent:true,depthWrite:false,roughness:.6,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2});
  g.add(new THREE.Mesh(fg,fm));
  // bright polished edge
  const edge=[];for(let i=0;i<=NU;i++)edge.push([i/NU,0]);for(let j=1;j<=NV;j++)edge.push([1,j/NV]);for(let i=NU-1;i>=0;i--)edge.push([i/NU,1]);for(let j=NV-1;j>0;j--)edge.push([0,j/NV]);
@@ -379,7 +379,7 @@ function artSlab(g,k,ox,oy,pts,depth,z,art,face,side){
  for(let i=0;i<uv.count;i++)uv.setXY(i,(p.getX(i)/k+ox-x0)/w,1-((oy-p.getY(i)/k)-y0)/h);
  geo.translate(0,0,z-depth/2);
  let fm=face;
- if(art){const s=Math.min(1536/Math.max(w,h),3),W=Math.round(w*s),H=Math.round(h*s);fm=face.clone();fm.color=new THREE.Color(0xffffff);
+ if(art){const s=Math.min(1024/Math.max(w,h),2.2),W=Math.round(w*s),H=Math.round(h*s);fm=face.clone();fm.color=new THREE.Color(0xffffff);
   fm.map=svgTex(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${y0} ${w} ${h}" width="${W}" height="${H}" preserveAspectRatio="none">${art}</svg>`,W,H)}
  const m=new THREE.Mesh(geo,[fm,side||face]);g.add(m);return m}
 const IMSA_MARK=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 22 L8 0 L32 0 L24 22 Z" fill="#fff"/><path d="M5 20 L11 3 L15 3 L9 20Z M12 20 L18 3 L22 3 L16 20Z" fill="#c4202a"/><path d="M19 20 L25 3 L28 3 L22 20Z" fill="#111"/><text x="36" y="20" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-style="italic" font-size="24" fill="#c4202a" letter-spacing="1">IMSA</text></g>`;
@@ -1171,9 +1171,8 @@ function frame(){
  composer.render();
  requestAnimationFrame(frame);
 }
-(async()=>{try{if(renderer.compileAsync)await renderer.compileAsync(scene,camera);}catch(e){}
-frame();
-setTimeout(()=>{$('load').style.opacity=0;setTimeout(()=>$('load').remove(),900)},150);})();
+// compile every shader program up front (in parallel where the browser supports it) so the first frames don't stall
+renderer.compileAsync(scene,camera).catch(()=>{}).finally(()=>{frame();setTimeout(()=>{$('load').style.opacity=0;setTimeout(()=>$('load').remove(),900)},150)});
 setTimeout(()=>{$('hint').style.opacity=0},9000);
 window.__D=DATA;window.__cc={camera,controls,get anim(){return anim},set anim(v){anim=v}};window.__show=id=>show(DATA.findIndex(d=>d.id===id));
 window.__ready=true;
