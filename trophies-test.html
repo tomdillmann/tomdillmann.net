@@ -38,7 +38,7 @@ nav button b{color:var(--y);font-weight:700;margin-left:6px}nav button.on b{colo
 #load b::after{content:"";display:block;height:100%;width:40%;background:var(--y);animation:ld 1.1s infinite ease-in-out}
 @keyframes ld{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
 #note{position:fixed;right:clamp(16px,3vw,32px);bottom:76px;font-size:13px;color:#77776f;max-width:300px;text-align:right;pointer-events:none}
-@media(max-width:700px){#card{top:auto;bottom:76px;transform:none;right:16px}#note{display:none}#hint{bottom:78px}}
+@media(max-width:700px){#card{top:auto;bottom:70px;transform:none;right:12px;left:12px;width:auto;padding:8px 12px;border-left-width:3px}#card h2{font-size:18px}#card .yr{font-size:22px}#card p{font-size:13px;margin-top:2px}#card .row{margin-top:6px}#card .row button{padding:5px 12px;font-size:13px;min-height:0}#note{display:none}#hint{bottom:78px}}
 @media(prefers-reduced-motion:reduce){#load b::after{animation:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -1256,8 +1256,10 @@ let focus=-1,anim=null,idle=0,touched=false;
 function fly(pos,tgt,ms=1100){anim={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:tgt,s:performance.now(),ms}}
 function show(i){
  focus=i;const d=DATA[i];
- const dist=Math.max(1.35,d.h*2.7)*(innerWidth<innerHeight?1.5:1);
- fly(d.c.clone().add(new THREE.Vector3(d.c.x*.25,.12,dist)),d.c.clone());
+ const port=innerWidth<innerHeight,T=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));let dist=Math.max(1.35,d.h*2.7);
+ // on phones: the trophy fills about 75% of the screen height (and fits the width), framed above the caption
+ const tg=d.c.clone();if(port){const sz=new THREE.Box3().setFromObject(d.g).getSize(new THREE.Vector3());dist=Math.max(.55,Math.max(d.h,sz.y)/.7/(2*T),sz.x/.86/(2*T*camera.aspect));tg.y=d.c.y-d.h/2+Math.max(d.h,sz.y)/2-2*dist*T*.11}
+ fly(tg.clone().add(new THREE.Vector3(d.c.x*.25,.12,dist)),tg);
  $('cy').textContent=d.year;$('ct').textContent=d.name;$('cp').textContent=d.pc||'';$('cp').hidden=!d.pc;$('card').classList.add('show');
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
  controls.minDistance=.5;
