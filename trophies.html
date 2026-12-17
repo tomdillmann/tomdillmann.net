@@ -568,14 +568,14 @@ function elmsSpa(){
  const tri=pts=>new THREE.Shape(pts.map(([a,b])=>new THREE.Vector2(a,b)));
  const ext=(sh,d,m)=>{const geo=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelThickness:.0008,bevelSize:.0008,bevelSegments:1});geo.translate(0,0,-d/2);return new THREE.Mesh(geo,m)};
  // one blade, traced from Tom's photo: narrow gold neck at the axle, low inner top, outer tip rising as it spreads; thick truss bars
- const BL=[[0,0],[.03,0],[.05,.27],[.31,.6],[.075,.47],[.01,.27]];
+ const BL=[[0,0],[.03,0],[.042,.14],[.31,.6],[.075,.47],[.01,.14]];
  const lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
  const A=BL[5],B=BL[2],T=BL[3],I=BL[4],Mo=lerp(B,T,.42),Mi=lerp(A,I,.55);
  const holes=[[I,T,Mo],[Mi,I,Mo],[A,Mi,Mo],[A,Mo,B]].map(t=>insetPoly(t,.013)).filter(h=>{const ar=Math.abs(h.reduce((s,p,j)=>{const q=h[(j+1)%h.length];return s+p[0]*q[1]-q[0]*p[1]},0))/2;return ar>.0004});
  const blade=az=>{const piv=new THREE.Group();piv.position.y=y0;piv.rotation.y=az;g.add(piv);
   const sh=tri(BL);holes.forEach(h=>sh.holes.push(new THREE.Path(h.map(([a,b])=>new THREE.Vector2(a,b)))));
   piv.add(ext(sh,.007,navy));
-  piv.add(ext(tri([[.004,.004],[.028,.004],[.046,.262],[.012,.262]]),.0105,gold))};
+  piv.add(ext(tri([[.004,.004],[.028,.004],[.039,.133],[.011,.133]]),.0105,gold))};
  // five identical blades, exactly 72 degrees apart, one pointing straight at the viewer
  for(let i=0;i<5;i++)blade(-Math.PI/2+i*Math.PI*2/5);
  g.userData.h=y0+.6;return g;
