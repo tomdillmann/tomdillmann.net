@@ -1167,7 +1167,7 @@ function frame(){
  const dt=Math.min(clock.getDelta(),.05);
  if(anim){const k=Math.min(1,(performance.now()-anim.s)/(reduce?1:anim.ms)),e=ease(k);camera.position.lerpVectors(anim.p0,anim.p1,e);controls.target.lerpVectors(anim.t0,anim.t1,e);if(k>=1)anim=null}
  idle+=dt;
- if(!touched&&!anim&&!reduce&&focus<0){const a=Math.sin(clock.elapsedTime*.18)*.32;const r=HOME.pos.z;camera.position.x=Math.sin(a)*r;camera.position.z=Math.cos(a)*r}
+ if(false&&!touched&&!anim&&!reduce&&focus<0){const a=Math.sin(clock.elapsedTime*.18)*.32;const r=HOME.pos.z;camera.position.x=Math.sin(a)*r;camera.position.z=Math.cos(a)*r}
  controls.update();
  composer.render();
  requestAnimationFrame(frame);
