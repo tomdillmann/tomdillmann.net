@@ -895,6 +895,8 @@ const rt=new THREE.WebGLRenderTarget(innerWidth,innerHeight,{type:THREE.HalfFloa
 const composer=new EffectComposer(renderer,rt);
 composer.addPass(new RenderPass(scene,camera));
 const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.3,.35,1.4);composer.addPass(bloom);
+// the custom render target starts at 1x; size it to the screen's pixel ratio now (otherwise it stays soft on Retina until a resize)
+composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);
 composer.addPass(new OutputPass());
 
 /* ---------- UI ---------- */
