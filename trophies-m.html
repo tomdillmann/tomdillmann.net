@@ -1259,8 +1259,10 @@ function show(i){
  const port=innerWidth<innerHeight,T=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));let dist=Math.max(1.35,d.h*2.7);
  $('cy').textContent=d.year;$('ct').textContent=d.name;$('cp').textContent=d.pc||'';$('cp').hidden=!d.pc;$('card').classList.add('show');
  // on phones: frame the trophy in the free space between whatever covers the top (site menu, subtitle) and the caption
- const tg=d.c.clone();if(port){const cv=renderer.domElement,H=innerHeight,free=(x,y)=>{for(let e=document.elementFromPoint(x,y);e&&e!==document.body;e=e.parentElement){if(e===cv||e===wrap)return true;const r=e.getBoundingClientRect(),p=getComputedStyle(e).position;if(r.top<=2&&r.height<H*.5&&r.bottom>=y)return false;if(/fixed|sticky|absolute/.test(p)&&r.height>=H*.5)return true}return true};
-  let top=0;for(let y=4;y<H*.5;y+=6){if(free(innerWidth*.5,y)&&free(innerWidth*.12,y)&&free(innerWidth*.88,y)){top=y;break}}
+ const tg=d.c.clone();if(port){const cv=renderer.domElement,H=innerHeight;
+  // lowest bottom edge of any fixed/sticky overlay that starts in the top third (site menu, subtitle, Full view bar)
+  let top=0;for(const e of document.querySelectorAll('body *')){if(e===wrap||e===cv||e.closest('#card,#nav,#load,#tip'))continue;const p=getComputedStyle(e);if(!/fixed|sticky/.test(p.position)||p.display==='none'||p.visibility==='hidden'||+p.opacity===0)continue;const r=e.getBoundingClientRect();if(r.height>0&&r.top<H/3&&r.height<H*.5&&r.bottom<H*.5)top=Math.max(top,r.bottom)}
+  if(window.matchMedia('(pointer:coarse)').matches)$('tip').style.opacity=0;
   const bot=Math.max(top+H*.3,$('card').getBoundingClientRect().top-8),band=(bot-top)/H,c=(top+bot)/2/H;
   const box=new THREE.Box3().setFromObject(d.g),sz=box.getSize(new THREE.Vector3()),cy=(box.min.y+box.max.y)/2;
   dist=Math.max(.55,sz.y/(.92*band)/(2*T),sz.x/.9/(2*T*camera.aspect));tg.y=cy-(.5-c)*2*dist*T}
