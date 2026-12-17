@@ -1133,7 +1133,9 @@ composer.addPass(new OutputPass());
 
 /* ---------- UI ---------- */
 const $=i=>document.getElementById(i);
-$('nav').innerHTML=DATA.map((d,i)=>`<button data-i="${i}">${d.name}<b>${d.year}</b></button>`).join('');
+// reading order of the wall: top shelf first, left to right, then each lower shelf from the left (the tall C3/C4 bay counts as row 3)
+const ORDER=DATA.map((d,i)=>i).sort((p,q)=>{const r=i=>{const [b,x]=layout[DATA[i].id];return b===0&&x>SEC/2?1:b};return r(q)-r(p)||layout[DATA[p].id][1]-layout[DATA[q].id][1]});
+$('nav').innerHTML=ORDER.map(i=>{const d=DATA[i];return `<button data-i="${i}">${d.name}<b>${d.year}</b></button>`}).join('');
 let focus=-1,anim=null,idle=0,touched=false;
 function fly(pos,tgt,ms=1100){anim={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:tgt,s:performance.now(),ms}}
 function show(i){
@@ -1147,7 +1149,8 @@ function show(i){
 function home(){focus=-1;fly(HOME.pos.clone(),HOME.tgt.clone());$('card').classList.remove('show');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));controls.minDistance=1.1}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 $('reset').onclick=home;$('back').onclick=home;
-$('next').onclick=()=>show((focus+1)%DATA.length);$('prev').onclick=()=>show((focus+DATA.length-1)%DATA.length);
+const step=k=>{const p=ORDER.indexOf(focus),n=ORDER.length;show(ORDER[((p<0?(k>0?-1:0):p)+k+n)%n])};
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
 addEventListener('keydown',e=>{if(e.key==='Escape')home();if(focus>=0&&e.key==='ArrowRight')$('next').onclick();if(focus>=0&&e.key==='ArrowLeft')$('prev').onclick()});
 
 const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let down=null;
