@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>(function(){var q=location.search;if(/still|full/.test(q))return;if(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600)location.replace('/trophies-m.html'+q+location.hash)})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tom Dillmann — Trophy Wall</title>
@@ -39,7 +38,7 @@ nav button b{color:var(--y);font-weight:700;margin-left:6px}nav button.on b{colo
 #load b::after{content:"";display:block;height:100%;width:40%;background:var(--y);animation:ld 1.1s infinite ease-in-out}
 @keyframes ld{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
 #note{position:fixed;right:clamp(16px,3vw,32px);bottom:76px;font-size:13px;color:#77776f;max-width:300px;text-align:right;pointer-events:none}
-@media(max-width:700px){#card{top:auto;bottom:76px;transform:none;right:16px}#note{display:none}#hint{bottom:78px}}
+@media(max-width:700px){#card{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));transform:none;right:12px;left:12px;width:auto;padding:8px 12px;border-left-width:3px}#card h2{font-size:18px}#card .yr{font-size:22px}#card p{font-size:13px;margin-top:2px}#card .row{margin-top:6px}#card .row button{padding:5px 12px;font-size:13px;min-height:0}#note{display:none}#hint{bottom:78px}}
 @media(prefers-reduced-motion:reduce){#load b::after{animation:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -48,7 +47,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=1f720fed" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=1f720fed" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=1f720fed) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=1f720fed)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=e5bb302b" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=e5bb302b" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=e5bb302b) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=e5bb302b)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 </head>
 <body>
 <div class="sitebar" style="position: fixed; top: 0; left: 0; right: 0; z-index: 30; background: rgba(13,14,16,0.72); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid rgba(255,255,255,0.08); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.55; padding: 14px clamp(20px, 4vw, 56px) !important; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; ">
@@ -84,7 +83,6 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -133,7 +131,6 @@ renderer.setSize(innerWidth,innerHeight);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.0;
 wrap.appendChild(renderer.domElement);
-RectAreaLightUniformsLib.init();
 
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x0d0805);
@@ -1202,11 +1199,15 @@ cab.add(at(box(IW,.02,.86,paintM),0,Y0+.01,-.26));
 // side walls (same boards), to close the alcove
 for(const sx of[-1,1]){const p=new THREE.Mesh(new THREE.PlaneGeometry(1.48,CEIL),panel(1.48,CEIL));p.rotation.y=-sx*Math.PI/2;p.position.set(sx*(HW+.08),CEIL/2,.04);}
 const bays=SH.map((lo,i)=>[lo,SH[i+1]||YT]);
-bays.forEach(([lo,hi],i)=>{const w=i===0?IW-SEC-.2:IW-.2,cx=i===0?-SEC/2:0;
- const ra=new THREE.RectAreaLight(0xffd2a0,2.4,w,.3);ra.position.set(cx,hi-.07,.08);ra.lookAt(cx,lo,.0);cab.add(ra);
-});
-// tall C3+C4 bay: its own light from the C2 shelf
-{const ra=new THREE.RectAreaLight(0xffd2a0,2.4,SEC-.2,.3);ra.position.set(SEC,SH[2]-.07,.08);ra.lookAt(SEC,SH[0],0);cab.add(ra)}
+// LITE: no area lights; shelves stay black, only the trophies are lit
+// LED bar along the back top of each bay, with the soft fixed wash it throws on the back wall just below it
+const ledBarM=new THREE.MeshBasicMaterial({color:new THREE.Color(0xf6f4ee).multiplyScalar(1.4),toneMapped:false});
+const washT=ctex(16,256,(x,W,H)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(250,248,242,.07)');g.addColorStop(.25,'rgba(248,246,240,.025)');g.addColorStop(1,'rgba(245,244,240,0)');x.fillStyle=g;x.fillRect(0,0,W,H)});
+const washM=new THREE.MeshBasicMaterial({map:washT,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false});
+const ledBar=(cx,w,lo,hi,ext=.4)=>{cab.add(at(box(w,.012,.014,ledBarM),cx,hi-.03,-.67));cab.add(at(box(w,.02,.03,edgeM),cx,hi-.018,-.66));
+ const h=Math.min(.4,(hi-lo)*.4),p=new THREE.Mesh(new THREE.PlaneGeometry(w+ext,h),washM);p.position.set(cx,hi-.036-h/2,-.697);cab.add(p)};
+bays.forEach(([lo,hi],i)=>{const w=i<=1?IW-SEC-.04:IW-.04,cx=i<=1?-SEC/2:0;ledBar(cx,w,lo,hi,0)});
+ledBar(SEC,SEC-.04,SH[0],SH[2],0);
 const bayTop=(b,x)=>b===0&&x>SEC/2?SH[2]:bays[b][1];
 // floor: dark oiled boards
 const parq=ctex(1024,1024,(x,W,H)=>{x.fillStyle='#120c08';x.fillRect(0,0,W,H);const bw=128;
@@ -1215,7 +1216,8 @@ parq.wrapS=parq.wrapT=THREE.RepeatWrapping;parq.repeat.set(9,9);parq.rotation=Ma
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshPhysicalMaterial({map:parq,roughness:.4,clearcoat:.4,clearcoatRoughness:.3}));
 floor.rotation.x=-Math.PI/2;scene.add(floor);
 scene.add(new THREE.HemisphereLight(0xffe6c8,0x0a0806,.14));
-const key=new THREE.SpotLight(0xffd8a8,4,18,.5,.9,1.6);key.position.set(1.5,6,7);key.target.position.set(0,2.4,0);scene.add(key,key.target);
+const key=new THREE.DirectionalLight(0xffe2c0,.3);key.position.set(1.5,6,7);key.target.position.set(0,2.4,0);scene.add(key,key.target);
+const fill=new THREE.DirectionalLight(0xfff0e0,.08);fill.position.set(-4,3,6);scene.add(fill);
 const WZ=.2,OX=HW;
 // shadow-ish
 const shadowT=ctex(256,256,(x,W,H)=>{const r=x.createRadialGradient(W/2,H/2,0,W/2,H/2,W/2);r.addColorStop(0,'rgba(0,0,0,.75)');r.addColorStop(.6,'rgba(0,0,0,.25)');r.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=r;x.fillRect(0,0,W,H)});
@@ -1232,20 +1234,20 @@ DATA.forEach((d,i)=>{
  g.position.set(x,SH[b]+.001,0);g.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(g,true);const tz=d.id==='spa26'?-.06:Math.max(-.64-bb.min.z,Math.min(-.06,.12-bb.max.z));g.position.z=tz;cab.add(g);g.userData.onPlace?.(g);
  const sh=new THREE.Mesh(new THREE.PlaneGeometry(.62,.42),shM);sh.rotation.x=-Math.PI/2;sh.position.set(x,SH[b]+.002,tz);cab.add(sh);
  const top=bayTop(b,x);
- const sp=new THREE.SpotLight(0xffe2bc,d.id==='seb'?1.6:3.2,2.2,.36,.7,1.2);sp.position.set(x,top-.07,.05);sp.target.position.set(x,SH[b]+.3,tz);cab.add(sp,sp.target);
- cab.add(at(cyl(.025,.025,.008,M.led,24),x,top-.06,.05));
  const lab=plaque(.36,.05,[{t:`${d.name.toUpperCase()} · ${d.year}`,w:700,s:.62}],'#1b1b1c','#ffd200',.2);
  lab.position.set(x,SH[b]-.03,.181);lab.scale.setScalar(.8);cab.add(lab);
  
  d.g=g;d.h=g.userData.h*sc;d.c=new THREE.Vector3(x,SH[b]+d.h/2,tz);
- g.traverse(o=>{if(o.isMesh){o.userData.tid=i;pick.push(o)}});
+ g.traverse(o=>{if(o.isMesh){o.userData.tid=i;pick.push(o);
+  // LITE: trophies carry their own studio reflections, lit the same from every angle without spotlights
+  (Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.isMeshStandardMaterial&&!m.userData.lit){m.userData.lit=1;m.envMap=scene.environment;m.envMapIntensity=m.metalness>.5?.75:.6}})}});
 });
 
 /* ---------- post ---------- */
 const rt=new THREE.WebGLRenderTarget(innerWidth,innerHeight,{type:THREE.HalfFloatType,samples:4});
 const composer=new EffectComposer(renderer,rt);
 composer.addPass(new RenderPass(scene,camera));
-const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.3,.35,1.4);composer.addPass(bloom);
+const bloom={strength:0};// LITE: no bloom pass
 // the custom render target starts at 1x; size it to the screen's pixel ratio now (otherwise it stays soft on Retina until a resize)
 composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);
 composer.addPass(new OutputPass());
@@ -1259,9 +1261,17 @@ let focus=-1,anim=null,idle=0,touched=false;
 function fly(pos,tgt,ms=1100){anim={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:tgt,s:performance.now(),ms}}
 function show(i){
  focus=i;const d=DATA[i];
- const dist=Math.max(1.35,d.h*2.7)*(innerWidth<innerHeight?1.5:1);
- fly(d.c.clone().add(new THREE.Vector3(d.c.x*.25,.12,dist)),d.c.clone());
+ const port=innerWidth<innerHeight,T=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));let dist=Math.max(1.35,d.h*2.7);
  $('cy').textContent=d.year;$('ct').textContent=d.name;$('cp').textContent=d.pc||'';$('cp').hidden=!d.pc;$('card').classList.add('show');
+ // on phones: frame the trophy in the free space between whatever covers the top (site menu, subtitle) and the caption
+ const tg=d.c.clone();if(port){const cv=renderer.domElement,H=innerHeight;
+  // lowest bottom edge of any fixed/sticky overlay that starts in the top third (site menu, subtitle, Full view bar)
+  let top=0;for(const e of document.querySelectorAll('body *')){if(e===wrap||e===cv||e.closest('#card,#nav,#load,#tip'))continue;const p=getComputedStyle(e);if(!/fixed|sticky/.test(p.position)||p.display==='none'||p.visibility==='hidden'||+p.opacity===0)continue;const r=e.getBoundingClientRect();if(r.height>0&&r.top<H/3&&r.height<H*.5&&r.bottom<H*.5)top=Math.max(top,r.bottom)}
+  if(window.matchMedia('(pointer:coarse)').matches)$('tip').style.opacity=0;
+  const bot=Math.max(top+H*.3,$('card').getBoundingClientRect().top-8),band=(bot-top)/H,c=(top+bot)/2/H;
+  const box=new THREE.Box3().setFromObject(d.g),sz=box.getSize(new THREE.Vector3()),cy=(box.min.y+box.max.y)/2;
+  dist=Math.max(.55,sz.y/(.92*band)/(2*T),sz.x/.9/(2*T*camera.aspect));tg.y=cy-(.5-c)*2*dist*T}
+ fly(tg.clone().add(new THREE.Vector3(d.c.x*.25,.12,dist)),tg);
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
  controls.minDistance=.5;
 }
