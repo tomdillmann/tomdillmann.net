@@ -47,7 +47,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=2b0f4211" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=2b0f4211" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=2b0f4211) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=2b0f4211)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=c598e1be" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=c598e1be" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=c598e1be) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=c598e1be)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 </head>
 <body>
 <div class="sitebar" style="position: fixed; top: 0; left: 0; right: 0; z-index: 30; background: rgba(13,14,16,0.72); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid rgba(255,255,255,0.08); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.55; padding: 14px clamp(20px, 4vw, 56px) !important; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; ">
@@ -99,7 +99,7 @@ const DATA=[
  {id:'bish',pc:'Driver\u2019s Champion LMP2',name:'IMSA Championship',year:'2024',d:'The IMSA championship trophy, for the 2024 LMP2 title.'},
  {id:'lmc',pc:'Driver Champion LMP3',name:'Michelin Le Mans Cup',year:'2022',d:'Polished cup with the open vertical slot.'},
  {id:'f3',pc:'Driver Champion',name:'German Formula 3',year:'2010',d:'German Formula 3 championship cup.'},
- {id:'fr35',pc:'Driver Champion',name:'Formula Renault 3.5',year:'2016',d:'Black and gold block trophy with the chequered flag and the raised “1”.'},
+ {id:'fr35',pc:'Driver Champion',name:'Formula Renault 3.5',year:'2016',d:''},
  {id:'mos',pc:'Winner Overall',name:'IMSA Mosport',year:'2024',d:'Race win at Canadian Tire Motorsport Park. First place driver, Le Mans Prototype 2.'},
  {id:'ind24',pc:'2nd · LMP2',name:'IMSA Indianapolis',year:'2024',d:''},
  {id:'ind25',pc:'2nd · LMP2',name:'IMSA Indianapolis',year:'2025',d:''},
@@ -326,21 +326,22 @@ function petitLM(year){
  // main block: chamfered vertical edges, bevelled top
  oct(82,14,133,28,wood);octF(82,14,68,10,18,161,wood);
  const date=year==='2026'?'October 3, 2026':'October 11, 2025';
- const pt=ctex(580,405,(x,W,H)=>{x.fillStyle='#0d0d0d';x.fillRect(0,0,W,H);x.strokeStyle='#c9a24a';x.lineWidth=10;x.strokeRect(8,8,W-16,H-16);x.lineWidth=3;x.strokeRect(24,24,W-48,H-48);
-  x.fillStyle='#c4202a';x.fillRect(W/2-62,40,124,34);x.fillStyle='#fff';x.textAlign='center';x.font='italic 900 26px Arial,sans-serif';x.fillText('MOTUL',W/2,66);
-  x.strokeStyle='#d3ad55';x.lineWidth=4;x.beginPath();x.ellipse(W/2,128,150,42,0,0,7);x.stroke();x.fillStyle='#d3ad55';x.font='italic 900 34px Arial,sans-serif';x.fillText('Petit LE MANS',W/2,140);
-  x.font='700 13px Arial,sans-serif';x.fillText('ROAD ATLANTA',W/2,186);
-  x.font='800 38px Arial,sans-serif';x.fillText(date,W/2,256);x.fillText('LMP2',W/2,304);x.fillText('SECOND PLACE DRIVER',W/2,352)});
+ const pt=ctex(580,405,(x,W,H)=>{const sg=x.createLinearGradient(0,0,W,H);sg.addColorStop(0,'#bfc2c7');sg.addColorStop(.5,'#eef0f2');sg.addColorStop(1,'#a9acb2');x.fillStyle=sg;x.fillRect(0,0,W,H);x.fillStyle='#0c0c0d';x.fillRect(20,20,W-40,H-40);x.strokeStyle='#d6d8dc';x.lineWidth=3;x.strokeRect(34,34,W-68,H-68);
+  x.fillStyle='#f2f2f2';x.textAlign='center';x.font='italic 900 30px Arial,sans-serif';x.fillText('MOTUL',W/2,72);
+  x.strokeStyle='#dcdee2';x.lineWidth=4;x.beginPath();x.ellipse(W/2,128,150,42,0,0,7);x.stroke();x.fillStyle='#e8eaee';x.font='italic 900 34px Arial,sans-serif';x.fillText('Petit LE MANS',W/2,140);
+  x.font='700 14px Arial,sans-serif';x.fillText(year==='2026'?'29TH ANNUAL  ·  SEPT. 30 - OCT. 3, 2026':'28TH ANNUAL  ·  OCT. 8 - 11, 2025',W/2,188);x.font='italic 900 18px Arial,sans-serif';x.fillText('IMSA',W/2,214);
+  x.font='800 38px Arial,sans-serif';x.fillText(date,W/2,262);x.fillText('LMP2',W/2,308);x.fillText('SECOND PLACE DRIVER',W/2,354)});
  const pq=new THREE.Mesh(new THREE.PlaneGeometry(E(116),E(81)),new THREE.MeshStandardMaterial({map:pt,metalness:.6,roughness:.35}));pq.position.set(0,E(78),E(82)+.0008);g.add(pq);
  // glass ball and the small knob under the flag
  const glassM=new THREE.MeshPhysicalMaterial({color:0xf2fbff,metalness:0,roughness:.03,transmission:1,thickness:.06,ior:1.5,envMapIntensity:1.1});
  g.add(at(new THREE.Mesh(new THREE.SphereGeometry(E(52),48,32),glassM),0,E(185+46),0));
  const kn=new THREE.Mesh(new THREE.SphereGeometry(E(27),32,20),glassM);kn.scale.y=.85;kn.position.set(E(3),E(795-515),0);g.add(kn);
+ const zc=[[0,120],[.18,18],[.38,-28],[.58,-12],[.8,26],[1,8]],Zv=v=>{for(let i=0;i<zc.length-1;i++){const [v0,z0]=zc[i],[v1,z1]=zc[i+1];if(v<=v1){const t=(v-v0)/(v1-v0),s=t*t*(3-2*t);return z0+(z1-z0)*s}}return zc[zc.length-1][1]},ZF=(u,v)=>(Zv(v)-120*(1-v)*(1-v)*(1-u)+22*(u-.5)*Math.sin(v*Math.PI))*k;
  // wavy flag: bilinear patch through the photo corners, bent in depth
  const BL=[212,452],BR=[362,522],TL=[325,25],TR=[455,215],NU=24,NV=48;
  const P=(u,v)=>[(1-u)*(1-v)*BL[0]+u*(1-v)*BR[0]+(1-u)*v*TL[0]+u*v*TR[0],(1-u)*(1-v)*BL[1]+u*(1-v)*BR[1]+(1-u)*v*TL[1]+u*v*TR[1]];
  const x0=200,y0=15,wB=270,hB=520,pos=[],uvs=[],idx=[];
- for(let j=0;j<=NV;j++)for(let i=0;i<=NU;i++){const u=i/NU,v=j/NV,[px,py]=P(u,v);const z=.028*Math.sin(u*Math.PI*1.25-.35)+.018*Math.sin(v*Math.PI*1.4)*(u-.3);
+ for(let j=0;j<=NV;j++)for(let i=0;i<=NU;i++){const u=i/NU,v=j/NV,[px,py]=P(u,v);const z=ZF(u,v);
   pos.push((px-ox)*k,(oy-py)*k,z);uvs.push((px-x0)/wB,1-(py-y0)/hB)}
  for(let j=0;j<NV;j++)for(let i=0;i<NU;i++){const a=j*(NU+1)+i,b=a+1,c=a+NU+1,d=c+1;idx.push(a,b,d,a,d,c)}
  const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));fg.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));fg.setIndex(idx);fg.computeVertexNormals();
@@ -354,8 +355,19 @@ function petitLM(year){
  g.add(new THREE.Mesh(fg,fm));
  // bright polished edge
  const edge=[];for(let i=0;i<=NU;i++)edge.push([i/NU,0]);for(let j=1;j<=NV;j++)edge.push([1,j/NV]);for(let i=NU-1;i>=0;i--)edge.push([i/NU,1]);for(let j=NV-1;j>0;j--)edge.push([0,j/NV]);
- const ev=edge.map(([u,v])=>{const [px,py]=P(u,v);return new THREE.Vector3((px-ox)*k,(oy-py)*k,.028*Math.sin(u*Math.PI*1.25-.35)+.018*Math.sin(v*Math.PI*1.4)*(u-.3))});
+ const ev=edge.map(([u,v])=>{const [px,py]=P(u,v);return new THREE.Vector3((px-ox)*k,(oy-py)*k,ZF(u,v))});
  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ev,true),300,.0022,6,true),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.05,transmission:.6,thickness:.004,transparent:true,opacity:.8})));
+
+ // side plates on the block: IMSA logo on the left, WeatherTech badge on the right (silver frame, black field)
+ const sideArt=(inner)=>svgTex(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 405" width="580" height="405"><defs><linearGradient id="sf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfc2c7"/><stop offset=".5" stop-color="#eef0f2"/><stop offset="1" stop-color="#a9acb2"/></linearGradient></defs><rect width="580" height="405" fill="url(#sf)"/><rect x="20" y="20" width="540" height="365" fill="#0c0c0d"/>${inner}</svg>`,580,405,'#fff');
+ const imsaIn=`<g transform="translate(118 160) scale(3.2)"><path d="M0 22 L8 0 L13 0 L5 22Z M8 22 L16 0 L21 0 L13 22Z M16 22 L24 0 L29 0 L21 22Z" fill="#e8eaee"/><text x="34" y="21" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-style="italic" font-size="25" fill="#e8eaee">IMSA</text></g>`;
+ const wtIn=`<g transform="translate(70 80) scale(1.49) translate(-362 -482)">${WT_ART}</g>`;
+ [[-1,imsaIn],[1,wtIn]].forEach(([sx,inner])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(E(116),E(81)),new THREE.MeshStandardMaterial({map:sideArt(inner),metalness:.6,roughness:.35}));m.position.set(sx*(E(82)+.0008),E(78),0);m.rotation.y=sx*Math.PI/2;g.add(m)});
+ // frosted continents and grid etched into the glass globe
+ const gt=ctex(1024,512,(x,W,H)=>{x.clearRect(0,0,W,H);x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;for(let i=0;i<12;i++){x.beginPath();x.moveTo(i*W/12,0);x.lineTo(i*W/12,H);x.stroke()}for(let j=1;j<6;j++){x.beginPath();x.moveTo(0,j*H/6);x.lineTo(W,j*H/6);x.stroke()}
+  x.fillStyle='rgba(255,255,255,.55)';const C=[[[120,90],[250,70],[300,130],[260,200],[210,215],[180,260],[140,200],[100,150]],[[230,270],[290,280],[300,340],[270,420],[245,440],[235,360]],[[470,90],[560,70],[600,120],[540,140],[500,130]],[[480,170],[560,160],[590,230],[560,330],[520,360],[500,280],[470,220]],[[580,80],[780,60],[900,110],[860,190],[780,220],[700,200],[620,160]],[[800,320],[900,310],[920,370],[840,390]]];
+  C.forEach(p=>{x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fill()})},true);
+ const gl=new THREE.Mesh(new THREE.SphereGeometry(E(52)*1.004,48,32),new THREE.MeshStandardMaterial({map:gt,transparent:true,roughness:.6,depthWrite:false}));gl.position.set(0,E(185+46),0);g.add(gl);
  g.userData.h=(oy-25)*k;return g;
 }
 
@@ -968,14 +980,23 @@ function wingfoot(){
  const bx=(x1,y1,x2,y2,d,m,z=0)=>{const b=box((x2-x1)*k,(y2-y1)*k,d*k,m);b.position.set(X((x1+x2)/2),Y((y1+y2)/2),z);g.add(b);return b};
  bx(345,1162,905,1222,320,M.gold);
  bx(415,980,835,1162,230,M.gold);
- const pt=ctex(740,290,(x,W,H)=>{x.fillStyle='#caa04e';x.fillRect(0,0,W,H);x.strokeStyle='#5a4214';x.lineWidth=7;x.strokeRect(4,4,W-8,H-8);x.fillStyle='#3a2a0c';x.textAlign='center';
-  x.font='italic 700 88px Arial, Helvetica, sans-serif';x.fillText('ELMS',180,160);x.font='600 21px Arial, Helvetica, sans-serif';x.fillText('EUROPEAN LE MANS SERIES',180,208);
-  x.font='700 36px Arial, Helvetica, sans-serif';['GOODYEAR','WINGFOOT','SEASON AWARD','2025'].forEach((t,i)=>x.fillText(t,544,104+i*52))});
- const pq=new THREE.Mesh(new THREE.PlaneGeometry(370*k,145*k),new THREE.MeshStandardMaterial({map:pt,metalness:.85,roughness:.35}));pq.position.set(X(625),Y(1072.5),115*k+.001);g.add(pq);
+ // front plate: polished gold, frosted (white) engraving: circuit-style border with rivets, ELMS logo, LMP2 SEASON CHAMPION 2025 (Tom's photo)
+ const pq=new THREE.Mesh(new THREE.PlaneGeometry(370*k,145*k),new THREE.MeshStandardMaterial({color:0xf0c25a,metalness:1,roughness:.12,envMap:M.gold.envMap,envMapIntensity:.6}));pq.position.set(X(625),Y(1072.5),115*k+.001);g.add(pq);
+ const frost=new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,metalness:.1,roughness:.7,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+ const et=ctex(1110,435,(x,W,H)=>{x.clearRect(0,0,W,H);x.strokeStyle='rgba(245,242,232,.92)';x.fillStyle='rgba(245,242,232,.92)';x.lineWidth=3;
+  const b=[[40,40],[230,40],[230,62],[330,62],[330,40],[640,40],[640,62],[760,62],[760,40],[1070,40],[1070,140],[1048,140],[1048,300],[1070,300],[1070,395],[760,395],[760,372],[640,372],[640,395],[330,395],[330,372],[230,372],[230,395],[40,395],[40,300],[62,300],[62,140],[40,140]];
+  x.beginPath();b.forEach(([a,c],i)=>i?x.lineTo(a,c):x.moveTo(a,c));x.closePath();x.stroke();
+  [[120,62],[300,62],[410,62],[560,62],[690,62],[900,62],[1000,62],[1048,200],[1048,250],[120,372],[300,372],[560,372],[690,372],[900,372],[62,200],[62,250]].forEach(([a,c])=>{x.beginPath();x.arc(a,c+(c<200?20:-20),9,0,7);x.stroke()});
+  x.textAlign='center';x.font='italic 900 92px "Arial Black",Arial,sans-serif';x.fillText('ELMS',290,250);x.font='700 26px Arial,sans-serif';x.textAlign='left';x.fillText('EUROPEAN',140,295);x.fillText('SERIES',140,325);x.strokeRect(300,270,140,34);x.fillText('LE MANS',312,297);
+  x.textAlign='center';x.font='800 40px Arial,sans-serif';x.fillText('LMP2',800,190);x.fillText('SEASON CHAMPION',800,240);x.fillText('2025',800,290)});
+ const fm2=frost.clone();fm2.map=et;const pe=new THREE.Mesh(new THREE.PlaneGeometry(370*k,145*k),fm2);pe.position.copy(pq.position);pe.position.z+=.0004;g.add(pe);
+ // WINGFOOT AWARD engraved along the front edge of the base top
+ const wt=ctex(1024,96,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(245,242,232,.9)';x.textAlign='center';x.font='800 56px Arial,sans-serif';x.fillText('W I N G F O O T   A W A R D',W/2,68)});
+ const fm3=frost.clone();fm3.map=wt;const wa=new THREE.Mesh(new THREE.PlaneGeometry(420*k,40*k),fm3);wa.rotation.x=-Math.PI/2;wa.position.set(X(625),Y(1162)+.0006,138*k);g.add(wa);
  // stem from the drawing, with "2025"
  const st=svgExtrude(svgShapes([SVGD.stem]),k,625,1222,.03,M.gold,.003);st.position.z=.015;g.add(st);
- const yr=ctex(300,90,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(70,48,12,.9)';x.textAlign='center';x.font='700 76px Arial, Helvetica, sans-serif';x.fillText('2025',W/2,72)});
- const yp=new THREE.Mesh(new THREE.PlaneGeometry(150*k,45*k),new THREE.MeshStandardMaterial({map:yr,transparent:true,metalness:.8,roughness:.4}));yp.position.set(X(650),Y(937),.0185);g.add(yp);
+ const yr=ctex(300,90,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(245,242,232,.92)';x.textAlign='center';x.font='700 76px Arial, Helvetica, sans-serif';x.fillText('2025',W/2,72)});
+ const yp=new THREE.Mesh(new THREE.PlaneGeometry(150*k,45*k),new THREE.MeshStandardMaterial({map:yr,transparent:true,metalness:.1,roughness:.7,depthWrite:false}));yp.position.set(X(650),Y(937),.0185);g.add(yp);
  // winged foot traced from the logo: solid back plus engraved front layer
  const tf=s=>s.map(sh=>{const m=new THREE.Matrix3().set(1.45,0,217,0,1.45,120,0,0,1);const f=p=>p.applyMatrix3(m);const n=new THREE.Shape(sh.getPoints(4).map(f));n.holes=sh.holes.map(h=>new THREE.Path(h.getPoints(4).map(f)));return n});
  const back=svgExtrude(tf(svgShapes([SVGD.wing])),k,625,1222,.03,new THREE.MeshStandardMaterial({color:0x9c7428,metalness:1,roughness:.45,envMap:M.gold.envMap,envMapIntensity:M.gold.envMapIntensity}),.003);back.position.z=.015;g.add(back);
@@ -1071,24 +1092,37 @@ function f3cup(mark='F3',l1='GERMAN F3 CHAMPIONSHIP',l2='2010'){
 }
 
 function fr35(){
- const g=new THREE.Group();
- g.add(at(box(.36,.075,.17,M.brushedGold),0,.0375,0));
- g.add(at(plaque(.3,.05,[{t:'2016',w:700,s:.42},{t:'FORMULA RENAULT 3.5',w:800,s:.42},{t:'CHAMPION',w:700,s:.42}],'#d0a958','#2a210f'),0,.0375,.0855));
- const W=600,H=1330;
- const front=ctex(W,H,(x)=>{noise(x,W,H,14,'#18181a');
-  const gd=x.createLinearGradient(0,0,W,0);gd.addColorStop(0,'#a27c2c');gd.addColorStop(.5,'#f0cb72');gd.addColorStop(1,'#a8822f');x.fillStyle=gd;
-  const q=66;for(let r=0;r<4;r++)for(let c=0;c<7;c++){if((r+c)%2||r*1.6+c*.4>5.2)continue;x.save();x.translate(c*q*1.15-10+r*20,40+r*q*.95);x.rotate(-.25);x.fillRect(0,0,q*.9,q*.75);x.restore()}
-  x.strokeStyle='#e8e8e8';x.lineWidth=5;x.beginPath();x.moveTo(60,690);x.bezierCurveTo(120,640,210,650,260,636);x.lineTo(370,626);x.lineTo(400,600);x.lineTo(470,600);x.lineTo(500,640);x.lineTo(560,650);x.lineTo(560,690);x.closePath();x.stroke();
-  x.beginPath();x.arc(150,690,26,0,7);x.arc(470,690,26,0,7);x.stroke();
-  x.fillStyle='#bbb';x.fillRect(0,742,W,4);x.fillRect(0,1060,W,4);x.fillRect(0,1190,W,4);
-  x.fillStyle=gd;x.textAlign='center';x.font='italic '+F(800,108);x.fillText('FORMULA',W/2,860);x.font='italic '+F(800,118);x.fillText('RENAULT',W/2,1000);x.font='italic '+F(800,150);x.fillText('3.5',W/2,1290)});
- const fm=new THREE.MeshStandardMaterial({map:front,metalness:.55,roughness:.42});
- const blk=new THREE.Mesh(new THREE.BoxGeometry(.28,.62,.07),[M.matteBlack,M.matteBlack,M.matteBlack,M.matteBlack,fm,M.matteBlack]);
- blk.position.y=.075+.31;g.add(blk);
- const one=new THREE.Shape();one.moveTo(0,0);one.lineTo(.052,0);one.lineTo(.052,.19);one.lineTo(.012,.19);one.quadraticCurveTo(-.01,.19,-.02,.17);one.lineTo(-.02,.15);one.lineTo(0,.15);one.closePath();
- const o=new THREE.Mesh(new THREE.ExtrudeGeometry(one,{depth:.012,bevelEnabled:true,bevelThickness:.003,bevelSize:.003,bevelSegments:3}),M.gold);
- o.position.set(-.018,.075+.62-.29,.034);g.add(o);
- g.userData.h=.72;return g;
+ // Formula V8 3.5 2016: traced from Tom's photo (675x900 px). Brass base, black lower block with gold FORMULA V8 3.5, sparkly dark panel with gold chequer cut-outs, raised mirror "1" and white car outline
+ const g=new THREE.Group(),k=.00092,ox=348,oy=855,E=v=>v*k,X=x=>(x-ox)*k,Y=y=>(oy-y)*k;
+ const brass=new THREE.MeshStandardMaterial({color:0xc9a85a,metalness:.85,roughness:.38,envMap:scene.environment,envMapIntensity:.5});
+ const blk=new THREE.MeshPhysicalMaterial({color:0x0b0b0c,roughness:.25,clearcoat:.8,clearcoatRoughness:.15});
+ // brass base with the black engraved text
+ const bt=ctex(1024,166,(x,W,H)=>{const gr=x.createLinearGradient(0,0,W,0);gr.addColorStop(0,'#a8893f');gr.addColorStop(.5,'#d9bd73');gr.addColorStop(1,'#a3843c');x.fillStyle=gr;x.fillRect(0,0,W,H);
+  for(let i=0;i<220;i++){const y=Math.random()*H;x.strokeStyle=`rgba(${Math.random()<.5?'255,240,200':'80,60,20'},${Math.random()*.12})`;x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}
+  x.fillStyle='#1a160c';x.textAlign='center';x.font='600 30px Arial,Helvetica,sans-serif';x.fillText('2016',W/2,52);x.fillText('FORMULA V8 3.5',W/2,90);x.fillText('WINNER',W/2,128)});
+ const bfm=new THREE.MeshStandardMaterial({map:bt,metalness:.8,roughness:.38});
+ const base=new THREE.Mesh(new THREE.BoxGeometry(E(403),E(65),E(170)),[brass,brass,brass,brass,bfm,brass]);base.position.y=E(32.5);g.add(base);
+ // lower black block: FORMULA / V8 / 3.5 in raised gold
+ const lt=ctex(690,480,(x,W,H)=>{x.fillStyle='#0b0b0c';x.fillRect(0,0,W,H);const gd=x.createLinearGradient(0,0,W,H);gd.addColorStop(0,'#8f6c22');gd.addColorStop(.45,'#e9c46a');gd.addColorStop(1,'#9c7728');
+  x.fillStyle=gd;x.textAlign='center';x.font='italic 900 74px "Arial Black",Arial,sans-serif';x.fillText('FORMULA',W/2,90);x.font='italic 900 230px "Arial Black",Arial,sans-serif';x.fillText('V8',W/2,310);
+  x.fillStyle='#55575c';x.fillRect(0,322,W,5);x.fillStyle=gd;x.font='italic 900 118px "Arial Black",Arial,sans-serif';x.fillText('3.5',W/2,452)});
+ const lfm=new THREE.MeshStandardMaterial({map:lt,metalness:.5,roughness:.3});
+ const lb=new THREE.Mesh(new THREE.BoxGeometry(E(345),E(240),E(64)),[blk,blk,blk,blk,lfm,blk]);lb.position.set(X(344.5),Y(648),0);g.add(lb);
+ // upper sparkly panel with tan chequer cut-outs and the white car outline
+ const ut=ctex(746,912,(x,W,H)=>{noise(x,W,H,26,'#26282c');for(let i=0;i<2500;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*.25})`;x.fillRect(Math.random()*W,Math.random()*H,1.5,1.5)}
+  const s=W/373,P=(px,py)=>[(px-152)*s,(py-72)*s];
+  x.fillStyle='#b8955a';[[205,140],[310,118],[408,140],[505,95],[200,238],[285,228],[180,322]].forEach(([cx,cy])=>{x.save();const [a,b]=P(cx,cy);x.translate(a,b);x.rotate(-.32);x.transform(1,0,-.18,1,0,0);x.fillRect(-34*s,-28*s,68*s,56*s);x.restore()});
+  x.strokeStyle='#f2f2f2';x.lineWidth=4*s;x.lineJoin='round';x.lineCap='round';x.beginPath();
+  [[190,518],[215,505],[250,494],[300,488],[352,484],[372,476],[388,466],[394,458],[404,460],[408,470],[440,478],[488,484],[498,490],[470,498],[440,500],[400,508],[300,512],[190,518]].forEach(([a,b],i)=>{const [u,v]=P(a,b);i?x.lineTo(u,v):x.moveTo(u,v)});x.stroke();
+  for(const [cx,cy] of[[262,508],[468,506]]){const [u,v]=P(cx,cy);x.beginPath();x.arc(u,v,20*s,Math.PI,0);x.stroke()}
+  {const [u,v]=P(404,456);x.beginPath();x.moveTo(u,v);x.lineTo(u+28*s,v-8*s);x.stroke()}});
+ const ufm=new THREE.MeshStandardMaterial({map:ut,metalness:.25,roughness:.6});
+ const ub=new THREE.Mesh(new THREE.BoxGeometry(E(373),E(456),E(22)),[blk,blk,blk,blk,ufm,blk]);ub.position.set(X(338.5),Y(300),-E(14));g.add(ub);
+ // raised mirror-polished "1" with gold edges
+ const one=new THREE.Shape([[278,158],[382,158],[398,166],[405,182],[405,410],[338,410],[338,206],[278,206]].map(([a,b])=>new THREE.Vector2(X(a),Y(b))));
+ const om=[new THREE.MeshStandardMaterial({color:0x8a7a62,metalness:1,roughness:.05,envMap:scene.environment,envMapIntensity:1.1}),new THREE.MeshStandardMaterial({color:0xe0b656,metalness:1,roughness:.18,envMap:scene.environment,envMapIntensity:.7})];
+ const o=new THREE.Mesh(new THREE.ExtrudeGeometry(one,{depth:E(10),bevelEnabled:true,bevelThickness:E(1.5),bevelSize:E(1.5),bevelSegments:2}),om);o.position.z=-E(3);g.add(o);
+ g.userData.h=Y(72);return g;
 }
 
 /* ---------- trophy wall: dark panelled shelving, floor to ceiling ---------- */
