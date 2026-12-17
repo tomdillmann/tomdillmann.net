@@ -1171,8 +1171,9 @@ function frame(){
  composer.render();
  requestAnimationFrame(frame);
 }
+(async()=>{try{if(renderer.compileAsync)await renderer.compileAsync(scene,camera);}catch(e){}
 frame();
-setTimeout(()=>{$('load').style.opacity=0;setTimeout(()=>$('load').remove(),900)},150);
+setTimeout(()=>{$('load').style.opacity=0;setTimeout(()=>$('load').remove(),900)},150);})();
 setTimeout(()=>{$('hint').style.opacity=0},9000);
 window.__D=DATA;window.__cc={camera,controls,get anim(){return anim},set anim(v){anim=v}};window.__show=id=>show(DATA.findIndex(d=>d.id===id));
 window.__ready=true;
