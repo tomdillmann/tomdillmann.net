@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <title>Tom Dillmann — Trophy Wall</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -27,6 +28,7 @@ nav button{flex:none;scroll-snap-align:start;font-size:14px;padding:0 14px}
 nav button b{color:var(--y);font-weight:700;margin-left:6px}nav button.on b{color:#111}
 #card{position:fixed;right:clamp(16px,3vw,32px);top:50%;transform:translate(0,-50%);width:min(340px,calc(100vw - 32px));background:var(--card);border:1px solid #2a2a2a;border-left:4px solid var(--y);border-radius:10px;padding:20px 22px;backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
 #card.show{opacity:1;pointer-events:auto}
+#cy::before,#ct::before,#cp::before{content:attr(data-t)}#card a,#card [x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;pointer-events:none}
 #card h2{margin:0 0 2px;font:700 30px/1.05 "Barlow Condensed",sans-serif}
 #card .yr{font:800 46px/1 "Barlow Condensed",sans-serif;color:var(--y)}
 #card p{margin:8px 0 0;color:#cfcfca;font:600 20px/1.2 Barlow,sans-serif}
@@ -1261,7 +1263,7 @@ function fly(pos,tgt,ms=1100){anim={p0:camera.position.clone(),t0:controls.targe
 function show(i){
  focus=i;const d=DATA[i];
  const port=innerWidth<innerHeight,T=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));let dist=Math.max(1.35,d.h*2.7);
- $('cy').textContent=d.year;$('ct').textContent=d.name;$('cp').textContent=d.pc||'';$('cp').hidden=!d.pc;$('card').classList.add('show');
+ $('cy').dataset.t=d.year;$('ct').dataset.t=d.name;$('cp').dataset.t=d.pc||'';$('cp').hidden=!d.pc;$('card').classList.add('show');
  // on phones: frame the trophy in the free space between whatever covers the top (site menu, subtitle) and the caption
  const tg=d.c.clone();if(port){const cv=renderer.domElement,H=innerHeight;
   // lowest bottom edge of any fixed/sticky overlay that starts in the top third (site menu, subtitle, Full view bar)
