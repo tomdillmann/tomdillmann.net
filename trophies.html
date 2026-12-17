@@ -268,21 +268,25 @@ function elmsVC(year){
  const key=[[138,H0],[128,330],[121,450],[118,600],[121,720],[132,840],[150,950],[180,1060],[230,1180]];
  const curve=new THREE.SplineCurve(key.map(([r,h])=>new THREE.Vector2(r,h)));
  const prof=[];for(let i=0;i<=80;i++){const h=H0+(H1-H0)*i/80;let r=key[0][0];for(let j=0;j<=400;j++){const p=curve.getPoint(j/400);if(p.y>=h){r=p.x;break}}prof.push([P(r),P(h)])}
- // slot: left edge near straight, right edge tapering to a rounded tip (from the photo)
- const am=ctex(512,1024,(x,W,H)=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#000';
-  const hv=h=>H-(h-H0)/(H1-H0)*H,uv=a=>W*(.5-a/(2*Math.PI));
-  const L=-.3,bot=260,top=H1;x.beginPath();x.moveTo(uv(L),0);
-  for(let h=top;h>=bot+40;h-=10)x.lineTo(uv(L),hv(h));
-  x.quadraticCurveTo(uv(L),hv(bot),uv(L+.35),hv(bot));x.quadraticCurveTo(uv(.82),hv(bot),uv(.82),hv(bot+60));
-  for(let h=bot+60;h<=top;h+=10){const t=(h-bot-60)/(top-bot-60);x.lineTo(uv(.82-(.82-.3)*Math.pow(t,.8)),hv(h))}
-  x.lineTo(uv(.3),0);x.closePath();x.fill()},false);
- // ELMS logo pierced through the wall, left of the opening near the top
+ // lathe phiStart 0: u=0 front, .25 right (+x), .5 back, .75 left
+ // opening (from the photo): straight left edge just left of centre, right side cut away wide at the top, rounded tip low down
+ const am=ctex(1024,1024,(x,W,H)=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#000';
+  const hv=h=>H-(h-H0)/(H1-H0)*H,U=u=>W*u;const L=-.1,bot=330,R0=.0,R1=.34;
+  const path=()=>{x.beginPath();x.moveTo(U(L),0);for(let h=H1;h>=bot+50;h-=10)x.lineTo(U(L),hv(h));
+   x.bezierCurveTo(U(L),hv(bot-5),U(R0+.01),hv(bot-5),U(R0),hv(bot+50));
+   for(let h=bot+50;h<=H1;h+=10){const t=(h-bot-50)/(H1-bot-50);x.lineTo(U(R0+(R1-R0)*Math.pow(t,1.6)),hv(h))}
+   x.lineTo(U(R1),0);x.closePath()};
+  path();x.fill();x.save();x.translate(W,0);path();x.fill();x.restore()},false);
+ // ELMS logo pierced through the back wall, mirrored so it reads correctly from the front through the opening
  {const im=new Image();im.onload=()=>{const c=am.image,x=c.getContext('2d'),t=document.createElement('canvas');t.width=im.width;t.height=im.height;const tx=t.getContext('2d');tx.drawImage(im,0,0);tx.globalCompositeOperation='source-in';tx.fillStyle='#000';tx.fillRect(0,0,t.width,t.height);
-  const W=c.width,H=c.height,hv=h=>H-(h-H0)/(H1-H0)*H,a0=2.45,a1=1.15,u0=W*(.5-a0/(2*Math.PI)),u1=W*(.5-a1/(2*Math.PI));x.drawImage(t,Math.min(u0,u1),hv(1070),Math.abs(u1-u0),hv(985)-hv(1070));am.needsUpdate=true};im.src=ELMS_LOGO}
+  const W=c.width,H=c.height,hv=h=>H-(h-H0)/(H1-H0)*H,y0=hv(1030),y1=hv(960),hgt=y1-y0;
+  // back radius ~P(165) at that height: logo aspect 652/240 -> arc width in u
+  const wu=(hgt/H*(H1-H0)*652/240)/(2*Math.PI*165);
+  x.save();x.translate(W*(.5+wu/2),y0);x.scale(-1,1);x.drawImage(t,0,0,W*wu,hgt);x.restore();am.needsUpdate=true};im.src=ELMS_LOGO}
  const outer=M.chrome.clone();outer.color=new THREE.Color(0xb4b7bc);outer.envMapIntensity=.8;outer.alphaMap=am;outer.alphaTest=.5;outer.side=THREE.FrontSide;
- const inner=new THREE.MeshStandardMaterial({color:0xa9acb1,metalness:1,roughness:.34,alphaMap:am,alphaTest:.5,side:THREE.BackSide,envMap:M.chrome.envMap});
- g.add(lathe(prof,outer,192,Math.PI));
- g.add(lathe(prof.map(([r,h])=>[r-.0022,h]),inner,192,Math.PI));
+ const inner=new THREE.MeshStandardMaterial({color:0x8e9196,metalness:1,roughness:.4,alphaMap:am,alphaTest:.5,side:THREE.BackSide,envMap:M.chrome.envMap});
+ g.add(lathe(prof,outer,256,0));
+ g.add(lathe(prof.map(([r,h])=>[r-.0022,h]),inner,256,0));
  // ELMS logo printed inside the back wall, below the rim
  const lg=ctex(1024,300,(x,W,H)=>{x.clearRect(0,0,W,H);x.translate(W,0);x.scale(-1,1);x.fillStyle='#2b3038';
   x.font='italic 900 150px "Arial Black",Arial,sans-serif';x.textAlign='left';x.save();const og=x.createLinearGradient(250,40,700,150);og.addColorStop(0,'#f08a3c');og.addColorStop(1,'#d8342a');x.fillStyle=og;x.transform(1,0,-.18,1,0,0);x.fillText('ELMS',250,150);x.fillRect(585,40,250,14);x.restore();
@@ -295,7 +299,6 @@ function elmsVC(year){
  // tilted rim: the front dips lower so the inside back wall shows
  const mats=[outer,inner,lm];
  g.userData.onPlace=(grp)=>{grp.updateMatrixWorld(true);const pl=new THREE.Plane(new THREE.Vector3(.21,-1,-.365).normalize(),0);pl.translate(new THREE.Vector3(0,P(1085),0));pl.applyMatrix4(grp.matrixWorld);mats.forEach(m=>m.clippingPlanes=[pl]);renderer.localClippingEnabled=true};
- g.rotation.y=.85;
  g.userData.h=P(1180);return g;
 }
 // Petit Le Mans: wavy glass chequered flag on a glass ball, mahogany block (traced from Tom's photo, px coords)
