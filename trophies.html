@@ -47,7 +47,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=c598e1be" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=c598e1be" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=c598e1be) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=c598e1be)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=2da777c2" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=2da777c2" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=2da777c2) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=2da777c2)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 </head>
 <body>
 <div class="sitebar" style="position: fixed; top: 0; left: 0; right: 0; z-index: 30; background: rgba(13,14,16,0.72); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid rgba(255,255,255,0.08); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.55; padding: 14px clamp(20px, 4vw, 56px) !important; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; ">
@@ -966,13 +966,11 @@ function sebring(){
  const uv=geo.attributes.uv,ps=geo.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,ps.getX(i)/(2*R)+.5,.5-ps.getZ(i)/(2*R));
  const face=new THREE.MeshStandardMaterial({color:0xe6e7ea,metalness:1,roughness:.18,envMap:M.silver.envMap,envMapIntensity:M.silver.envMapIntensity});
  const p=new THREE.Mesh(geo,face);
- p.rotation.x=Math.PI/2-.07;p.position.set(0,.335,-.02);g.add(p);
+ p.rotation.x=Math.PI/2-.07;p.position.set(0,.313,-.02);g.add(p);
  // engraved lettering, same tone as the Rolex 24 logo on the Daytona trophy
  const pe=new THREE.Mesh(geo,engM(svgTex(SVGD.seb,1056,1056,ENGRAVE)));pe.rotation.copy(p.rotation);pe.position.copy(p.position);g.add(pe);
- const sm=M.matteBlack;
- for(const s of[-1,1]){const l=cyl(.005,.005,.12,sm,8);l.position.set(s*.085,.05,.03);l.rotation.z=s*.35;g.add(l);g.add(at(box(.07,.006,.012,sm),s*.115,.003,.03))}
- g.add(at(box(.28,.012,.03,sm),0,.06,.02));
- g.userData.h=.66;return g;
+ // no stand: the plate rests on its rim, leaning slightly back
+ g.userData.h=.63;return g;
 }
 
 function wingfoot(){
