@@ -258,7 +258,7 @@ function heroStart(){if(started)return; started=true; if(hv&&i===4){hv.muted=tru
 function useSrc(u){if(srcSet)return; srcSet=true; hv.src=u; hv.addEventListener('canplay',heroStart,{once:true}); hv.load();}
 if(hv){var url=hv.getAttribute('data-src');
   var fb=setTimeout(function(){useSrc(url)},7000);
-  try{fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){clearTimeout(fb); useSrc(URL.createObjectURL(b));}).catch(function(){clearTimeout(fb);useSrc(url)});}catch(e){useSrc(url)}
+  try{fetch(url).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(){clearTimeout(fb); useSrc(url);}).catch(function(){clearTimeout(fb);useSrc(url)});}catch(e){useSrc(url)}
   setTimeout(heroStart,15000);
 } else heroStart();
 })();
