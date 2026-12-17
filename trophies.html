@@ -1061,27 +1061,27 @@ const panel=(w,h)=>{const t=bT.clone();t.repeat.set(w/1.2,h/3);t.needsUpdate=tru
 const paintM=new THREE.MeshStandardMaterial({color:0x232b2f,roughness:.6});
 const edgeM=new THREE.MeshStandardMaterial({color:0x2a3337,roughness:.5});
 // back wall of boards behind the shelving and across the room
-const backW=new THREE.Mesh(new THREE.PlaneGeometry(40,CEIL),panel(40,CEIL));backW.position.set(0,CEIL/2,-.56);scene.add(backW);
+const backW=new THREE.Mesh(new THREE.PlaneGeometry(40,CEIL),panel(40,CEIL));backW.position.set(0,CEIL/2,-.70);scene.add(backW);
 // base plinth
-cab.add(at(box(IW+.3,Y0,.76,paintM),0,Y0/2,-.17));
-cab.add(at(box(IW+.3,.06,.78,edgeM),0,Y0-.03,-.17));
+cab.add(at(box(IW+.3,Y0,.90,paintM),0,Y0/2,-.24));
+cab.add(at(box(IW+.3,.06,.92,edgeM),0,Y0-.03,-.24));
 // pilasters between sections and at the ends
 for(let k=0;k<=3;k++){const x=-HW+k*SEC;
- cab.add(at(box(.16,CEIL-Y0,.74,paintM),x,(CEIL+Y0)/2,-.18));
+ cab.add(at(box(.16,CEIL-Y0,.88,paintM),x,(CEIL+Y0)/2,-.25));
  for(const s of[-1,1])cab.add(at(box(.012,CEIL-Y0-.2,.01,new THREE.MeshStandardMaterial({color:0x151b1e,roughness:.7})),x+s*.045,(CEIL+Y0)/2,.193));
 }
 // cornice
-cab.add(at(box(IW+.4,.24,.8,paintM),0,CEIL-.12,-.16));
-cab.add(at(box(IW+.44,.04,.84,edgeM),0,CEIL-.26,-.15));
+cab.add(at(box(IW+.4,.24,.94,paintM),0,CEIL-.12,-.23));
+cab.add(at(box(IW+.44,.04,.98,edgeM),0,CEIL-.26,-.22));
 // shelves: thick painted boards with a lit strip underneath
 // the C3 shelf is left out so C3 and C4 make one tall bay
 for(const y of [...SH.slice(1),YT]){const w=y===SH[1]?IW-SEC:IW,cx=y===SH[1]?-SEC/2:0;
- cab.add(at(box(w,.055,.72,paintM),cx,y-.0275,-.19));
+ cab.add(at(box(w,.055,.86,paintM),cx,y-.0275,-.26));
  cab.add(at(box(w,.06,.02,edgeM),cx,y-.03,.17));
 }
-cab.add(at(box(IW,.02,.72,paintM),0,Y0+.01,-.19));
+cab.add(at(box(IW,.02,.86,paintM),0,Y0+.01,-.26));
 // side walls (same boards), to close the alcove
-for(const sx of[-1,1]){const p=new THREE.Mesh(new THREE.PlaneGeometry(1.34,CEIL),panel(1.34,CEIL));p.rotation.y=-sx*Math.PI/2;p.position.set(sx*(HW+.08),CEIL/2,.11);}
+for(const sx of[-1,1]){const p=new THREE.Mesh(new THREE.PlaneGeometry(1.48,CEIL),panel(1.48,CEIL));p.rotation.y=-sx*Math.PI/2;p.position.set(sx*(HW+.08),CEIL/2,.04);}
 const bays=SH.map((lo,i)=>[lo,SH[i+1]||YT]);
 bays.forEach(([lo,hi],i)=>{const w=i===0?IW-SEC-.2:IW-.2,cx=i===0?-SEC/2:0;
  const ra=new THREE.RectAreaLight(0xffd2a0,2.4,w,.3);ra.position.set(cx,hi-.07,.08);ra.lookAt(cx,lo,.0);cab.add(ra);
@@ -1104,13 +1104,13 @@ const shM=new THREE.MeshBasicMaterial({map:shadowT,transparent:true,depthWrite:f
 
 /* ---------- place trophies ---------- */
 const build={lm25:()=>leMans('2025'),lm26:()=>leMans('2026'),seb:sebring,wing:wingfoot,bish:imsaChamp,lmc:lmCupTitle,f3:()=>lmCup(M.gold,'F3','2010','GERMAN F3 · 2010','rgba(60,40,10,.9)'),fr35:fr35,mos:mosport,plm25:()=>petitLM('2025'),plm26:()=>petitLM('2026'),rda26:roadAmerica,mos26:mosport26,elms24:elmsCup,pcc14:porscheCup,sha15:wecShanghai,spa26:elmsSpa,ind24:()=>indy('2024'),ind25:()=>indy('2025'),wg24:watkinsGlen,dt26:daytona,mon15:monacoCup,vc24:()=>elmsVC('2024'),vc25:()=>elmsVC('2025'),gp2:gp2Bahrain,fr16:()=>f3cup('FR 1.6','FORMULA RENAULT 1.6 · SPA','2004 · WINNER'),fr20lm:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · LE MANS','2006 · WINNER'),fr20mc:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · MAGNY-COURS','2006 · WINNER')};
-const BIG={dt26:1.25,ind24:1.1,ind25:1.1,pcc14:2.5,sha15:2.9,gp2:1.3,spa26:1.27,plm25:1.1,plm26:1.1,mon15:1.35,f3:1.15,mos:1.15,mos26:1.15,rda26:1.35,elms24:1.15};
+const BIG={dt26:1.25,ind24:1.1,ind25:1.1,pcc14:3,sha15:3.48,gp2:1.3,spa26:1.27,plm25:1.1,plm26:1.1,mon15:1.35,f3:1.15,mos:1.15,mos26:1.15,rda26:1.35,elms24:1.15};
 const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.55],lm26:[3,.55],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC],rda26:[2,-SEC+.72],elms24:[2,-.75],spa26:[2,0],wing:[2,.75],mon15:[2,SEC-.74],dt26:[2,SEC],gp2:[2,SEC+.74],sha15:[0,SEC-.58],pcc14:[0,SEC+.55],vc24:[1,.02],vc25:[1,.66],ind24:[1,-SEC-.82],ind25:[1,-SEC-.24],plm25:[1,-SEC+.32],plm26:[1,-SEC+.84],wg24:[1,-.66],fr16:[0,-SEC-.72],fr20lm:[0,-SEC],fr20mc:[0,-SEC+.72]};
 const S=1.06;const pick=[];
 DATA.forEach((d,i)=>{
  const [b,x]=layout[d.id];const g=build[d.id]();const sc=S*(BIG[d.id]||1);g.scale.setScalar(sc);
  // stand each trophy near the front edge of the shelf (front at z .17), not in the middle of the depth
- g.position.set(x,SH[b]+.001,0);g.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(g,true);const tz=Math.max(-.5-bb.min.z,Math.min(-.06,.12-bb.max.z));g.position.z=tz;cab.add(g);g.userData.onPlace?.(g);
+ g.position.set(x,SH[b]+.001,0);g.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(g,true);const tz=Math.max(-.64-bb.min.z,Math.min(-.06,.12-bb.max.z));g.position.z=tz;cab.add(g);g.userData.onPlace?.(g);
  const sh=new THREE.Mesh(new THREE.PlaneGeometry(.62,.42),shM);sh.rotation.x=-Math.PI/2;sh.position.set(x,SH[b]+.002,tz);cab.add(sh);
  const top=bayTop(b,x);
  const sp=new THREE.SpotLight(0xffe2bc,d.id==='seb'?1.6:3.2,2.2,.36,.7,1.2);sp.position.set(x,top-.07,.05);sp.target.position.set(x,SH[b]+.3,tz);cab.add(sp,sp.target);
