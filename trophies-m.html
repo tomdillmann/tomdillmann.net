@@ -38,7 +38,7 @@ nav button b{color:var(--y);font-weight:700;margin-left:6px}nav button.on b{colo
 #load b::after{content:"";display:block;height:100%;width:40%;background:var(--y);animation:ld 1.1s infinite ease-in-out}
 @keyframes ld{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
 #note{position:fixed;right:clamp(16px,3vw,32px);bottom:76px;font-size:13px;color:#77776f;max-width:300px;text-align:right;pointer-events:none}
-@media(max-width:700px){#card{top:auto;bottom:70px;transform:none;right:12px;left:12px;width:auto;padding:8px 12px;border-left-width:3px}#card h2{font-size:18px}#card .yr{font-size:22px}#card p{font-size:13px;margin-top:2px}#card .row{margin-top:6px}#card .row button{padding:5px 12px;font-size:13px;min-height:0}#note{display:none}#hint{bottom:78px}}
+@media(max-width:700px){#card{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:none;right:12px;left:12px;width:auto;padding:8px 12px;border-left-width:3px}#card h2{font-size:18px}#card .yr{font-size:22px}#card p{font-size:13px;margin-top:2px}#card .row{margin-top:6px}#card .row button{padding:5px 12px;font-size:13px;min-height:0}#note{display:none}#hint{bottom:78px}}
 @media(prefers-reduced-motion:reduce){#load b::after{animation:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
