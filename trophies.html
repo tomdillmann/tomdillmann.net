@@ -847,17 +847,21 @@ for(let k=0;k<=3;k++){const x=-HW+k*SEC;
 cab.add(at(box(IW+.4,.24,.66,paintM),0,CEIL-.12,-.09));
 cab.add(at(box(IW+.44,.04,.7,edgeM),0,CEIL-.26,-.08));
 // shelves: thick painted boards with a lit strip underneath
-for(const y of [...SH.slice(1),YT]){
- cab.add(at(box(IW,.055,.58,paintM),0,y-.0275,-.12));
- cab.add(at(box(IW,.06,.02,edgeM),0,y-.03,.17));
+// the C3 shelf is left out so C3 and C4 make one tall bay
+for(const y of [...SH.slice(1),YT]){const w=y===SH[1]?IW-SEC:IW,cx=y===SH[1]?-SEC/2:0;
+ cab.add(at(box(w,.055,.58,paintM),cx,y-.0275,-.12));
+ cab.add(at(box(w,.06,.02,edgeM),cx,y-.03,.17));
 }
 cab.add(at(box(IW,.02,.58,paintM),0,Y0+.01,-.12));
 // side walls (same boards), to close the alcove
 for(const sx of[-1,1]){const p=new THREE.Mesh(new THREE.PlaneGeometry(1.2,CEIL),panel(1.2,CEIL));p.rotation.y=-sx*Math.PI/2;p.position.set(sx*(HW+.08),CEIL/2,.18);}
 const bays=SH.map((lo,i)=>[lo,SH[i+1]||YT]);
-bays.forEach(([lo,hi])=>{
- const ra=new THREE.RectAreaLight(0xffd2a0,2.4,IW-.2,.3);ra.position.set(0,hi-.07,.08);ra.lookAt(0,lo,.0);cab.add(ra);
+bays.forEach(([lo,hi],i)=>{const w=i===0?IW-SEC-.2:IW-.2,cx=i===0?-SEC/2:0;
+ const ra=new THREE.RectAreaLight(0xffd2a0,2.4,w,.3);ra.position.set(cx,hi-.07,.08);ra.lookAt(cx,lo,.0);cab.add(ra);
 });
+// tall C3+C4 bay: its own light from the C2 shelf
+{const ra=new THREE.RectAreaLight(0xffd2a0,2.4,SEC-.2,.3);ra.position.set(SEC,SH[2]-.07,.08);ra.lookAt(SEC,SH[0],0);cab.add(ra)}
+const bayTop=(b,x)=>b===0&&x>SEC/2?SH[2]:bays[b][1];
 // floor: dark oiled boards
 const parq=ctex(1024,1024,(x,W,H)=>{x.fillStyle='#120c08';x.fillRect(0,0,W,H);const bw=128;
  for(let c=0;c<W/bw;c++){let y=-Math.random()*600;while(y<H){const L=420+Math.random()*420;x.fillStyle=`hsl(${24+Math.random()*6},${30+Math.random()*8}%,${12+Math.random()*5}%)`;x.fillRect(c*bw+1,y+1,bw-2,L-2);y+=L}}});
@@ -874,13 +878,13 @@ const shM=new THREE.MeshBasicMaterial({map:shadowT,transparent:true,depthWrite:f
 /* ---------- place trophies ---------- */
 const build={lm25:()=>leMans('2025'),lm26:()=>leMans('2026'),seb:sebring,wing:wingfoot,bish:imsaChamp,lmc:lmCupTitle,f3:()=>lmCup(M.gold,'F3','2010','GERMAN F3 · 2010','rgba(60,40,10,.9)'),fr35:fr35,mos:mosport,plm25:()=>petitLM('2025'),plm26:()=>petitLM('2026'),rda26:roadAmerica,mos26:mosport26,elms24:elmsCup,spa26:elmsSpa,mon15:monacoCup,vc24:()=>elmsVC('2024'),vc25:()=>elmsVC('2025'),gp2:gp2Bahrain,fr16:()=>f3cup('FR 1.6','FORMULA RENAULT 1.6 · SPA','2004 · WINNER'),fr20lm:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · LE MANS','2006 · WINNER'),fr20mc:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · MAGNY-COURS','2006 · WINNER')};
 const BIG={gp2:1.3,spa26:1.27,plm25:1.1,plm26:1.1,mon15:1.35,f3:1.15,mos:1.15,mos26:1.15,rda26:1.35,elms24:1.15};
-const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.55],lm26:[3,.55],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC],rda26:[2,-SEC+.72],elms24:[2,-.75],spa26:[2,0],wing:[2,.75],mon15:[2,SEC-.5],gp2:[2,SEC+.5],vc24:[1,-.55],vc25:[1,.55],plm25:[1,-SEC-.5],plm26:[1,-SEC+.5],fr16:[1,SEC-.72],fr20lm:[1,SEC],fr20mc:[1,SEC+.72]};
+const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.55],lm26:[3,.55],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC],rda26:[2,-SEC+.72],elms24:[2,-.75],spa26:[2,0],wing:[2,.75],mon15:[2,SEC-.5],gp2:[2,SEC+.5],vc24:[1,-.55],vc25:[1,.55],plm25:[1,-SEC-.5],plm26:[1,-SEC+.5],fr16:[0,-SEC-.72],fr20lm:[0,-SEC],fr20mc:[0,-SEC+.72]};
 const S=1.06;const pick=[];
 DATA.forEach((d,i)=>{
  const [b,x]=layout[d.id];const g=build[d.id]();const sc=S*(BIG[d.id]||1);g.scale.setScalar(sc);
  g.position.set(x,SH[b]+.001,-.14);cab.add(g);g.userData.onPlace?.(g);
  const sh=new THREE.Mesh(new THREE.PlaneGeometry(.62,.42),shM);sh.rotation.x=-Math.PI/2;sh.position.set(x,SH[b]+.002,-.14);cab.add(sh);
- const top=bays[b][1];
+ const top=bayTop(b,x);
  const sp=new THREE.SpotLight(0xffe2bc,d.id==='seb'?1.6:3.2,2.2,.36,.7,1.2);sp.position.set(x,top-.07,.05);sp.target.position.set(x,SH[b]+.3,-.14);cab.add(sp,sp.target);
  cab.add(at(cyl(.025,.025,.008,M.led,24),x,top-.06,.05));
  const lab=plaque(.36,.05,[{t:`${d.name.toUpperCase()} · ${d.year}`,w:700,s:.62}],'#1b1b1c','#ffd200',.2);
