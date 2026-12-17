@@ -47,7 +47,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=437c5a85" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-lite-m.jpg?v=437c5a85" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=437c5a85) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-lite-m.jpg?v=437c5a85)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=1f720fed" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=1f720fed" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=1f720fed) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=1f720fed)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://tomdillmann.net/trophies.html">
 </head>
@@ -1201,7 +1201,15 @@ cab.add(at(box(IW,.02,.86,paintM),0,Y0+.01,-.26));
 // side walls (same boards), to close the alcove
 for(const sx of[-1,1]){const p=new THREE.Mesh(new THREE.PlaneGeometry(1.48,CEIL),panel(1.48,CEIL));p.rotation.y=-sx*Math.PI/2;p.position.set(sx*(HW+.08),CEIL/2,.04);}
 const bays=SH.map((lo,i)=>[lo,SH[i+1]||YT]);
-// LITE: no area lights and no painted glow; shelves stay black, only the trophies are lit
+// LITE: no area lights; shelves stay black, only the trophies are lit
+// LED bar along the back top of each bay, with the soft fixed wash it throws on the back wall just below it
+const ledBarM=new THREE.MeshBasicMaterial({color:new THREE.Color(0xffe0b8).multiplyScalar(1.4),toneMapped:false});
+const washT=ctex(16,256,(x,W,H)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,214,170,.07)');g.addColorStop(.25,'rgba(255,210,165,.025)');g.addColorStop(1,'rgba(255,205,160,0)');x.fillStyle=g;x.fillRect(0,0,W,H)});
+const washM=new THREE.MeshBasicMaterial({map:washT,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false});
+const ledBar=(cx,w,lo,hi,ext=.4)=>{cab.add(at(box(w,.012,.014,ledBarM),cx,hi-.03,-.67));cab.add(at(box(w,.02,.03,edgeM),cx,hi-.018,-.66));
+ const h=Math.min(.4,(hi-lo)*.4),p=new THREE.Mesh(new THREE.PlaneGeometry(w+ext,h),washM);p.position.set(cx,hi-.036-h/2,-.697);cab.add(p)};
+bays.forEach(([lo,hi],i)=>{const w=i<=1?IW-SEC-.04:IW-.04,cx=i<=1?-SEC/2:0;ledBar(cx,w,lo,hi,i<=1?.04:.4)});
+ledBar(SEC,SEC-.04,SH[0],SH[2],.04);
 const bayTop=(b,x)=>b===0&&x>SEC/2?SH[2]:bays[b][1];
 // floor: dark oiled boards
 const parq=ctex(1024,1024,(x,W,H)=>{x.fillStyle='#120c08';x.fillRect(0,0,W,H);const bw=128;
@@ -1225,10 +1233,9 @@ const S=1.06;const pick=[];
 DATA.forEach((d,i)=>{
  const [b,x]=layout[d.id];const g=build[d.id]();const sc=S*(BIG[d.id]||1);g.scale.setScalar(sc);
  // stand each trophy near the front edge of the shelf (front at z .17), not in the middle of the depth
- g.position.set(x,SH[b]+.001,0);g.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(g,true);const tz=Math.max(-.64-bb.min.z,Math.min(-.06,.12-bb.max.z));g.position.z=tz;cab.add(g);g.userData.onPlace?.(g);
+ g.position.set(x,SH[b]+.001,0);g.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(g,true);const tz=d.id==='spa26'?-.06:Math.max(-.64-bb.min.z,Math.min(-.06,.12-bb.max.z));g.position.z=tz;cab.add(g);g.userData.onPlace?.(g);
  const sh=new THREE.Mesh(new THREE.PlaneGeometry(.62,.42),shM);sh.rotation.x=-Math.PI/2;sh.position.set(x,SH[b]+.002,tz);cab.add(sh);
  const top=bayTop(b,x);
- cab.add(at(cyl(.025,.025,.008,M.led,24),x,top-.06,.05));
  const lab=plaque(.36,.05,[{t:`${d.name.toUpperCase()} · ${d.year}`,w:700,s:.62}],'#1b1b1c','#ffd200',.2);
  lab.position.set(x,SH[b]-.03,.181);lab.scale.setScalar(.8);cab.add(lab);
  

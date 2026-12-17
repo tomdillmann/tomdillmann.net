@@ -48,7 +48,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=68932a47" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=68932a47" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=68932a47) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=68932a47)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=1f720fed" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=1f720fed" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=1f720fed) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=1f720fed)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 </head>
 <body>
 <div class="sitebar" style="position: fixed; top: 0; left: 0; right: 0; z-index: 30; background: rgba(13,14,16,0.72); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid rgba(255,255,255,0.08); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.55; padding: 14px clamp(20px, 4vw, 56px) !important; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; ">
@@ -1229,7 +1229,7 @@ const S=1.06;const pick=[];
 DATA.forEach((d,i)=>{
  const [b,x]=layout[d.id];const g=build[d.id]();const sc=S*(BIG[d.id]||1);g.scale.setScalar(sc);
  // stand each trophy near the front edge of the shelf (front at z .17), not in the middle of the depth
- g.position.set(x,SH[b]+.001,0);g.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(g,true);const tz=Math.max(-.64-bb.min.z,Math.min(-.06,.12-bb.max.z));g.position.z=tz;cab.add(g);g.userData.onPlace?.(g);
+ g.position.set(x,SH[b]+.001,0);g.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(g,true);const tz=d.id==='spa26'?-.06:Math.max(-.64-bb.min.z,Math.min(-.06,.12-bb.max.z));g.position.z=tz;cab.add(g);g.userData.onPlace?.(g);
  const sh=new THREE.Mesh(new THREE.PlaneGeometry(.62,.42),shM);sh.rotation.x=-Math.PI/2;sh.position.set(x,SH[b]+.002,tz);cab.add(sh);
  const top=bayTop(b,x);
  const sp=new THREE.SpotLight(0xffe2bc,d.id==='seb'?1.6:3.2,2.2,.36,.7,1.2);sp.position.set(x,top-.07,.05);sp.target.position.set(x,SH[b]+.3,tz);cab.add(sp,sp.target);
