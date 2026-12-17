@@ -109,6 +109,8 @@ const DATA=[
  {id:'elms24',pc:'Winner LMP2',name:'ELMS Le Castellet',year:'2024',d:''},
  {id:'mon15',pc:'3rd Place',name:'Formula Renault 3.5 Monaco',year:'2015',d:''},
  {id:'spa26',pc:'Winner LMP2',name:'ELMS Spa',year:'2026',d:''},
+ {id:'sha15',pc:'Winner LMP2',name:'WEC 6 Hours of Shanghai',year:'2015',d:''},
+ {id:'pcc14',pc:'Le Castellet Winner',name:'Porsche Carrera Cup France',year:'2014',d:''},
  {id:'vc24',pc:'Vice Champion LMP2',name:'European Le Mans Series',year:'2024',d:''},
  {id:'vc25',pc:'Vice Champion LMP2',name:'European Le Mans Series',year:'2025',d:''},
  {id:'plm26',pc:'2nd · LMP2',name:'Petit Le Mans',year:'2026',d:'Second place at Michelin Raceway Road Atlanta, for the second year running.'}
@@ -612,6 +614,67 @@ function gp2Bahrain(){
  g.userData.h=.51;return g;
 }
 
+// WEC 6 Hours of Shanghai LMP2 winner: silver bowl with small scroll handles, ornate stem, plain drum, black stepped base (from Tom's podium photo, px coords)
+function wecShanghai(){
+ const g=new THREE.Group(),k=.00082,P=v=>v*k;
+ const ag=new THREE.MeshStandardMaterial({color:0xe0e2e6,metalness:1,roughness:.08,envMap:M.chrome.envMap,side:THREE.DoubleSide});
+ const blk=new THREE.MeshPhysicalMaterial({color:0x17181b,roughness:.35,clearcoat:.6});
+ const sq=(r0,r1,h,y,m)=>{const me=new THREE.Mesh(new THREE.CylinderGeometry(P(r1)*Math.SQRT2,P(r0)*Math.SQRT2,P(h),4,1),m);me.rotation.y=Math.PI/4;me.position.y=P(y+h/2);g.add(me)};
+ // base: wide thin plate, tapered block
+ sq(128,128,16,0,blk);sq(102,92,112,16,blk);sq(94,94,6,128,blk);
+ const pt=ctex(640,360,(x,W,H)=>{x.fillStyle='#f1f1ef';x.fillRect(0,0,W,H);x.strokeStyle='#777';x.lineWidth=5;x.strokeRect(6,6,W-12,H-12);x.fillStyle='#161616';x.textAlign='center';
+  x.font='600 34px Arial,sans-serif';x.fillText('FIA WORLD ENDURANCE CHAMPIONSHIP',W/2,70);x.font='italic 600 36px "Times New Roman",serif';x.fillText('6 HOURS of SHANGHAI',W/2,130);
+  x.font='600 32px Arial,sans-serif';x.fillText('1 NOVEMBER 2015',W/2,190);x.fillText('LMP2',W/2,248);x.font='700 34px Arial,sans-serif';x.fillText('1st',W/2,308)});
+ const pl=new THREE.Mesh(new THREE.PlaneGeometry(P(165),P(92)),new THREE.MeshStandardMaterial({map:pt,roughness:.4}));
+ pl.position.set(0,P(72),P(97)+.0008);pl.rotation.x=-Math.atan2(10,112);g.add(pl);
+ // drum with stepped foot and domed shoulder
+ g.add(lathe([[0,134],[72,134],[72,142],[66,146],[66,236],[60,244],[48,256],[34,266],[22,272],[16,276],[0,276]].map(([r,y])=>[P(r),P(y)]),ag,128));
+ for(const y of[146,236]){const t=new THREE.Mesh(new THREE.TorusGeometry(P(66.5),P(2.2),8,96).rotateX(Math.PI/2),ag);t.position.y=P(y);g.add(t)}
+ // ornate stem: knobs and collars
+ g.add(lathe([[16,276],[18,282],[14,290],[13,304],[20,312],[24,322],[20,332],[13,340],[12,352],[17,358],[17,364],[12,368],[14,374],[24,380],[0,380]].map(([r,y])=>[P(r),P(y)]),ag,64));
+ // bowl: rounded body, band, flared rim
+ const out=[[24,378],[48,382],[70,390],[86,402],[96,418],[100,436],[100,452],[98,456],[100,460],[104,486],[108,492]];
+ const inn=out.slice(3).reverse().map(([r,y])=>[r-3,y]).concat([[0,400]]);
+ g.add(lathe(out.concat(inn).map(([r,y])=>[P(r),P(y)]),ag,128));
+ for(const [r,y,t] of[[100,454,2.5],[108.5,492,2.8]]){const tr=new THREE.Mesh(new THREE.TorusGeometry(P(r),P(t),10,128).rotateX(Math.PI/2),ag);tr.position.y=P(y);g.add(tr)}
+ // small cast scroll handles on the band
+ for(const s of[-1,1]){const C=[[96,430],[112,424],[126,432],[130,448],[124,464],[114,474],[112,486],[120,494],[128,490]].map(([r,y])=>new THREE.Vector3(s*P(r),P(y),0));
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(C),64,P(3.4),8),ag));
+  const c2=[[104,446],[116,452],[118,462],[110,466],[106,460]].map(([r,y])=>new THREE.Vector3(s*P(r),P(y),0));g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c2),24,P(2.6),8),ag));
+  const b=new THREE.Mesh(new THREE.SphereGeometry(P(5),12,10),ag);b.position.set(s*P(96),P(430),0);g.add(b)}
+ g.userData.h=P(498);return g;
+}
+
+// Porsche Carrera Cup France 2014, Le Castellet win: tall ribbed silver cup with cast scroll handles, burgundy base (from Tom's podium photo, px coords, y down)
+function porscheCup(){
+ const g=new THREE.Group(),k=.00105,R=v=>v*k,Y=v=>(585-v)*k;
+ const ag=new THREE.MeshStandardMaterial({color:0xe2e4e8,metalness:1,roughness:.07,envMap:M.chrome.envMap,side:THREE.DoubleSide});
+ const wood=new THREE.MeshPhysicalMaterial({color:0x3e1014,roughness:.3,clearcoat:.8});
+ const sq=(r0,r1,y0,y1)=>{const me=new THREE.Mesh(new THREE.CylinderGeometry(R(r1)*Math.SQRT2,R(r0)*Math.SQRT2,Y(y1)-Y(y0),4,1),wood);me.rotation.y=Math.PI/4;me.position.y=(Y(y0)+Y(y1))/2;g.add(me)};
+ sq(78,78,585,572);sq(74,64,572,486);sq(66,66,486,480);
+ const pt=ctex(512,300,(x,W,H)=>{x.fillStyle='#f3f3f1';x.fillRect(0,0,W,H);x.fillStyle='#d5001c';x.fillRect(0,0,W,48);x.fillStyle='#fff';x.textAlign='center';x.font='800 34px Arial,sans-serif';x.fillText('PORSCHE',W/2,37);
+  x.fillStyle='#111';x.textAlign='left';x.font='800 40px Arial,sans-serif';x.fillText('CARRERA',30,112);x.fillText('CUP',30,156);x.font='600 24px Arial,sans-serif';x.fillText('FRANCE',30,190);
+  x.font='600 22px Arial,sans-serif';x.fillText('Le Castellet 2014',30,262);x.textAlign='right';x.fillText('Winner',W-30,262);x.fillRect(30,224,W-60,2)});
+ const pl=new THREE.Mesh(new THREE.PlaneGeometry(R(110),R(64)),new THREE.MeshStandardMaterial({map:pt,roughness:.4}));pl.position.set(0,Y(522),R(70)+.0009);pl.rotation.x=-Math.atan2(10,86);g.add(pl);
+ // foot dome, stem with knob and collar
+ g.add(lathe([[0,480],[58,480],[58,474],[52,470],[44,458],[38,448],[40,444],[34,440],[24,432],[17,424],[15,410],[22,402],[22,394],[15,388],[14,366],[22,360],[22,352],[17,348],[25,344]].map(([r,y])=>[R(r),Y(y)]),ag,96));
+ // ribbed conical bowl: small grooves all the way up
+ const out=[];for(let y=344;y>=70;y-=1.5){const t=(344-y)/274;let r=25+57*Math.pow(t,1.15);if(Math.round((344-y)/1.5)%3===0)r-=1;out.push([r,y])}
+ out.push([84,66],[86,62],[86,54],[90,50],[92,44],[93,40]);
+ const inn=out.slice(6).reverse().map(([r,y])=>[r-2.5,y]).concat([[0,330]]);
+ g.add(lathe(out.concat(inn).map(([r,y])=>[R(r),Y(y)]),ag,128));
+ for(const [r,y,t] of[[86.5,64,2],[93.5,40,2.4]]){const tr=new THREE.Mesh(new THREE.TorusGeometry(R(r),R(t),10,128).rotateX(Math.PI/2),ag);tr.position.y=Y(y);g.add(tr)}
+ // flat cast scroll handles: an outer loop from the body to above the rim, with an inner curl
+ const hs=new THREE.MeshStandardMaterial({color:0xdcdee2,metalness:1,roughness:.18,envMap:M.chrome.envMap});
+ for(const s of[-1,1]){
+  const O=[[74,180],[96,168],[116,140],[128,104],[138,66],[146,34],[142,16],[128,12],[116,22],[114,40],[104,52],[90,56]].map(([r,y])=>new THREE.Vector3(s*R(r),Y(y),0));
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(O),120,R(5),8),hs));
+  const I=[[100,120],[112,96],[120,64],[124,40],[118,30],[110,34],[112,46],[118,46]].map(([r,y])=>new THREE.Vector3(s*R(r),Y(y),0));
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(I),80,R(3.6),8),hs));
+  const L=[[96,168],[108,150],[106,132],[100,120]].map(([r,y])=>new THREE.Vector3(s*R(r),Y(y),0));g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(L),24,R(3.6),8),hs))}
+ g.userData.h=Y(12);return g;
+}
+
 // IMSA Mosport 2024: traced from Tom's photo (drawing = photo pixels, 900x1200)
 function mosport(){
  const g=new THREE.Group(),k=.000716,ox=525,oy=1078;
@@ -876,9 +939,9 @@ const shadowT=ctex(256,256,(x,W,H)=>{const r=x.createRadialGradient(W/2,H/2,0,W/
 const shM=new THREE.MeshBasicMaterial({map:shadowT,transparent:true,depthWrite:false});
 
 /* ---------- place trophies ---------- */
-const build={lm25:()=>leMans('2025'),lm26:()=>leMans('2026'),seb:sebring,wing:wingfoot,bish:imsaChamp,lmc:lmCupTitle,f3:()=>lmCup(M.gold,'F3','2010','GERMAN F3 · 2010','rgba(60,40,10,.9)'),fr35:fr35,mos:mosport,plm25:()=>petitLM('2025'),plm26:()=>petitLM('2026'),rda26:roadAmerica,mos26:mosport26,elms24:elmsCup,spa26:elmsSpa,mon15:monacoCup,vc24:()=>elmsVC('2024'),vc25:()=>elmsVC('2025'),gp2:gp2Bahrain,fr16:()=>f3cup('FR 1.6','FORMULA RENAULT 1.6 · SPA','2004 · WINNER'),fr20lm:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · LE MANS','2006 · WINNER'),fr20mc:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · MAGNY-COURS','2006 · WINNER')};
-const BIG={gp2:1.3,spa26:1.27,plm25:1.1,plm26:1.1,mon15:1.35,f3:1.15,mos:1.15,mos26:1.15,rda26:1.35,elms24:1.15};
-const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.55],lm26:[3,.55],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC],rda26:[2,-SEC+.72],elms24:[2,-.75],spa26:[2,0],wing:[2,.75],mon15:[2,SEC-.5],gp2:[2,SEC+.5],vc24:[1,-.55],vc25:[1,.55],plm25:[1,-SEC-.5],plm26:[1,-SEC+.5],fr16:[0,-SEC-.72],fr20lm:[0,-SEC],fr20mc:[0,-SEC+.72]};
+const build={lm25:()=>leMans('2025'),lm26:()=>leMans('2026'),seb:sebring,wing:wingfoot,bish:imsaChamp,lmc:lmCupTitle,f3:()=>lmCup(M.gold,'F3','2010','GERMAN F3 · 2010','rgba(60,40,10,.9)'),fr35:fr35,mos:mosport,plm25:()=>petitLM('2025'),plm26:()=>petitLM('2026'),rda26:roadAmerica,mos26:mosport26,elms24:elmsCup,pcc14:porscheCup,sha15:wecShanghai,spa26:elmsSpa,mon15:monacoCup,vc24:()=>elmsVC('2024'),vc25:()=>elmsVC('2025'),gp2:gp2Bahrain,fr16:()=>f3cup('FR 1.6','FORMULA RENAULT 1.6 · SPA','2004 · WINNER'),fr20lm:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · LE MANS','2006 · WINNER'),fr20mc:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · MAGNY-COURS','2006 · WINNER')};
+const BIG={pcc14:1.25,sha15:1.45,gp2:1.3,spa26:1.27,plm25:1.1,plm26:1.1,mon15:1.35,f3:1.15,mos:1.15,mos26:1.15,rda26:1.35,elms24:1.15};
+const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.55],lm26:[3,.55],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC],rda26:[2,-SEC+.72],elms24:[2,-.75],spa26:[2,0],wing:[2,.75],mon15:[2,SEC-.5],gp2:[2,SEC+.5],sha15:[0,SEC-.45],pcc14:[0,SEC+.45],vc24:[1,-.55],vc25:[1,.55],plm25:[1,-SEC-.5],plm26:[1,-SEC+.5],fr16:[0,-SEC-.72],fr20lm:[0,-SEC],fr20mc:[0,-SEC+.72]};
 const S=1.06;const pick=[];
 DATA.forEach((d,i)=>{
  const [b,x]=layout[d.id];const g=build[d.id]();const sc=S*(BIG[d.id]||1);g.scale.setScalar(sc);
