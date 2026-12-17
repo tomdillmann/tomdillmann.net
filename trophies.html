@@ -807,38 +807,74 @@ function watkinsGlen(){
  const tube=new THREE.Mesh(new THREE.TubeGeometry(tc,400,E(1.8),6,true),new THREE.MeshStandardMaterial({color:0xf4f6f8,roughness:.6}));tube.scale.z=1;g.add(tube);
  g.userData.h=Y(146);return g;
 }
-// Rolex 24 At Daytona 2026, 2nd LMP2: lidded silver urn with scroll handles, silver drum, black plinth (traced from Tom's podium photos, px units)
+// Rolex 24 At Daytona 2026, 2nd LMP2: retraced from Tom's photo at home (1058x1438 px): wide black plinth, silver drum with a black ring on top, stepped foot, deep bowl with rolled rim, domed lid, vase finial, tall handles
 function daytona(){
- const g=new THREE.Group(),k=.00114,oy=607,E=v=>v*k,L=pts=>pts.map(([r,y])=>[E(r),E(oy-y)]);
- const blk=new THREE.MeshPhysicalMaterial({color:0x0b0b0c,roughness:.28,clearcoat:1,clearcoatRoughness:.12});
- const sil=M.chrome.clone();sil.roughness=.07;sil.side=THREE.DoubleSide;
- // black round plinth with a rounded top edge
- g.add(lathe(L([[0,607],[118,607],[124,600],[126,590],[125,580],[121,573],[100,571],[90,570],[0,570]]),blk,96));
+ const g=new THREE.Group(),k=.000473,oy=1385,E=v=>v*k,L=pts=>pts.map(([r,y])=>[E(r),E(oy-y)]);
+ const blk=new THREE.MeshPhysicalMaterial({color:0x0c0c0d,roughness:.4,clearcoat:.8,clearcoatRoughness:.25});
+ const sil=M.chrome.clone();sil.roughness=.06;sil.side=THREE.DoubleSide;
+ // black plinth in two rounded steps
+ g.add(lathe(L([[0,1385],[340,1385],[346,1378],[346,1362],[338,1356],[322,1354],[318,1346],[318,1336],[300,1332],[0,1332]]),blk,128));
  // silver drum
- g.add(lathe(L([[0,570],[89,570],[89,566],[87,560],[86,440],[87,434],[85,428],[60,426],[0,426]]),sil,128));
- // foot, knopped stem, bowl with rounded bottom, flared rim, domed lid and finial
- g.add(lathe(L([[0,426],[54,426],[56,421],[50,416],[44,413],[46,404],[40,396],[30,390],[29,382],[40,376],[45,368],[42,360],[30,354],[27,347],[44,343],[64,338],[78,328],[86,312],[90,290],[92,260],[93,230],[95,205],[98,193],[106,189],[107,183],[100,180],[96,178],[98,173],[93,168],[86,160],[74,148],[58,137],[42,130],[30,127],[24,124],[14,121],[10,116],[16,110],[19,104],[15,98],[9,95],[8,88],[11,84],[7,78],[4,70],[0,64]]),sil,160));
- // dark reflective band on the lid (as in the photos)
- g.add(lathe(L([[60,139],[74,148],[86,160]]).map(([r,y])=>[r+.0004,y]),blk,128));
- // chequered band low on the bowl and the engraved Rolex 24 logo on the front
- const ck=ctex(1024,64,(x,W,H)=>{x.clearRect(0,0,W,H);for(let i=0;i<64;i++)for(let j=0;j<2;j++)if((i+j)%2){x.fillStyle='rgba(30,30,34,.9)';x.fillRect(i*W/64,j*H/2,W/64,H/2)}});
- const band=new THREE.Mesh(new THREE.CylinderGeometry(E(85.6),E(81),E(14),128,1,true),new THREE.MeshStandardMaterial({map:ck,transparent:true,metalness:.6,roughness:.3,polygonOffset:true,polygonOffsetFactor:-2}));band.position.y=E(oy-322);g.add(band);
- const eng=(W,H,draw)=>new THREE.MeshStandardMaterial({map:ctex(W,H,(x)=>{x.clearRect(0,0,W,H);draw(x,W,H)}),transparent:true,metalness:.3,roughness:.5,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
- const logo=eng(512,512,(x,W,H)=>{x.strokeStyle='rgba(120,124,132,.85)';x.fillStyle='rgba(120,124,132,.85)';x.lineWidth=5;x.textAlign='center';
-  x.beginPath();x.moveTo(110,70);x.lineTo(402,70);x.lineTo(402,380);x.lineTo(256,450);x.lineTo(110,380);x.closePath();x.stroke();
-  x.font='700 34px Georgia,serif';x.fillText('♛',W/2,118);x.font='700 46px Georgia,serif';x.fillText('ROLEX',W/2,170);
-  x.font='italic 900 150px "Arial Black",Arial,sans-serif';x.fillText('24',W/2,300);x.font='700 40px Arial,sans-serif';x.fillText('DAYTONA',W/2,360)});
- const lg=new THREE.Mesh(new THREE.CylinderGeometry(E(94.3),E(91.5),E(100),48,1,true,-.55,1.1),logo);lg.position.y=E(oy-250);g.add(lg);
- const dr=eng(1024,512,(x,W,H)=>{x.fillStyle='rgba(110,114,122,.9)';x.textAlign='center';x.font='600 66px Georgia,serif';x.fillText('S E C O N D   P L A C E',W/2,120);
-  x.font='600 44px Georgia,serif';x.fillText('LMP2',W/2,210);x.font='italic 500 40px Georgia,serif';x.fillText('IMSA WeatherTech SportsCar Championship',W/2,290);x.fillText('Rolex 24 At Daytona · January 2026',W/2,360)});
- const dg=new THREE.Mesh(new THREE.CylinderGeometry(E(86.4),E(86.9),E(100),64,1,true,-.8,1.6),dr);dg.position.y=E(oy-496);g.add(dg);
- // scroll handles (tube along the traced profile, small curl at the top)
- const hp=[[90,226],[104,214],[122,200],[140,188],[156,184],[166,190],[166,204],[158,236],[142,272],[124,302],[108,324],[100,336],[96,342]];
+ g.add(lathe(L([[0,1334],[258,1334],[260,1328],[258,1322],[258,1104],[260,1098],[256,1094],[0,1094]]),sil,128));
+ // black ring between drum and foot
+ g.add(lathe(L([[0,1095],[238,1095],[240,1090],[238,1070],[228,1066],[0,1066]]),blk,128));
+ // stepped silver foot and stem, bowl, rolled rim
+ g.add(lathe(L([[0,1067],[222,1067],[224,1060],[214,1050],[196,1042],[184,1036],[182,1020],[176,1006],[160,998],[150,990],[150,976],[138,968],[128,958],[126,944],[134,934],[140,926],[132,916],[124,906],[122,890],[130,880],[134,872],[128,864],[150,858],[180,850],[212,836],[236,814],[252,786],[260,750],[262,700],[261,640],[259,580],[258,520],[258,460],[261,420],[266,392],[272,382]]),sil,160));
+ // rolled rim and domed lid with the vase finial
+ g.add(lathe(L([[262,392],[288,386],[302,374],[304,360],[296,348],[280,344],[272,340],[276,332],[272,322],[258,312],[236,296],[206,276],[170,256],[134,238],[100,224],[70,216],[44,210],[30,206],[24,198],[28,190],[22,184],[16,178],[22,170],[34,160],[42,146],[44,130],[40,118],[30,108],[22,102],[14,96],[10,90],[0,76]]),sil,160));
+ // engraved Rolex 24 Daytona shield on the bowl front
+ const eng=(W,H,draw)=>new THREE.MeshStandardMaterial({map:ctex(W,H,(x)=>{x.clearRect(0,0,W,H);draw(x,W,H)}),transparent:true,metalness:.35,roughness:.45,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+ const logo=eng(512,620,(x,W,H)=>{const c='rgba(150,154,162,.92)';x.strokeStyle=c;x.fillStyle=c;x.lineWidth=5;x.textAlign='center';
+  x.beginPath();x.moveTo(72,40);x.lineTo(440,40);x.lineTo(470,90);x.lineTo(470,470);x.lineTo(256,590);x.lineTo(42,470);x.lineTo(42,90);x.closePath();x.stroke();
+  x.beginPath();x.moveTo(42,470);x.lineTo(256,560);x.lineTo(470,470);x.stroke();
+  x.font='700 60px Georgia,serif';x.fillText('♛',W/2,110);x.font='700 64px Georgia,serif';x.fillText('ROLEX',W/2,190);
+  x.font='italic 900 190px "Arial Black",Arial,sans-serif';x.fillText('24',W/2,360);x.font='italic 900 66px "Arial Black",Arial,sans-serif';x.fillText('DAYTONA',W/2,450);x.font='700 34px Arial,sans-serif';x.fillText('2026',W/2,500)});
+ const ly0=440,ly1=780,lg=new THREE.Mesh(new THREE.CylinderGeometry(E(262)+.0006,E(263)+.0006,E(ly1-ly0),48,1,true,-.62,1.24),logo);lg.position.y=E(oy-(ly0+ly1)/2);g.add(lg);
+ // engraved drum text
+ const dr=eng(1024,560,(x,W,H)=>{x.fillStyle='rgba(140,144,152,.95)';x.textAlign='center';x.font='300 70px Futura,"Century Gothic","Trebuchet MS",Arial,sans-serif';x.fillText('S E C O N D    P L A C E',W/2,90);
+  x.font='400 62px Futura,"Century Gothic","Trebuchet MS",Arial,sans-serif';x.fillText('LMP2',W/2,200);x.font='300 54px Futura,"Century Gothic","Trebuchet MS",Arial,sans-serif';x.fillText('IMSA WeatherTech',W/2,290);x.fillText('SportsCar Championship',W/2,370);x.fillText('January 24-25, 2026',W/2,450)});
+ const dg=new THREE.Mesh(new THREE.CylinderGeometry(E(258.6),E(258.6),E(220),64,1,true,-.85,1.7),dr);dg.position.y=E(oy-1216);g.add(dg);
+ // tall handles: from under the rim, up and out to a curl, then down to a small scroll on the lower bowl
+ const hp=[[262,452],[280,416],[304,392],[336,378],[372,378],[396,392],[404,420],[400,460],[388,520],[368,600],[344,680],[320,750],[302,798],[294,812]];
  [1,-1].forEach(s=>{const c=new THREE.CatmullRomCurve3(hp.map(([r,y])=>new THREE.Vector3(s*E(r),E(oy-y),0)));
-  g.add(new THREE.Mesh(new THREE.TubeGeometry(c,80,E(5.5),12,false),sil));
-  const cu=new THREE.Mesh(new THREE.TorusGeometry(E(8),E(4),10,24,Math.PI*1.4),sil);cu.position.set(s*E(150),E(oy-180),0);cu.rotation.z=s>0?-.3:Math.PI+.3;g.add(cu);
-  g.add(at(new THREE.Mesh(new THREE.SphereGeometry(E(8),16,12),sil),s*E(96),E(oy-342),0))});
- g.userData.h=E(oy-64);return g;
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(c,100,E(11),12,false),sil));
+  const cu=new THREE.Mesh(new THREE.TorusGeometry(E(14),E(8),10,24,Math.PI*1.3),sil);cu.position.set(s*E(300),E(oy-420),0);cu.rotation.z=s>0?Math.PI*.9:-Math.PI*1.2;g.add(cu);
+  const ft=new THREE.Mesh(new THREE.TorusGeometry(E(12),E(7),10,24,Math.PI*1.2),sil);ft.position.set(s*E(304),E(oy-808),0);ft.rotation.z=s>0?-.3:Math.PI+.3;g.add(ft)});
+ g.userData.h=E(oy-76);return g;
+}
+// ATS Formel 3 Cup 2010 title: polished gold cup with lid, laurel-wreath medallion on top, knopped stem, black marble base with plate (Tom's podium photos, px units)
+// (the previous F3 model is kept: set F3_USE_OLD=true to bring it back)
+const F3_USE_OLD=false;
+function f3Title(){
+ const g=new THREE.Group(),k=.000886,oy=745,E=v=>v*k,L=pts=>pts.map(([r,y])=>[E(r),E(oy-y)]);
+ const au=new THREE.MeshStandardMaterial({color:0xf0c070,metalness:1,roughness:.1,envMap:scene.environment,envMapIntensity:.75,side:THREE.DoubleSide});
+ const marble=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.18,clearcoat:1,clearcoatRoughness:.08,map:ctex(512,512,(x,W,H)=>{noise(x,W,H,8,'#0e0e10');for(let i=0;i<14;i++){x.strokeStyle=`rgba(200,200,210,${.04+Math.random()*.08})`;x.lineWidth=1+Math.random()*2;x.beginPath();let px=Math.random()*W,py=Math.random()*H;x.moveTo(px,py);for(let j=0;j<6;j++){px+=Math.random()*120-60;py+=Math.random()*120-60;x.lineTo(px,py)}x.stroke()}})});
+ // black marble block with the engraved silver plate
+ g.add(at(box(E(140),E(58),E(124),marble),0,E(29),0));
+ const pt=ctex(512,160,(x,W,H)=>{const gr=x.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#d9dadd');gr.addColorStop(.5,'#f4f4f5');gr.addColorStop(1,'#c4c6ca');x.fillStyle=gr;x.fillRect(0,0,W,H);x.strokeStyle='#888';x.lineWidth=3;x.strokeRect(5,5,W-10,H-10);
+  x.fillStyle='#1c1c1e';x.textAlign='center';x.font='italic 700 46px Georgia,serif';x.fillText('Gesamtsieger',W/2,66);x.font='italic 500 34px Georgia,serif';x.fillText('ATS Formel 3 Cup 2010',W/2,122)});
+ const pl=new THREE.Mesh(new THREE.PlaneGeometry(E(104),E(32)),new THREE.MeshStandardMaterial({map:pt,metalness:.6,roughness:.3}));pl.position.set(0,E(28),E(62)+.0006);g.add(pl);
+ // gold collar, ribbed foot band, knops, bowl, rim band, domed lid
+ g.add(lathe(L([[0,687],[34,687],[36,686],[30,682],[26,680],[36,676],[38,664],[36,660],[38,652],[36,646],[38,640],[28,634],[22,626],[24,620],[15,612],[13,600],[18,592],[21,584],[18,576],[13,568],[15,560],[22,552],[23,545],[16,538],[12,520],[11,500],[13,480],[16,466],[20,458],[26,450],[38,432],[52,412],[64,390],[76,360],[86,330],[93,300],[98,272],[100,250],[103,240],[104,232],[100,228],[96,226],[90,222],[78,212],[64,200],[52,190],[42,182],[34,176],[24,170],[16,166],[14,160],[18,156],[16,150],[8,146],[7,140],[0,140]]),au,128));
+ // twisted leaf on the stem (one each side, like the photos)
+ [1,-1].forEach(s=>{const sh=new THREE.Shape();sh.moveTo(0,0);sh.quadraticCurveTo(E(30),E(8),E(48),E(32));sh.quadraticCurveTo(E(22),E(22),0,E(10));
+  const lf=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:E(2),bevelEnabled:true,bevelThickness:E(.8),bevelSize:E(.8),bevelSegments:2}),au);lf.position.set(s*E(10),E(oy-498),0);lf.scale.x=s;lf.rotation.y=s*.5;g.add(lf)});
+ // laurel wreath medallion: gold ring of leaves around a white enamel disc with the ATS Formel 3 Cup logo
+ const med=new THREE.Group();med.position.set(0,E(oy-96),0);g.add(med);
+ med.add(new THREE.Mesh(new THREE.TorusGeometry(E(40),E(4),12,64),au));
+ med.add(new THREE.Mesh(new THREE.TorusGeometry(E(31),E(2.2),10,64),au));
+ const leaf=new THREE.SphereGeometry(1,12,8);
+ for(let i=0;i<26;i++){const a=i/26*Math.PI*2;for(const o of[-1,1]){const l=new THREE.Mesh(leaf,au);l.scale.set(E(8),E(3.6),E(2.6));const r=E(44+o*2);l.position.set(Math.cos(a)*r,Math.sin(a)*r,0);l.rotation.z=a+Math.PI/2+o*.6;med.add(l)}}
+ const dt=ctex(512,512,(x,W,H)=>{x.fillStyle='#f6f6f4';x.fillRect(0,0,W,H);x.fillStyle='#1d1d22';x.textAlign='center';
+  x.font='italic 900 74px "Arial Black",Arial,sans-serif';x.fillStyle='#c4202a';x.fillText('ATS',W/2-70,190);x.fillStyle='#1d1d22';x.font='italic 800 52px Arial,sans-serif';x.fillText('FORMEL 3 CUP',W/2+30,250);
+  x.beginPath();x.moveTo(140,330);x.quadraticCurveTo(200,290,280,300);x.lineTo(360,300);x.quadraticCurveTo(390,310,380,330);x.closePath();x.fill();x.beginPath();x.arc(180,334,16,0,7);x.arc(340,334,16,0,7);x.fill();
+  x.font='700 54px Arial,sans-serif';x.fillText('2010',W/2,420)});
+ const dm=new THREE.MeshStandardMaterial({map:dt,roughness:.3,metalness:.1});
+ for(const s of[1,-1]){const d=new THREE.Mesh(new THREE.CircleGeometry(E(30),48),dm);d.position.z=s*E(1.6);if(s<0)d.rotation.y=Math.PI;med.add(d)}
+ med.add(new THREE.Mesh(new THREE.CylinderGeometry(E(30),E(30),E(3),48).rotateX(Math.PI/2),au));
+ // short post from the lid knob to the wreath
+ g.add(at(cyl(E(5),E(6),E(14),au,24),0,E(oy-140)+E(7)-E(4),0));
+ g.userData.h=E(oy-50);return g;
 }
 function mosport(){
  const g=new THREE.Group(),k=.000716,ox=525,oy=1078;
@@ -1103,7 +1139,7 @@ const shadowT=ctex(256,256,(x,W,H)=>{const r=x.createRadialGradient(W/2,H/2,0,W/
 const shM=new THREE.MeshBasicMaterial({map:shadowT,transparent:true,depthWrite:false});
 
 /* ---------- place trophies ---------- */
-const build={lm25:()=>leMans('2025'),lm26:()=>leMans('2026'),seb:sebring,wing:wingfoot,bish:imsaChamp,lmc:lmCupTitle,f3:()=>lmCup(M.gold,'F3','2010','GERMAN F3 · 2010','rgba(60,40,10,.9)'),fr35:fr35,mos:mosport,plm25:()=>petitLM('2025'),plm26:()=>petitLM('2026'),rda26:roadAmerica,mos26:mosport26,elms24:elmsCup,pcc14:porscheCup,sha15:wecShanghai,spa26:elmsSpa,ind24:()=>indy('2024'),ind25:()=>indy('2025'),wg24:watkinsGlen,dt26:daytona,mon15:monacoCup,vc24:()=>elmsVC('2024'),vc25:()=>elmsVC('2025'),gp2:gp2Bahrain,fr16:()=>f3cup('FR 1.6','FORMULA RENAULT 1.6 · SPA','2004 · WINNER'),fr20lm:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · LE MANS','2006 · WINNER'),fr20mc:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · MAGNY-COURS','2006 · WINNER')};
+const build={lm25:()=>leMans('2025'),lm26:()=>leMans('2026'),seb:sebring,wing:wingfoot,bish:imsaChamp,lmc:lmCupTitle,f3:()=>F3_USE_OLD?lmCup(M.gold,'F3','2010','GERMAN F3 · 2010','rgba(60,40,10,.9)'):f3Title(),fr35:fr35,mos:mosport,plm25:()=>petitLM('2025'),plm26:()=>petitLM('2026'),rda26:roadAmerica,mos26:mosport26,elms24:elmsCup,pcc14:porscheCup,sha15:wecShanghai,spa26:elmsSpa,ind24:()=>indy('2024'),ind25:()=>indy('2025'),wg24:watkinsGlen,dt26:daytona,mon15:monacoCup,vc24:()=>elmsVC('2024'),vc25:()=>elmsVC('2025'),gp2:gp2Bahrain,fr16:()=>f3cup('FR 1.6','FORMULA RENAULT 1.6 · SPA','2004 · WINNER'),fr20lm:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · LE MANS','2006 · WINNER'),fr20mc:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · MAGNY-COURS','2006 · WINNER')};
 const BIG={dt26:1.25,ind24:1.1,ind25:1.1,pcc14:2.7,sha15:3.13,gp2:1.3,spa26:1.27,plm25:1.1,plm26:1.1,mon15:1.35,f3:1.15,mos:1.15,mos26:1.15,rda26:1.35,elms24:1.15};
 const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.55],lm26:[3,.55],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC],rda26:[2,-SEC+.72],elms24:[2,-.75],spa26:[2,0],wing:[2,.75],mon15:[2,SEC-.74],dt26:[2,SEC],gp2:[2,SEC+.74],sha15:[0,SEC-.58],pcc14:[0,SEC+.55],vc24:[1,.02],vc25:[1,.66],ind24:[1,-SEC-.82],ind25:[1,-SEC-.24],plm25:[1,-SEC+.32],plm26:[1,-SEC+.84],wg24:[1,-.66],fr16:[0,-SEC-.72],fr20lm:[0,-SEC],fr20mc:[0,-SEC+.72]};
 const S=1.06;const pick=[];
