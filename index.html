@@ -84,7 +84,7 @@ main.film-on{animation:filmJitter .16s steps(2) infinite}
 <main id="story" style="position: relative; flex: 0 0 auto; display: flex; flex-direction: column; height: max(640px, min(calc(100vh - 84px), 56.25vw)); ">
 <div class="slide" data-i="4">
 <div style="position: absolute; inset: 0">
-<video preload="auto" data-hero="1" src="assets/674bf264ee9b6c2a86cf5c11febae4eb.mp4" poster="assets/94d97f4b2f7ded32dc3b7287c9df067c.jpg" autoplay="" muted="" playsinline="" aria-label="Clip: the #43 Inter Europol Oreca takes the LMP2 win at the 24 Hours of Le Mans 2026, then the podium" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; background: #000"></video>
+<video preload="auto" data-hero="1" data-src="assets/f114b7858ad258535f1c8a5ee2ea66f9.mp4" poster="assets/94d97f4b2f7ded32dc3b7287c9df067c.jpg" muted="" playsinline="" aria-label="Clip: the #43 Inter Europol Oreca takes the LMP2 win at the 24 Hours of Le Mans 2026, then the podium" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; background: #000"></video>
 <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(13,14,16,0.85) 0%, rgba(13,14,16,0.35) 45%, rgba(13,14,16,0) 75%)"></div>
 <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(13,14,16,0.92) 0%, rgba(13,14,16,0.25) 45%, rgba(13,14,16,0) 70%)"></div>
 <div style="position: absolute; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); bottom: 150px; max-width: min(460px, 31%)">
@@ -135,7 +135,7 @@ main.film-on{animation:filmJitter .16s steps(2) infinite}
 </div>
 <div class="slide" data-i="3" hidden>
 <div style="position: absolute; inset: 0">
-<video preload="none" data-hero="1" src="assets/251807459d95eea88530a8166df57eb6.mp4" poster="assets/c0249f9a787d50046ee3c45ad58c671e.jpg" muted="" loop="" playsinline="" aria-label="Clip: Inter Europol Competition wins LMP2 at the 24 Hours of Le Mans 2025, fans and podium" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; background: #000"></video>
+<video preload="none" data-hero="1" src="assets/5874505718def5f307f81d002831a0ef.mp4" poster="assets/c0249f9a787d50046ee3c45ad58c671e.jpg" muted="" loop="" playsinline="" aria-label="Clip: Inter Europol Competition wins LMP2 at the 24 Hours of Le Mans 2025, fans and podium" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; background: #000"></video>
 <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,14,16,0.85) 0%, rgba(13,14,16,0.35) 45%, rgba(13,14,16,0) 75%)"></div>
 <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(13,14,16,0.94) 0%, rgba(13,14,16,0.2) 60%, rgba(13,14,16,0) 100%)"></div>
 
@@ -227,7 +227,7 @@ main.film-on{animation:filmJitter .16s steps(2) infinite}
 </footer>
 </div>
 
-<script>addEventListener("load",function(){setTimeout(function(){document.querySelectorAll("img[loading=lazy]").forEach(function(i){i.loading="eager"})},4000)});</script><script>addEventListener("load",function(){var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))return;setTimeout(function(){["/trophies.html", "/assets/three/three.module.js", "/assets/three/jsm/controls/OrbitControls.js", "/assets/three/jsm/environments/RoomEnvironment.js", "/assets/three/jsm/geometries/RoundedBoxGeometry.js", "/assets/three/jsm/lights/RectAreaLightUniformsLib.js", "/assets/three/jsm/loaders/SVGLoader.js", "/assets/three/jsm/postprocessing/EffectComposer.js", "/assets/three/jsm/postprocessing/OutputPass.js", "/assets/three/jsm/postprocessing/RenderPass.js", "/assets/three/jsm/postprocessing/UnrealBloomPass.js"].forEach(function(u){var l=document.createElement("link");l.rel="prefetch";l.href=u;document.head.appendChild(l)})},6000)});</script>
+<script>document.addEventListener("heroready",function(){document.querySelectorAll("img[loading=lazy]").forEach(function(i){i.loading="eager"})});</script><script>document.addEventListener("heroready",function(){var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))return;setTimeout(function(){["/trophies.html", "/assets/three/three.module.js", "/assets/three/jsm/controls/OrbitControls.js", "/assets/three/jsm/environments/RoomEnvironment.js", "/assets/three/jsm/geometries/RoundedBoxGeometry.js", "/assets/three/jsm/lights/RectAreaLightUniformsLib.js", "/assets/three/jsm/loaders/SVGLoader.js", "/assets/three/jsm/postprocessing/EffectComposer.js", "/assets/three/jsm/postprocessing/OutputPass.js", "/assets/three/jsm/postprocessing/RenderPass.js", "/assets/three/jsm/postprocessing/UnrealBloomPass.js"].forEach(function(u){var l=document.createElement("link");l.rel="prefetch";l.href=u;document.head.appendChild(l)})},2000)});</script>
 <script>
 (function(){
 var ACC='#FFD400', years=['The beginning','2004','2015','2025','2026','2026'];
@@ -250,8 +250,17 @@ document.getElementById('prev').addEventListener('click',function(){go(Math.max(
 document.getElementById('next').addEventListener('click',function(){go(Math.min(5,i+1))});
 document.getElementById('rewindBtn').addEventListener('click',rewind);
 document.addEventListener('ended',function(e){var v=e.target; if(v&&v.matches&&v.matches('video[data-hero]')&&i===4&&!rw)rewind();},true);
-auto=setTimeout(function(){if(!touched&&i===4&&!rw)rewind();},60000);
 render();
+var hv=document.querySelector('video[data-hero][data-src]'), started=false, srcSet=false;
+function heroStart(){if(started)return; started=true; if(hv&&i===4){hv.muted=true; var p=hv.play(); if(p&&p.catch)p.catch(function(){});}
+  auto=setTimeout(function(){if(!touched&&i===4&&!rw)rewind();},60000);
+  setTimeout(function(){document.dispatchEvent(new Event('heroready'))},1500);}
+function useSrc(u){if(srcSet)return; srcSet=true; hv.src=u; hv.addEventListener('canplay',heroStart,{once:true}); hv.load();}
+if(hv){var url=hv.getAttribute('data-src');
+  var fb=setTimeout(function(){useSrc(url)},7000);
+  try{fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){clearTimeout(fb); useSrc(URL.createObjectURL(b));}).catch(function(){clearTimeout(fb);useSrc(url)});}catch(e){useSrc(url)}
+  setTimeout(heroStart,15000);
+} else heroStart();
 })();
 </script>
 </body>
