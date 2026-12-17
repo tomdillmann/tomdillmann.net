@@ -59,7 +59,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 </div>
 <div id="c"></div>
 <header>
-  <h1>Trophy wall<span>A display of my favorite trophies</span></h1>
+  <h1></h1>
   <div class="btns"><button id="reset">Full view</button></div>
 </header>
 <div id="hint">Drag to turn · scroll or pinch to zoom · click a trophy</div>
@@ -545,19 +545,18 @@ function elmsSpa(){
  const sl=Math.atan2(.03,ch);const lm=new THREE.Mesh(new THREE.CylinderGeometry(.0785+.001,.0875+.001,.05,48,1,true,-.55,1.1),new THREE.MeshStandardMaterial({map:lg,transparent:true,roughness:.35,polygonOffset:true,polygonOffsetFactor:-2}));lm.position.y=.047;g.add(lm);
  // stem: three dark red bars rising and splaying slightly
  const y0=ch+.004,y1=.255;
- for(const [ax,tz] of[[-.012,0],[.012,0],[0,.012]]){const b=box(.007,y1-y0,.004,red);b.position.set(ax*1.2,(y0+y1)/2,tz*.6);b.rotation.z=-ax*2.2;b.rotation.x=tz*2;g.add(b)}
+ for(const [ax,tz] of[[-.012,0],[.012,0],[0,.012],[0,-.012]]){const b=box(.009,y1-y0,.006,red);b.position.set(ax*1.2,(y0+y1)/2,tz*.6);b.rotation.z=-ax*2.2;b.rotation.x=tz*2;g.add(b)}
  // truss blades: triangle outlines split by a rib, laser cut from navy sheet
  const blade=(P0,P1,P2,az,tilt)=>{const M=[(P1[0]+P2[0])/2,(P1[1]+P2[1])/2];
   const sh=new THREE.Shape([P0,P1,P2].map(([a,b])=>new THREE.Vector2(a,b)));
-  const Q=[P0[0]+.62*(P1[0]-P0[0]),P0[1]+.62*(P1[1]-P0[1])];for(const t of[[P0,Q,M],[Q,P1,M],[P0,M,P2]]){const h=insetPoly(t,.0065);if(Math.abs(h[0][0]-h[1][0])+Math.abs(h[0][1]-h[1][1])>.02)sh.holes.push(new THREE.Path(h.map(([a,b])=>new THREE.Vector2(a,b))))}
-  const me=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.004,bevelEnabled:false}),navy);me.geometry.translate(0,0,-.002);
+  const Q=[P0[0]+.62*(P1[0]-P0[0]),P0[1]+.62*(P1[1]-P0[1])];for(const t of[[P0,Q,M],[Q,P1,M],[P0,M,P2]]){const h=insetPoly(t,.012);if(Math.abs(h[0][0]-h[1][0])+Math.abs(h[0][1]-h[1][1])>.02)sh.holes.push(new THREE.Path(h.map(([a,b])=>new THREE.Vector2(a,b))))}
+  const me=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.008,bevelEnabled:true,bevelThickness:.001,bevelSize:.001,bevelSegments:1}),navy);me.geometry.translate(0,0,-.004);
   const piv=new THREE.Group();piv.position.y=y1-.03;piv.rotation.y=az;me.rotation.z=tilt;piv.add(me);g.add(piv)};
- blade([0,0],[-.13,.43],[.035,.39],.45,0);
- blade([0,0],[.11,.47],[-.045,.38],-.5,0);
- blade([0,0],[-.04,.44],[.085,.34],1.6,0);
- blade([0,0],[-.17,.27],[-.03,.34],2.5,0);
- blade([0,0],[.15,.3],[.04,.37],-2.3,0);
- g.userData.h=y1-.03+.47;return g;
+ // symmetric pairs: two tall front blades, two side blades, mirrored
+ blade([0,0],[-.13,.5],[.03,.42],0,0);blade([0,0],[.13,.5],[-.03,.42],0,0);
+ blade([0,0],[-.17,.36],[-.02,.42],Math.PI/2,0);blade([0,0],[.17,.36],[.02,.42],Math.PI/2,0);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.012,.004,8,24).rotateX(Math.PI/2),red);ring.position.y=y1-.02;g.add(ring);
+ g.userData.h=y1-.03+.5;return g;
 }
 
 // IMSA Mosport 2024: traced from Tom's photo (drawing = photo pixels, 900x1200)
@@ -821,7 +820,7 @@ const shM=new THREE.MeshBasicMaterial({map:shadowT,transparent:true,depthWrite:f
 
 /* ---------- place trophies ---------- */
 const build={lm25:()=>leMans('2025'),lm26:()=>leMans('2026'),seb:sebring,wing:wingfoot,bish:imsaChamp,lmc:lmCupTitle,f3:()=>lmCup(M.gold,'F3','2010','GERMAN F3 · 2010','rgba(60,40,10,.9)'),fr35:fr35,mos:mosport,plm25:()=>petitLM('2025'),plm26:()=>petitLM('2026'),rda26:roadAmerica,mos26:mosport26,elms24:elmsCup,spa26:elmsSpa,mon15:monacoCup,vc24:()=>elmsVC('2024'),vc25:()=>elmsVC('2025'),gp2:()=>f3cup('GP2','GP2 SERIES · BAHRAIN','2012 · WINNER'),fr16:()=>f3cup('FR 1.6','FORMULA RENAULT 1.6 · SPA','2004 · WINNER'),fr20lm:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · LE MANS','2006 · WINNER'),fr20mc:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · MAGNY-COURS','2006 · WINNER')};
-const BIG={spa26:1.15,plm25:1.1,plm26:1.1,mon15:1.35,f3:1.15,mos:1.15,mos26:1.15,rda26:1.35,elms24:1.15};
+const BIG={spa26:1.27,plm25:1.1,plm26:1.1,mon15:1.35,f3:1.15,mos:1.15,mos26:1.15,rda26:1.35,elms24:1.15};
 const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.55],lm26:[3,.55],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC],rda26:[2,-SEC+.72],elms24:[2,-.75],spa26:[2,0],wing:[2,.75],mon15:[2,SEC],vc24:[1,-.55],vc25:[1,.55],plm25:[1,-SEC-.5],plm26:[1,-SEC+.5],fr16:[1,SEC-.84],fr20lm:[1,SEC-.28],fr20mc:[1,SEC+.28],gp2:[1,SEC+.84]};
 const S=1.06;const pick=[];
 DATA.forEach((d,i)=>{
