@@ -556,15 +556,24 @@ function elmsSpa(){
  const navy=new THREE.MeshPhysicalMaterial({color:0x2c3778,metalness:.55,roughness:.22,clearcoat:1,clearcoatRoughness:.08});
  const gold=new THREE.MeshPhysicalMaterial({color:0xd9a422,metalness:.7,roughness:.25,clearcoat:.8});
  // navy cone base: chrome foot ring, yellow/red ring on top, yellow plaque
- const ch=.13;g.add(at(cyl(.062,.094,ch,navy,96),0,ch/2+.004,0));
- g.add(at(cyl(.095,.095,.004,M.chrome,96),0,.002,0));
- g.add(at(new THREE.Mesh(new THREE.TorusGeometry(.0625,.0028,10,96).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:0xc4202a,roughness:.3})),0,ch+.001,0));
- g.add(at(new THREE.Mesh(new THREE.TorusGeometry(.0655,.0022,10,96).rotateX(Math.PI/2),gold),0,ch-.004,0));
- g.add(at(cyl(.058,.058,.004,navy,64),0,ch+.006,0));
- const pt=ctex(512,256,(x,W,H)=>{x.fillStyle='#e0a91f';x.fillRect(0,0,W,H);x.fillStyle='#1d2350';x.textAlign='center';x.font='italic 900 64px "Arial Black",Arial,sans-serif';x.fillText('ELMS',W/2,92);
-  x.font='700 30px Arial,sans-serif';x.fillText('4 HOURS OF SPA',W/2,150);x.fillText('2026 · LMP2',W/2,192);x.font='800 30px Arial,sans-serif';x.fillText('WINNER',W/2,234)});
- const pq=new THREE.Mesh(new THREE.CylinderGeometry(.0745+.001,.0855+.001,.06,48,1,true,-.5,1),new THREE.MeshStandardMaterial({map:pt,roughness:.35,metalness:.3,polygonOffset:true,polygonOffsetFactor:-2}));pq.position.y=.06;g.add(pq);
- const y0=ch+.008;
+ // navy cone base (photo): thin chrome foot, Belgian black/yellow/red bands under the top disc, big brushed-gold plate
+ const ch=.13;g.add(at(cyl(.062,.094,ch,navy,128),0,ch/2+.004,0));
+ g.add(at(cyl(.0945,.0952,.004,M.chrome,128),0,.002,0));
+ const band=(r,h,y,c)=>g.add(at(cyl(r,r,h,new THREE.MeshPhysicalMaterial({color:c,roughness:.25,clearcoat:1}),128),0,y,0));
+ band(.0632,.0032,ch+.0016,0xc8202a);band(.0628,.003,ch+.0047,0xf2c418);band(.0585,.0024,ch+.0074,0x0a0a0c);
+ g.add(at(cyl(.058,.058,.006,navy,128),0,ch+.0116,0));
+ const pt=ctex(1024,600,(x,W,H)=>{const gr=x.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#c99a2e');gr.addColorStop(.45,'#f0cf6a');gr.addColorStop(1,'#b8892a');x.fillStyle=gr;x.fillRect(0,0,W,H);
+  for(let i=0;i<500;i++){const y=Math.random()*H;x.strokeStyle=`rgba(${Math.random()<.5?'255,250,220':'90,60,10'},${Math.random()*.12})`;x.lineWidth=1;x.beginPath();x.moveTo(0,y);x.lineTo(W,y+Math.random()*2-1);x.stroke()}
+  x.fillStyle='#2a1c10';x.strokeStyle='#2a1c10';x.textBaseline='middle';
+  x.font='italic 900 62px "Arial Black",Arial,sans-serif';x.textAlign='left';x.fillText('ELMS',120,232);x.font='700 15px Arial,sans-serif';x.fillText('EUROPEAN  LE MANS',124,276);x.fillText('SERIES',124,294);
+  x.lineWidth=6;x.beginPath();x.moveTo(380,200);x.lineTo(860,170);x.lineTo(880,190);x.lineTo(880,290);x.lineTo(860,310);x.lineTo(390,330);x.lineTo(372,312);x.lineTo(372,218);x.closePath();x.stroke();
+  x.textAlign='center';x.font='900 44px "Arial Black",Arial,sans-serif';x.save();x.translate(626,250);x.rotate(-.045);x.fillText('4 HOURS OF SPA',0,-28);x.fillText('FRANCORCHAMPS',0,26);x.restore();
+  x.fillRect(800,300,90,36);x.fillStyle='#e8c35a';x.font='900 26px Arial,sans-serif';x.fillText('2026',845,319);
+  x.fillStyle='#2a1c10';x.font='900 52px "Arial Black",Arial,sans-serif';x.fillText('WINNER',W/2,440);x.fillText('LMP2',W/2,505)});
+ // plate follows the cone: from just below the bands down to near the foot, about 110 degrees wide
+ const py0=.018,py1=.104,rAt=y=>.094-(.094-.062)*(y-.004)/ch;
+ const pq=new THREE.Mesh(new THREE.CylinderGeometry(rAt(py1)+.0008,rAt(py0)+.0008,py1-py0,64,1,true,-.95,1.9),new THREE.MeshPhysicalMaterial({map:pt,roughness:.32,metalness:.75,clearcoat:.4,polygonOffset:true,polygonOffsetFactor:-2}));pq.position.y=(py0+py1)/2;g.add(pq);
+ const y0=ch+.0146;
  const tri=pts=>new THREE.Shape(pts.map(([a,b])=>new THREE.Vector2(a,b)));
  const ext=(sh,d,m)=>{const geo=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelThickness:.0008,bevelSize:.0008,bevelSegments:1});geo.translate(0,0,-d/2);return new THREE.Mesh(geo,m)};
  // one blade, traced from Tom's photo: narrow gold neck at the axle, low inner top, outer tip rising as it spreads; thick truss bars
@@ -572,12 +581,13 @@ function elmsSpa(){
  const lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
  const A=BL[5],B=BL[2],T=BL[3],I=BL[4],Mo=lerp(B,T,.42),Mi=lerp(A,I,.55);
  const holes=[[I,T,Mo],[Mi,I,Mo],[A,Mi,Mo],[A,Mo,B]].map(t=>insetPoly(t,.013)).filter(h=>{const ar=Math.abs(h.reduce((s,p,j)=>{const q=h[(j+1)%h.length];return s+p[0]*q[1]-q[0]*p[1]},0))/2;return ar>.0004});
- const blade=az=>{const piv=new THREE.Group();piv.position.y=y0;piv.rotation.y=az;g.add(piv);
+ const blade=(az,red)=>{const piv=new THREE.Group();piv.position.y=y0;piv.rotation.y=az;g.add(piv);
   const sh=tri(BL);holes.forEach(h=>sh.holes.push(new THREE.Path(h.map(([a,b])=>new THREE.Vector2(a,b)))));
   piv.add(ext(sh,.007,navy));
-  piv.add(ext(tri([[.004,.004],[.028,.004],[.039,.133],[.011,.133]]),.0105,gold))};
+  piv.add(ext(tri([[.004,.004],[.028,.004],[.039,.133],[.011,.133]]),.0105,gold));
+  if(red)piv.add(ext(tri([[.0045,.005],[.0275,.005],[.033,.07],[.0075,.07]]),.0115,new THREE.MeshPhysicalMaterial({color:0xc8202a,roughness:.25,clearcoat:1})))};
  // five identical blades, exactly 72 degrees apart, one pointing straight at the viewer
- for(let i=0;i<5;i++)blade(-Math.PI/2+i*Math.PI*2/5);
+ for(let i=0;i<5;i++)blade(-Math.PI/2+i*Math.PI*2/5,i===1);
  g.userData.h=y0+.6;return g;
 }
 
