@@ -47,7 +47,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=2a8fdff5" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=2a8fdff5" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=2a8fdff5) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=2a8fdff5)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=3082ea17" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=3082ea17" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=3082ea17) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=3082ea17)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 </head>
 <body>
 <div class="sitebar" style="position: fixed; top: 0; left: 0; right: 0; z-index: 30; background: rgba(13,14,16,0.72); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid rgba(255,255,255,0.08); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.55; padding: 14px clamp(20px, 4vw, 56px) !important; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; ">
@@ -479,7 +479,7 @@ function roadAmerica(){
  // base: black drum with a silver underside and the curved plaque
  const bh=.09;g.add(at(cyl(.112,.118,bh,blackB,96),0,bh/2+.004,0));g.add(at(cyl(.118,.118,.004,M.silver,96),0,.002,0));
  g.add(at(new THREE.Mesh(new THREE.TorusGeometry(.112,.0025,8,96),blackB).rotateX(Math.PI/2),0,bh+.004,0));
- const pq=new THREE.Mesh(new THREE.CylinderGeometry(.1136,.1166,.052,48,1,true,-.58,1.16),new THREE.MeshStandardMaterial({metalness:.85,roughness:.25,map:svgTex(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 100" width="780" height="300"><rect width="260" height="100" fill="#d8dade"/><rect x="2" y="2" width="256" height="96" fill="none" stroke="#8d9095" stroke-width="2"/><g font-family="Arial Black,Arial,sans-serif" font-weight="900" text-anchor="middle" fill="#151515"><text x="130" y="32" font-size="19">LE MANS PROTOTYPE 2</text><text x="130" y="60" font-size="19">ROAD AMERICA</text><text x="130" y="86" font-size="17">AUGUST 2, 2026</text></g></svg>`,780,300)}));
+ const pq=new THREE.Mesh(new THREE.CylinderGeometry(.1152,.1182,.052,48,1,true,-.58,1.16),new THREE.MeshStandardMaterial({metalness:.85,roughness:.25,map:svgTex(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 100" width="780" height="300"><rect width="260" height="100" fill="#d8dade"/><rect x="2" y="2" width="256" height="96" fill="none" stroke="#8d9095" stroke-width="2"/><g font-family="Arial Black,Arial,sans-serif" font-weight="900" text-anchor="middle" fill="#151515"><text x="130" y="32" font-size="19">LE MANS PROTOTYPE 2</text><text x="130" y="60" font-size="19">ROAD AMERICA</text><text x="130" y="86" font-size="17">AUGUST 2, 2026</text></g></svg>`,780,300)}));
  pq.position.y=.004+bh*.52;g.add(pq);
  // tapered stem with the white lettering
  const k2=.001026,SP=[[-100,0],[100,0],[55,250],[-55,250]];
@@ -1234,8 +1234,7 @@ DATA.forEach((d,i)=>{
  g.position.set(x,SH[b]+.001,0);g.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(g,true);const tz=d.id==='spa26'?-.06:Math.max(-.64-bb.min.z,Math.min(-.06,.12-bb.max.z));g.position.z=tz;cab.add(g);g.userData.onPlace?.(g);
  const sh=new THREE.Mesh(new THREE.PlaneGeometry(.62,.42),shM);sh.rotation.x=-Math.PI/2;sh.position.set(x,SH[b]+.002,tz);cab.add(sh);
  const top=bayTop(b,x);
- const lab=plaque(.36,.05,[{t:`${d.name.toUpperCase()} · ${d.year}`,w:700,s:.62}],'#1b1b1c','#ffd200',.2);
- lab.position.set(x,SH[b]-.03,.181);lab.scale.setScalar(.8);cab.add(lab);
+ // (no name labels on the shelf edges)
  
  d.g=g;d.h=g.userData.h*sc;d.c=new THREE.Vector3(x,SH[b]+d.h/2,tz);
  g.traverse(o=>{if(o.isMesh){o.userData.tid=i;pick.push(o);
