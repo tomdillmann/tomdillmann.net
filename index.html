@@ -235,9 +235,14 @@ var ACC='#FFD400', years=['The beginning','2004','2015','2025','2026','2026'];
 var i=4, rw=false, touched=false, auto=null, rwTimer=null;
 var slides=[].slice.call(document.querySelectorAll('.slide')), chaps=[].slice.call(document.querySelectorAll('.chap'));
 var story=document.getElementById('story'), rwEl=document.getElementById('rw'), rwYear=document.getElementById('rwYear');
+var waitTap=null;
+function tryPlay(v){v.muted=true; v.setAttribute('muted',''); v.playsInline=true; var p=v.play(); if(p&&p.catch)p.catch(function(){
+  if(waitTap)return; waitTap=function(){document.removeEventListener('touchend',waitTap,true);document.removeEventListener('click',waitTap,true);waitTap=null;
+    var cur=document.querySelector('.slide:not([hidden]) video'); if(cur){cur.muted=true; var q=cur.play(); if(q&&q.catch)q.catch(function(){});}};
+  document.addEventListener('touchend',waitTap,true);document.addEventListener('click',waitTap,true);});}
 function render(){
   slides.forEach(function(s){var on=+s.dataset.i===i, v=s.querySelector('video');
-    if(on&&s.hidden){s.hidden=false; if(v){v.muted=true; try{v.currentTime=0}catch(e){} var p=v.play(); if(p&&p.catch)p.catch(function(){});}}
+    if(on&&s.hidden){s.hidden=false; if(v){v.muted=true; try{v.currentTime=0}catch(e){} tryPlay(v);}}
     else if(!on&&!s.hidden){s.hidden=true; if(v)v.pause();}});
   chaps.forEach(function(c,k){c.style.color=k===i?'#F2F2F0':'#9A9DA3'; c.firstElementChild.style.background=k===i?ACC:(k<i?'#8E9197':'#3A3D42'); if(k===i)c.setAttribute('aria-current','step'); else c.removeAttribute('aria-current');});
   rwEl.hidden=!rw; rwYear.textContent=years[i];
@@ -253,13 +258,15 @@ document.getElementById('rewindBtn').addEventListener('click',rewind);
 document.addEventListener('ended',function(e){var v=e.target; if(v&&v.matches&&v.matches('video[data-hero]')&&i===4&&!rw)rewind();},true);
 render();
 var hv=document.querySelector('video[data-hero][data-src]'), started=false, srcSet=false;
-function heroStart(){if(started)return; started=true; if(hv&&i===4){hv.muted=true; var p=hv.play(); if(p&&p.catch)p.catch(function(){});}
+function heroStart(){if(started)return; started=true; if(hv&&i===4){tryPlay(hv);}
   auto=setTimeout(function(){if(!touched&&i===4&&!rw)rewind();},60000);
   setTimeout(function(){document.dispatchEvent(new Event('heroready'))},1500);}
 function useSrc(u){if(srcSet)return; srcSet=true; hv.src=u; hv.addEventListener('canplay',heroStart,{once:true}); hv.load();}
 if(hv){var url=hv.getAttribute('data-src');
+  var mob=matchMedia('(pointer:coarse)').matches||(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType||'')));
+  if(mob){useSrc(url); hv.addEventListener('loadeddata',function(){if(!started)heroStart()},{once:true});}
   var fb=setTimeout(function(){useSrc(url)},7000);
-  try{fetch(url).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(){clearTimeout(fb); useSrc(url);}).catch(function(){clearTimeout(fb);useSrc(url)});}catch(e){useSrc(url)}
+  if(!mob)try{fetch(url).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(){clearTimeout(fb); useSrc(url);}).catch(function(){clearTimeout(fb);useSrc(url)});}catch(e){useSrc(url)}
   setTimeout(heroStart,15000);
 } else heroStart();
 })();
