@@ -623,7 +623,7 @@ function wecShanghai(){
  // base: wide thin plate, tapered block
  sq(128,128,16,0,blk);sq(102,92,112,16,blk);sq(94,94,6,128,blk);
  const pt=ctex(640,360,(x,W,H)=>{x.fillStyle='#f1f1ef';x.fillRect(0,0,W,H);x.strokeStyle='#777';x.lineWidth=5;x.strokeRect(6,6,W-12,H-12);x.fillStyle='#161616';x.textAlign='center';
-  x.font='600 34px Arial,sans-serif';x.fillText('FIA WORLD ENDURANCE CHAMPIONSHIP',W/2,70);x.font='italic 600 36px "Times New Roman",serif';x.fillText('6 HOURS of SHANGHAI',W/2,130);
+  x.font='600 30px Arial,sans-serif';x.fillText('FIA WORLD ENDURANCE CHAMPIONSHIP',W/2,70);x.font='italic 600 36px "Times New Roman",serif';x.fillText('6 HOURS of SHANGHAI',W/2,130);
   x.font='600 32px Arial,sans-serif';x.fillText('1 NOVEMBER 2015',W/2,190);x.fillText('LMP2',W/2,248);x.font='700 34px Arial,sans-serif';x.fillText('1st',W/2,308)});
  const pl=new THREE.Mesh(new THREE.PlaneGeometry(P(165),P(92)),new THREE.MeshStandardMaterial({map:pt,roughness:.4}));
  pl.position.set(0,P(72),P(97)+.0008);pl.rotation.x=-Math.atan2(10,112);g.add(pl);
@@ -633,15 +633,15 @@ function wecShanghai(){
  // ornate stem: knobs and collars
  g.add(lathe([[16,276],[18,282],[14,290],[13,304],[20,312],[24,322],[20,332],[13,340],[12,352],[17,358],[17,364],[12,368],[14,374],[24,380],[0,380]].map(([r,y])=>[P(r),P(y)]),ag,64));
  // bowl: rounded body, band, flared rim
- const out=[[24,378],[48,382],[70,390],[86,402],[96,418],[100,436],[100,452],[98,456],[100,460],[104,486],[108,492]];
+ const BW=1.3,out=[[24,378],[48,382],[70,390],[86,402],[96,418],[100,436],[100,452],[98,456],[100,460],[104,486],[108,492]].map(([r,y],i)=>[i?r*BW:r,y]);
  const inn=out.slice(3).reverse().map(([r,y])=>[r-3,y]).concat([[0,400]]);
  g.add(lathe(out.concat(inn).map(([r,y])=>[P(r),P(y)]),ag,128));
- for(const [r,y,t] of[[100,454,2.5],[108.5,492,2.8]]){const tr=new THREE.Mesh(new THREE.TorusGeometry(P(r),P(t),10,128).rotateX(Math.PI/2),ag);tr.position.y=P(y);g.add(tr)}
+ for(const [r,y,t] of[[100*BW,454,2.5],[108.5*BW,492,2.8]]){const tr=new THREE.Mesh(new THREE.TorusGeometry(P(r),P(t),10,128).rotateX(Math.PI/2),ag);tr.position.y=P(y);g.add(tr)}
  // small cast scroll handles on the band
- for(const s of[-1,1]){const C=[[96,430],[112,424],[126,432],[130,448],[124,464],[114,474],[112,486],[120,494],[128,490]].map(([r,y])=>new THREE.Vector3(s*P(r),P(y),0));
+ for(const s of[-1,1]){const C=[[96,430],[112,424],[126,432],[130,448],[124,464],[114,474],[112,486],[120,494],[128,490]].map(([r,y])=>[r*BW,y]).map(([r,y])=>new THREE.Vector3(s*P(r),P(y),0));
   g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(C),64,P(3.4),8),ag));
-  const c2=[[104,446],[116,452],[118,462],[110,466],[106,460]].map(([r,y])=>new THREE.Vector3(s*P(r),P(y),0));g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c2),24,P(2.6),8),ag));
-  const b=new THREE.Mesh(new THREE.SphereGeometry(P(5),12,10),ag);b.position.set(s*P(96),P(430),0);g.add(b)}
+  const c2=[[104,446],[116,452],[118,462],[110,466],[106,460]].map(([r,y])=>[r*BW,y]).map(([r,y])=>new THREE.Vector3(s*P(r),P(y),0));g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c2),24,P(2.6),8),ag));
+  const b=new THREE.Mesh(new THREE.SphereGeometry(P(5),12,10),ag);b.position.set(s*P(96*BW),P(430),0);g.add(b)}
  g.userData.h=P(498);return g;
 }
 
@@ -940,8 +940,8 @@ const shM=new THREE.MeshBasicMaterial({map:shadowT,transparent:true,depthWrite:f
 
 /* ---------- place trophies ---------- */
 const build={lm25:()=>leMans('2025'),lm26:()=>leMans('2026'),seb:sebring,wing:wingfoot,bish:imsaChamp,lmc:lmCupTitle,f3:()=>lmCup(M.gold,'F3','2010','GERMAN F3 · 2010','rgba(60,40,10,.9)'),fr35:fr35,mos:mosport,plm25:()=>petitLM('2025'),plm26:()=>petitLM('2026'),rda26:roadAmerica,mos26:mosport26,elms24:elmsCup,pcc14:porscheCup,sha15:wecShanghai,spa26:elmsSpa,mon15:monacoCup,vc24:()=>elmsVC('2024'),vc25:()=>elmsVC('2025'),gp2:gp2Bahrain,fr16:()=>f3cup('FR 1.6','FORMULA RENAULT 1.6 · SPA','2004 · WINNER'),fr20lm:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · LE MANS','2006 · WINNER'),fr20mc:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · MAGNY-COURS','2006 · WINNER')};
-const BIG={pcc14:1.25,sha15:1.45,gp2:1.3,spa26:1.27,plm25:1.1,plm26:1.1,mon15:1.35,f3:1.15,mos:1.15,mos26:1.15,rda26:1.35,elms24:1.15};
-const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.55],lm26:[3,.55],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC],rda26:[2,-SEC+.72],elms24:[2,-.75],spa26:[2,0],wing:[2,.75],mon15:[2,SEC-.5],gp2:[2,SEC+.5],sha15:[0,SEC-.45],pcc14:[0,SEC+.45],vc24:[1,-.55],vc25:[1,.55],plm25:[1,-SEC-.5],plm26:[1,-SEC+.5],fr16:[0,-SEC-.72],fr20lm:[0,-SEC],fr20mc:[0,-SEC+.72]};
+const BIG={pcc14:2.5,sha15:2.9,gp2:1.3,spa26:1.27,plm25:1.1,plm26:1.1,mon15:1.35,f3:1.15,mos:1.15,mos26:1.15,rda26:1.35,elms24:1.15};
+const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.55],lm26:[3,.55],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC],rda26:[2,-SEC+.72],elms24:[2,-.75],spa26:[2,0],wing:[2,.75],mon15:[2,SEC-.5],gp2:[2,SEC+.5],sha15:[0,SEC-.58],pcc14:[0,SEC+.55],vc24:[1,-.55],vc25:[1,.55],plm25:[1,-SEC-.5],plm26:[1,-SEC+.5],fr16:[0,-SEC-.72],fr20lm:[0,-SEC],fr20mc:[0,-SEC+.72]};
 const S=1.06;const pick=[];
 DATA.forEach((d,i)=>{
  const [b,x]=layout[d.id];const g=build[d.id]();const sc=S*(BIG[d.id]||1);g.scale.setScalar(sc);
