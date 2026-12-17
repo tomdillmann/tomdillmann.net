@@ -20,6 +20,20 @@ a{color:#F2F2F0;text-decoration:none}a:hover{color:#FFE14D}
 .cal tbody tr:last-child td,.cal tbody tr:last-child th{border-bottom:0}
 .cal-next tbody tr:first-child td,.cal-next tbody tr:first-child th{background:#26240F}
 :focus-visible{outline:2px solid #FFD400;outline-offset:3px;border-radius:12px}
+@media (max-width: 700px){
+header{padding:12px 16px!important;gap:10px!important}
+header>a{font-size:16px!important;min-height:36px!important}
+nav[aria-label="Main"]{width:100%;font-size:13px!important}
+nav[aria-label="Main"] a{flex:1 1 0;justify-content:center;white-space:nowrap;padding:0 8px!important;min-height:38px!important}
+h1{font-size:44px!important;letter-spacing:-0.02em!important}
+section[style*="align-items: flex-end"]{padding:36px 0 28px!important;gap:20px!important}
+div[style*="font-size: 96px"]{font-size:56px!important}
+section[aria-label^="Countdown"] div[style*="min-width: 54px"]{min-width:0!important}
+.cal th:nth-child(n+4),.cal td:nth-child(n+4){display:none}
+.cal th,.cal td{padding:12px 8px!important;font-size:14px}
+.cal td span{white-space:nowrap}
+.cal{min-width:0!important}
+}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -48,25 +62,25 @@ a{color:#F2F2F0;text-decoration:none}a:hover{color:#FFE14D}
 </div>
 </section>
 
-<section aria-label="Countdown to the next race" style="border-radius: 22px; background: #FFD400; color: #0D0E10; padding: clamp(24px, 3vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px">
+<section aria-label="Countdown to the next race" style="border-radius: 22px; background: #FFD400; color: #0D0E10; padding: clamp(18px, 2vw, 28px) clamp(20px, 2.6vw, 34px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
 <div style="flex: 1 1 320px">
 <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em">NEXT RACE</div>
-<div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 3.4vw, 44px); font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; text-transform: uppercase">Rolex 24 At Daytona</div>
-<div style="margin-top: 8px; font-size: 15px; font-weight: 500">Sat 30 Jan 2027 · Daytona International Speedway · IMSA round 1</div>
+<div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(22px, 2.4vw, 32px); font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; text-transform: uppercase">Rolex 24 At Daytona</div>
+<div style="margin-top: 6px; font-size: 14px; font-weight: 500">Sat 30 Jan 2027 · Daytona International Speedway · IMSA round 1</div>
 </div>
 <div style="display: flex; gap: clamp(12px, 2vw, 28px)">
-<div style="min-width: 72px; text-align: center">
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 5vw, 68px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums"><span data-cd="0">0</span></div>
-<div style="margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em">DAYS</div>
-</div><div style="min-width: 72px; text-align: center">
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 5vw, 68px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums"><span data-cd="1">0</span></div>
-<div style="margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em">HRS</div>
-</div><div style="min-width: 72px; text-align: center">
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 5vw, 68px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums"><span data-cd="2">0</span></div>
-<div style="margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em">MIN</div>
-</div><div style="min-width: 72px; text-align: center">
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 5vw, 68px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums"><span data-cd="3">0</span></div>
-<div style="margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em">SEC</div>
+<div style="min-width: 54px; text-align: center">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 3.2vw, 42px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums"><span data-cd="0">0</span></div>
+<div style="margin-top: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em">DAYS</div>
+</div><div style="min-width: 54px; text-align: center">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 3.2vw, 42px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums"><span data-cd="1">0</span></div>
+<div style="margin-top: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em">HRS</div>
+</div><div style="min-width: 54px; text-align: center">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 3.2vw, 42px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums"><span data-cd="2">0</span></div>
+<div style="margin-top: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em">MIN</div>
+</div><div style="min-width: 54px; text-align: center">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 3.2vw, 42px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums"><span data-cd="3">0</span></div>
+<div style="margin-top: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em">SEC</div>
 </div>
 </div>
 </section>
