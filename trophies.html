@@ -105,6 +105,7 @@ const DATA=[
  {id:'plm25',pc:'2nd · LMP2',name:'Petit Le Mans',year:'2025',d:'Second place at Michelin Raceway Road Atlanta. Glass chequered flag on a glass sphere.'},
  {id:'rda26',pc:'Winner LMP2',name:'IMSA Road America',year:'2026',d:''},
  {id:'mos26',pc:'Winner LMP2',name:'IMSA Mosport',year:'2026',d:''},
+ {id:'dt26',pc:'2nd · LMP2',name:'Rolex 24 At Daytona',year:'2026',d:''},
  {id:'gp2',pc:'Bahrain Winner',name:'GP2 Series',year:'2012',d:''},
  {id:'fr16',pc:'Spa Winner',name:'Formula Renault 1.6',year:'2004',d:''},
  {id:'fr20lm',pc:'Le Mans Winner',name:'Formula Renault 2.0',year:'2006',d:''},
@@ -806,6 +807,39 @@ function watkinsGlen(){
  const tube=new THREE.Mesh(new THREE.TubeGeometry(tc,400,E(1.8),6,true),new THREE.MeshStandardMaterial({color:0xf4f6f8,roughness:.6}));tube.scale.z=1;g.add(tube);
  g.userData.h=Y(146);return g;
 }
+// Rolex 24 At Daytona 2026, 2nd LMP2: lidded silver urn with scroll handles, silver drum, black plinth (traced from Tom's podium photos, px units)
+function daytona(){
+ const g=new THREE.Group(),k=.00114,oy=607,E=v=>v*k,L=pts=>pts.map(([r,y])=>[E(r),E(oy-y)]);
+ const blk=new THREE.MeshPhysicalMaterial({color:0x0b0b0c,roughness:.28,clearcoat:1,clearcoatRoughness:.12});
+ const sil=M.chrome.clone();sil.roughness=.07;sil.side=THREE.DoubleSide;
+ // black round plinth with a rounded top edge
+ g.add(lathe(L([[0,607],[118,607],[124,600],[126,590],[125,580],[121,573],[100,571],[90,570],[0,570]]),blk,96));
+ // silver drum
+ g.add(lathe(L([[0,570],[89,570],[89,566],[87,560],[86,440],[87,434],[85,428],[60,426],[0,426]]),sil,128));
+ // foot, knopped stem, bowl with rounded bottom, flared rim, domed lid and finial
+ g.add(lathe(L([[0,426],[54,426],[56,421],[50,416],[44,413],[46,404],[40,396],[30,390],[29,382],[40,376],[45,368],[42,360],[30,354],[27,347],[44,343],[64,338],[78,328],[86,312],[90,290],[92,260],[93,230],[95,205],[98,193],[106,189],[107,183],[100,180],[96,178],[98,173],[93,168],[86,160],[74,148],[58,137],[42,130],[30,127],[24,124],[14,121],[10,116],[16,110],[19,104],[15,98],[9,95],[8,88],[11,84],[7,78],[4,70],[0,64]]),sil,160));
+ // dark reflective band on the lid (as in the photos)
+ g.add(lathe(L([[60,139],[74,148],[86,160]]).map(([r,y])=>[r+.0004,y]),blk,128));
+ // chequered band low on the bowl and the engraved Rolex 24 logo on the front
+ const ck=ctex(1024,64,(x,W,H)=>{x.clearRect(0,0,W,H);for(let i=0;i<64;i++)for(let j=0;j<2;j++)if((i+j)%2){x.fillStyle='rgba(30,30,34,.9)';x.fillRect(i*W/64,j*H/2,W/64,H/2)}});
+ const band=new THREE.Mesh(new THREE.CylinderGeometry(E(85.6),E(81),E(14),128,1,true),new THREE.MeshStandardMaterial({map:ck,transparent:true,metalness:.6,roughness:.3,polygonOffset:true,polygonOffsetFactor:-2}));band.position.y=E(oy-322);g.add(band);
+ const eng=(W,H,draw)=>new THREE.MeshStandardMaterial({map:ctex(W,H,(x)=>{x.clearRect(0,0,W,H);draw(x,W,H)}),transparent:true,metalness:.3,roughness:.5,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+ const logo=eng(512,512,(x,W,H)=>{x.strokeStyle='rgba(120,124,132,.85)';x.fillStyle='rgba(120,124,132,.85)';x.lineWidth=5;x.textAlign='center';
+  x.beginPath();x.moveTo(110,70);x.lineTo(402,70);x.lineTo(402,380);x.lineTo(256,450);x.lineTo(110,380);x.closePath();x.stroke();
+  x.font='700 34px Georgia,serif';x.fillText('♛',W/2,118);x.font='700 46px Georgia,serif';x.fillText('ROLEX',W/2,170);
+  x.font='italic 900 150px "Arial Black",Arial,sans-serif';x.fillText('24',W/2,300);x.font='700 40px Arial,sans-serif';x.fillText('DAYTONA',W/2,360)});
+ const lg=new THREE.Mesh(new THREE.CylinderGeometry(E(94.3),E(91.5),E(100),48,1,true,-.55,1.1),logo);lg.position.y=E(oy-250);g.add(lg);
+ const dr=eng(1024,512,(x,W,H)=>{x.fillStyle='rgba(110,114,122,.9)';x.textAlign='center';x.font='600 66px Georgia,serif';x.fillText('S E C O N D   P L A C E',W/2,120);
+  x.font='600 44px Georgia,serif';x.fillText('LMP2',W/2,210);x.font='italic 500 40px Georgia,serif';x.fillText('IMSA WeatherTech SportsCar Championship',W/2,290);x.fillText('Rolex 24 At Daytona · January 2026',W/2,360)});
+ const dg=new THREE.Mesh(new THREE.CylinderGeometry(E(86.4),E(86.9),E(100),64,1,true,-.8,1.6),dr);dg.position.y=E(oy-496);g.add(dg);
+ // scroll handles (tube along the traced profile, small curl at the top)
+ const hp=[[90,226],[104,214],[122,200],[140,188],[156,184],[166,190],[166,204],[158,236],[142,272],[124,302],[108,324],[100,336],[96,342]];
+ [1,-1].forEach(s=>{const c=new THREE.CatmullRomCurve3(hp.map(([r,y])=>new THREE.Vector3(s*E(r),E(oy-y),0)));
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(c,80,E(5.5),12,false),sil));
+  const cu=new THREE.Mesh(new THREE.TorusGeometry(E(8),E(4),10,24,Math.PI*1.4),sil);cu.position.set(s*E(150),E(oy-180),0);cu.rotation.z=s>0?-.3:Math.PI+.3;g.add(cu);
+  g.add(at(new THREE.Mesh(new THREE.SphereGeometry(E(8),16,12),sil),s*E(96),E(oy-342),0))});
+ g.userData.h=E(oy-64);return g;
+}
 function mosport(){
  const g=new THREE.Group(),k=.000716,ox=525,oy=1078;
  const MOS_TRACK='M502 692 C520 694 538 700 546 711 C548 718 544 722 538 728 C530 740 526 754 532 765 C540 774 555 776 566 781 C574 788 570 800 557 807 C547 813 538 820 533 830 C531 838 531 845 527 846 C523 845 523 838 522 832 C516 820 500 800 490 783 C480 766 472 750 467 722 C466 714 472 711 487 707 C492 703 494 696 502 692 Z';
@@ -1069,9 +1103,9 @@ const shadowT=ctex(256,256,(x,W,H)=>{const r=x.createRadialGradient(W/2,H/2,0,W/
 const shM=new THREE.MeshBasicMaterial({map:shadowT,transparent:true,depthWrite:false});
 
 /* ---------- place trophies ---------- */
-const build={lm25:()=>leMans('2025'),lm26:()=>leMans('2026'),seb:sebring,wing:wingfoot,bish:imsaChamp,lmc:lmCupTitle,f3:()=>lmCup(M.gold,'F3','2010','GERMAN F3 · 2010','rgba(60,40,10,.9)'),fr35:fr35,mos:mosport,plm25:()=>petitLM('2025'),plm26:()=>petitLM('2026'),rda26:roadAmerica,mos26:mosport26,elms24:elmsCup,pcc14:porscheCup,sha15:wecShanghai,spa26:elmsSpa,ind24:()=>indy('2024'),ind25:()=>indy('2025'),wg24:watkinsGlen,mon15:monacoCup,vc24:()=>elmsVC('2024'),vc25:()=>elmsVC('2025'),gp2:gp2Bahrain,fr16:()=>f3cup('FR 1.6','FORMULA RENAULT 1.6 · SPA','2004 · WINNER'),fr20lm:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · LE MANS','2006 · WINNER'),fr20mc:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · MAGNY-COURS','2006 · WINNER')};
-const BIG={ind24:1.1,ind25:1.1,pcc14:2.5,sha15:2.9,gp2:1.3,spa26:1.27,plm25:1.1,plm26:1.1,mon15:1.35,f3:1.15,mos:1.15,mos26:1.15,rda26:1.35,elms24:1.15};
-const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.55],lm26:[3,.55],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC],rda26:[2,-SEC+.72],elms24:[2,-.75],spa26:[2,0],wing:[2,.75],mon15:[2,SEC-.5],gp2:[2,SEC+.5],sha15:[0,SEC-.58],pcc14:[0,SEC+.55],vc24:[1,.02],vc25:[1,.66],ind24:[1,-SEC-.82],ind25:[1,-SEC-.24],plm25:[1,-SEC+.32],plm26:[1,-SEC+.84],wg24:[1,-.66],fr16:[0,-SEC-.72],fr20lm:[0,-SEC],fr20mc:[0,-SEC+.72]};
+const build={lm25:()=>leMans('2025'),lm26:()=>leMans('2026'),seb:sebring,wing:wingfoot,bish:imsaChamp,lmc:lmCupTitle,f3:()=>lmCup(M.gold,'F3','2010','GERMAN F3 · 2010','rgba(60,40,10,.9)'),fr35:fr35,mos:mosport,plm25:()=>petitLM('2025'),plm26:()=>petitLM('2026'),rda26:roadAmerica,mos26:mosport26,elms24:elmsCup,pcc14:porscheCup,sha15:wecShanghai,spa26:elmsSpa,ind24:()=>indy('2024'),ind25:()=>indy('2025'),wg24:watkinsGlen,dt26:daytona,mon15:monacoCup,vc24:()=>elmsVC('2024'),vc25:()=>elmsVC('2025'),gp2:gp2Bahrain,fr16:()=>f3cup('FR 1.6','FORMULA RENAULT 1.6 · SPA','2004 · WINNER'),fr20lm:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · LE MANS','2006 · WINNER'),fr20mc:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · MAGNY-COURS','2006 · WINNER')};
+const BIG={dt26:1.25,ind24:1.1,ind25:1.1,pcc14:2.5,sha15:2.9,gp2:1.3,spa26:1.27,plm25:1.1,plm26:1.1,mon15:1.35,f3:1.15,mos:1.15,mos26:1.15,rda26:1.35,elms24:1.15};
+const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.55],lm26:[3,.55],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC],rda26:[2,-SEC+.72],elms24:[2,-.75],spa26:[2,0],wing:[2,.75],mon15:[2,SEC-.74],dt26:[2,SEC],gp2:[2,SEC+.74],sha15:[0,SEC-.58],pcc14:[0,SEC+.55],vc24:[1,.02],vc25:[1,.66],ind24:[1,-SEC-.82],ind25:[1,-SEC-.24],plm25:[1,-SEC+.32],plm26:[1,-SEC+.84],wg24:[1,-.66],fr16:[0,-SEC-.72],fr20lm:[0,-SEC],fr20mc:[0,-SEC+.72]};
 const S=1.06;const pick=[];
 DATA.forEach((d,i)=>{
  const [b,x]=layout[d.id];const g=build[d.id]();const sc=S*(BIG[d.id]||1);g.scale.setScalar(sc);
