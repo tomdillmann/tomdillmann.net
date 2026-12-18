@@ -49,7 +49,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=92f2da99" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=92f2da99" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=92f2da99) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=92f2da99)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=c8bc6cea" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=c8bc6cea" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=c8bc6cea) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=c8bc6cea)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -1165,7 +1165,7 @@ function fr16Cup(){
  g.add(at(namePlate(P(145),P(80),'#5a1a1c','#d9b866',[['Super  Meeting  2004','italic 600 92px "Times New Roman",Times,serif',.27,.86],['RACING FESTIVAL','600 104px "Times New Roman",Times,serif',.5,.9],['Formula Renault 1600','600 94px "Times New Roman",Times,serif',.72,.9],['Winner','italic 600 92px "Times New Roman",Times,serif',.93,.4]],.25,.5,false),0,P(57.5),P(86.25)+.0007));
  const sil=new THREE.MeshStandardMaterial({color:0xdfe1e5,metalness:1,roughness:.12,envMap:M.chrome.envMap,side:THREE.DoubleSide});
  // stem (close-up photo): one fat baluster, wide foot, a single waist, then a broad top knop into the bowl
- {const pts=[[47,115],[47,119],[43,124],[40,136],[37,152],[33,170],[29.5,188],[34,203],[47,218],[49,226],[45,238],[36,248],[26,255]].map(([r,y])=>new THREE.Vector2(r,y));
+ {const pts=[[47,115],[47,119],[43,124],[40,136],[37,152],[33,170],[29.5,188],[34,203],[47,218],[49,226],[45,238],[36,248],[26,255]].map(([r,y],i,a)=>new THREE.Vector2(i<a.length-1?r*83.5/47:r,y));
   const sp=new THREE.SplineCurve(pts.slice(2)).getPoints(48);g.add(lathe([[0,115]].concat(pts.slice(0,2).map(p=>[p.x,p.y]),sp.map(p=>[p.x,p.y])).map(([r,y])=>[P(r),P(y)]),sil,72))}
  // bowl: tulip profile, wall thickness 3px; flutes and a wavy rim are pushed into the vertices
  // taller and more conical: halfway between the tulip and a straight cone, bowl stretched by BH
@@ -1183,7 +1183,7 @@ function fr16Cup(){
  const TT=y=>{let a=tul[0],b=tul[tul.length-1];for(let i=0;i<tul.length-1;i++)if(y>=tul[i][1]&&y<=tul[i+1][1]){a=tul[i];b=tul[i+1]}return a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]||1)};
  const rW=Y=>{const ty=190+(Y-190)/BH,t=Math.min(1,Math.max(0,(ty-190)/320));return (TT(ty)+15+171*Math.pow(t,.85))/2*(.8+.08*t)};
  const es=.38,ang=-.3,ca=Math.cos(ang),sa=Math.sin(ang),AY=505,AR=rW(AY)-4;
- const eP=([x,y])=>{const u=(x-100)*es,v=(610-y)*es;return[AR+u*ca-v*sa,AY+u*sa+v*ca]};
+ const eP=([x,y])=>{const u=(x-100)*es*.7,v=(610-y)*es;return[AR+u*ca-v*sa,AY+u*sa+v*ca]};
  const V2=p=>{const [r,y]=eP(p);return new THREE.Vector2(P(r),P(y))};
  const eo=new THREE.Shape([[100,600],[108,510],[125,440],[160,388],[215,356],[280,350],[340,376],[390,430],[422,500],[436,580],[430,660],[414,735],[392,800],[380,830],[338,830],[345,770],[345,715],[320,680],[270,660],[200,640],[140,630],[96,622]].map(V2));
  eo.holes.push(new THREE.Path([[205,398],[290,397],[350,425],[380,470],[388,520],[350,530],[335,545],[345,560],[390,565],[392,600],[375,645],[320,636],[250,618],[190,598],[155,560],[148,500],[160,440]].map(V2)));
