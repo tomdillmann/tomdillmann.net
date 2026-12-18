@@ -49,7 +49,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=e0ca256f" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=e0ca256f" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=e0ca256f) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=e0ca256f)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=6b530096" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=6b530096" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=6b530096) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=6b530096)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -577,8 +577,9 @@ function lmCupTitle(){
  // central chrome column, drum to flute
  g.add(at(cyl(U(20),U(22),U(390),chrome,32),0,U(122+195),0));
  // three clear acrylic discs, getting smaller upward
- for(const [r,y0,y1] of [[162,130,165],[148,180,205],[120,215,230]]){
-  g.add(at(cyl(U(r),U(r),U(y1-y0),clear,96),0,U((y0+y1)/2),0));
+ const MB=new THREE.MeshPhysicalMaterial({color:0x1f5fc8,roughness:.2,clearcoat:1}),MY=new THREE.MeshPhysicalMaterial({color:0xf2c200,roughness:.2,clearcoat:1});
+ for(const [r,y0,y1,tc] of [[162,130,165,MB],[148,180,205,MY],[120,215,230,MB]]){
+  {const d=new THREE.Mesh(new THREE.CylinderGeometry(U(r),U(r),U(y1-y0),96),[clear,tc,clear]);d.position.y=U((y0+y1)/2);g.add(d)}
   const e=new THREE.Mesh(new THREE.CylinderGeometry(U(r)+.0004,U(r)+.0004,U(y1-y0),96,1,true),edge);e.position.y=U((y0+y1)/2);g.add(e)}
  // the flute
  const fr=t=>24+134*Math.pow(t,1.1),F0=500,F1=1175,fl=[[0,F0-8],[16,F0-8]];
@@ -591,15 +592,13 @@ function lmCupTitle(){
   const ra=fr((y0-F0)/(F1-F0)),rb=fr((y1-F0)/(F1-F0));
   const m=new THREE.Mesh(new THREE.CylinderGeometry(U(rb)+.0006,U(ra)+.0006,U(y1-y0),48,1,true,Math.PI/2+az-span/2,span),new THREE.MeshStandardMaterial({map:t,transparent:true,metalness:.6,roughness:.3,polygonOffset:true,polygonOffsetFactor:-2}));
   m.rotation.y=-Math.PI/2;m.position.y=U((y0+y1)/2);g.add(m)};
- eng(LMC_LOGO,1012,1082,-.3,.78);
+ eng(LMC_LOGO,1012,1082,0,.78);
  // five knives: flat tapered blades from the top disc out along the flute
- // radial fins (plane through the axis), widening upward, clear of the flute
- const knife=(az,top,rt,m)=>{const sh=new THREE.Shape([[40,232],[54,232],[rt,top],[rt-34,top-30]].map(([r,y])=>new THREE.Vector2(U(r),U(y))));
-  const me=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:U(5),bevelEnabled:true,bevelThickness:U(.8),bevelSize:U(.8),bevelSegments:1}),m);me.position.z=-U(2.5);
-  const p=new THREE.Group();p.rotation.y=az-Math.PI/2;p.add(me);g.add(p)};
- const K=c=>new THREE.MeshPhysicalMaterial({color:c,metalness:.55,roughness:.2,clearcoat:1,envMap:M.chrome.envMap});
- const km=[K(0xf1d978),K(0x86c8ec),K(0xe98a6c),chrome,chrome],tops=[1000,985,960,990,975],rts=[176,182,170,178,174];
- for(let i=0;i<5;i++)knife(-.95+i*2*Math.PI/5,tops[i],rts[i],km[i]);
+ // five identical radial fins, evenly spaced with the logo clear at the front; one face blue, the other yellow
+ const fin=new THREE.Shape([[40,232],[54,232],[178,992],[144,962]].map(([r,y])=>new THREE.Vector2(U(r),U(y))));
+ const half=new THREE.ExtrudeGeometry(fin,{depth:U(2.5),bevelEnabled:false});
+ for(let i=0;i<5;i++){const p=new THREE.Group();p.rotation.y=Math.PI/5+i*2*Math.PI/5-Math.PI/2;
+  const a=new THREE.Mesh(half,MB),b=new THREE.Mesh(half,MY);b.position.z=-U(2.5);p.add(a,b);g.add(p)}
  g.userData.h=U(F1+3);return g;
 }
 
