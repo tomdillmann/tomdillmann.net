@@ -49,7 +49,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=6b530096" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=6b530096" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=6b530096) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=6b530096)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=92f2da99" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=92f2da99" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=92f2da99) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=92f2da99)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -595,7 +595,7 @@ function lmCupTitle(){
  eng(LMC_LOGO,1012,1082,0,.78);
  // five knives: flat tapered blades from the top disc out along the flute
  // five identical radial fins, evenly spaced with the logo clear at the front; one face blue, the other yellow
- const fin=new THREE.Shape([[40,232],[54,232],[178,992],[144,962]].map(([r,y])=>new THREE.Vector2(U(r),U(y))));
+ const FT=1055,fin=new THREE.Shape([[24,232],[64,232],[184,FT],[fr((1030-F0)/(F1-F0))+1,1030]].concat(Array.from({length:14},(_,i)=>{const y=1030-(1030-F0)*(i+1)/14;return[fr((y-F0)/(F1-F0))+1,y]}),[[23,F0-8]]).map(([r,y])=>new THREE.Vector2(U(r),U(y))));
  const half=new THREE.ExtrudeGeometry(fin,{depth:U(2.5),bevelEnabled:false});
  for(let i=0;i<5;i++){const p=new THREE.Group();p.rotation.y=Math.PI/5+i*2*Math.PI/5-Math.PI/2;
   const a=new THREE.Mesh(half,MB),b=new THREE.Mesh(half,MY);b.position.z=-U(2.5);p.add(a,b);g.add(p)}
@@ -1164,8 +1164,9 @@ function fr16Cup(){
  g.add(at(box(P(172.5),P(115),P(172.5),blk),0,P(57.5),0));
  g.add(at(namePlate(P(145),P(80),'#5a1a1c','#d9b866',[['Super  Meeting  2004','italic 600 92px "Times New Roman",Times,serif',.27,.86],['RACING FESTIVAL','600 104px "Times New Roman",Times,serif',.5,.9],['Formula Renault 1600','600 94px "Times New Roman",Times,serif',.72,.9],['Winner','italic 600 92px "Times New Roman",Times,serif',.93,.4]],.25,.5,false),0,P(57.5),P(86.25)+.0007));
  const sil=new THREE.MeshStandardMaterial({color:0xdfe1e5,metalness:1,roughness:.12,envMap:M.chrome.envMap,side:THREE.DoubleSide});
- // stem: plinth disc, knops and collars
- g.add(lathe([[0,80],[44,80],[44,86],[34,90],[26,100],[22,112],[32,120],[34,126],[24,134],[17,150],[16,164],[26,170],[30,176],[22,183],[15,190]].map(([r,y])=>[P(r*1.69),P(115+(y-80)*140/110)]),sil,64));
+ // stem (close-up photo): one fat baluster, wide foot, a single waist, then a broad top knop into the bowl
+ {const pts=[[47,115],[47,119],[43,124],[40,136],[37,152],[33,170],[29.5,188],[34,203],[47,218],[49,226],[45,238],[36,248],[26,255]].map(([r,y])=>new THREE.Vector2(r,y));
+  const sp=new THREE.SplineCurve(pts.slice(2)).getPoints(48);g.add(lathe([[0,115]].concat(pts.slice(0,2).map(p=>[p.x,p.y]),sp.map(p=>[p.x,p.y])).map(([r,y])=>[P(r),P(y)]),sil,72))}
  // bowl: tulip profile, wall thickness 3px; flutes and a wavy rim are pushed into the vertices
  // taller and more conical: halfway between the tulip and a straight cone, bowl stretched by BH
  const BH=400/320,tul=[[15,190],[32,196],[62,208],[96,228],[124,256],[146,296],[158,344],[164,394],[168,444],[174,486],[182,504],[186,510]];
@@ -1177,11 +1178,22 @@ function fr16Cup(){
   const th=Math.atan2(z,x),t=Math.max(0,Math.min(1,(y/k-YB(220))/(290*BH))),f=(1+.045*Math.pow(t,1.3)*Math.cos(N*th))*(1-(.2-.08*t)*Math.min(1,Math.max(0,(y/k-190)/60)));
   const dy=P(5)*Math.pow(t,4)*Math.cos(N*th);pos.setXYZ(i,x*f,y+dy,z*f)}
  geo.computeVertexNormals();up.add(new THREE.Mesh(geo,sil));
- // cast scroll handles, one each side
- const TR=y=>{let a=tul[0],b=tul[tul.length-1];for(let i=0;i<tul.length-1;i++)if(y>=tul[i][1]&&y<=tul[i+1][1]){a=tul[i];b=tul[i+1]}const u=(y-a[1])/(b[1]-a[1]||1);return a[0]+(b[0]-a[0])*u},HR=(r,y)=>{const t=Math.min(1,(y-190)/320);return r-(TR(y)-(TR(y)+15+171*Math.pow(t,.85))/2)};
- for(const s of[-1,1]){const C=[[150,300],[176,296],[198,316],[204,352],[192,392],[184,426],[192,458],[212,470],[226,458],[220,440]].map(([r,y])=>new THREE.Vector3(s*P(HR(r,y))*(.8+.08*Math.min(1,(y-190)/320)),P(YB(y)),0));
-  up.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(C),90,P(6.5),10),sil));
-  const c2=[[160,340],[180,346],[184,366],[172,372],[168,360]].map(([r,y])=>new THREE.Vector3(s*P(HR(r,y))*.8,P(YB(y)),0));up.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c2),30,P(4.5),8),sil))}
+ // cast ears traced from the close-up: a leaf-engraved band forming a loop with an oval opening and an inward hook, top level with the rim,
+ // tilted to follow the bowl; the lower leg curls back into the bowl wall
+ const TT=y=>{let a=tul[0],b=tul[tul.length-1];for(let i=0;i<tul.length-1;i++)if(y>=tul[i][1]&&y<=tul[i+1][1]){a=tul[i];b=tul[i+1]}return a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]||1)};
+ const rW=Y=>{const ty=190+(Y-190)/BH,t=Math.min(1,Math.max(0,(ty-190)/320));return (TT(ty)+15+171*Math.pow(t,.85))/2*(.8+.08*t)};
+ const es=.38,ang=-.3,ca=Math.cos(ang),sa=Math.sin(ang),AY=505,AR=rW(AY)-4;
+ const eP=([x,y])=>{const u=(x-100)*es,v=(610-y)*es;return[AR+u*ca-v*sa,AY+u*sa+v*ca]};
+ const V2=p=>{const [r,y]=eP(p);return new THREE.Vector2(P(r),P(y))};
+ const eo=new THREE.Shape([[100,600],[108,510],[125,440],[160,388],[215,356],[280,350],[340,376],[390,430],[422,500],[436,580],[430,660],[414,735],[392,800],[380,830],[338,830],[345,770],[345,715],[320,680],[270,660],[200,640],[140,630],[96,622]].map(V2));
+ eo.holes.push(new THREE.Path([[205,398],[290,397],[350,425],[380,470],[388,520],[350,530],[335,545],[345,560],[390,565],[392,600],[375,645],[320,636],[250,618],[190,598],[155,560],[148,500],[160,440]].map(V2)));
+ const eg=new THREE.ExtrudeGeometry(eo,{depth:P(7),bevelEnabled:true,bevelThickness:P(2),bevelSize:P(2),bevelSegments:2,curveSegments:8});eg.translate(0,0,-P(3.5));
+ const eTex=ctex(256,256,(x,W,H)=>{x.fillStyle='#808080';x.fillRect(0,0,W,H);x.lineWidth=5;for(let i=-W;i<W*2;i+=22){x.strokeStyle='#bbb';x.beginPath();x.moveTo(i,0);x.quadraticCurveTo(i+40,H/2,i-10,H);x.stroke();x.strokeStyle='#444';x.beginPath();x.moveTo(i+11,0);x.quadraticCurveTo(i+51,H/2,i+1,H);x.stroke()}});
+ eTex.wrapS=eTex.wrapT=THREE.RepeatWrapping;eTex.repeat.set(14,14);
+ const eM=new THREE.MeshStandardMaterial({color:0xdfe1e5,metalness:1,roughness:.18,envMap:M.chrome.envMap,bumpMap:eTex,bumpScale:.35});
+ const [br,by]=eP([359,830]),ly=by-38,lr=rW(ly)-3;
+ const leg=[[br,by+4],[br-2,by-10],[br-(br-lr)*.35,ly-2],[lr+(br-lr)*.25,ly-4],[lr,ly]].map(([r,y])=>new THREE.Vector3(P(r),P(y),0));
+ for(const s of[0,Math.PI]){const p=new THREE.Group();p.rotation.y=s;p.add(new THREE.Mesh(eg,eM));p.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(leg),30,P(7.5),12),eM));up.add(p)}
  up.position.y=P(65);g.add(up);g.userData.h=P(YB(512)+65);return g;
 }
 
