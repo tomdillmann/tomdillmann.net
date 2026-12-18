@@ -49,7 +49,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=0ea5ed38" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=0ea5ed38" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=0ea5ed38) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=0ea5ed38)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=197f21ec" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=197f21ec" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=197f21ec) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=197f21ec)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 </head>
 <body>
 <div class="sitebar" style="position: fixed; top: 0; left: 0; right: 0; z-index: 30; background: rgba(13,14,16,0.72); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid rgba(255,255,255,0.08); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.55; padding: 14px clamp(20px, 4vw, 56px) !important; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; ">
@@ -143,10 +143,14 @@ scene.environmentIntensity=0.1;
 
 const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,0.05,60);
 // phones / portrait screens get a two-column, six-row wall; desktop keeps three columns and four rows
-const PH=innerWidth<innerHeight;
+const PH=innerWidth<innerHeight,CEILP=10.02;
 matchMedia('(orientation: portrait)').addEventListener('change',()=>location.reload());
 const HOME={pos:new THREE.Vector3(0,3.55,14.2),tgt:new THREE.Vector3(0,3.55,0)};
-if(PH){const T=Math.tan(THREE.MathUtils.degToRad(17)),d=Math.max(3.45/(T*innerWidth/innerHeight),5.4/T);HOME.pos.set(0,5.1,d);HOME.tgt.set(0,5.1,0);scene.fog.near=d+2;scene.fog.far=d+22;camera.far=Math.max(60,d+30);camera.updateProjectionMatrix()}
+if(PH){const T=Math.tan(THREE.MathUtils.degToRad(17));
+ // space taken at the top by the host page's fixed bars/titles (if any), so the whole wall fits in the free area below them
+ let top=0;for(const e of document.querySelectorAll('body *')){if(e.closest('#card,#nav,#load,#tip,#c,canvas'))continue;const cs=getComputedStyle(e);if(!/fixed|sticky|absolute/.test(cs.position)||cs.display==='none'||cs.visibility==='hidden')continue;const r=e.getBoundingClientRect();if(r.height>0&&r.top<innerHeight/3&&r.height<innerHeight/2&&r.width>40)top=Math.max(top,r.bottom)}
+ top=Math.min(top,innerHeight*.4);const f=1-top/innerHeight-.02,Hw=CEILP-.15,Yc=(CEILP+.35)/2;
+ const d=Math.max(3.4/(T*innerWidth/innerHeight),Hw/(2*T*f));const ty=Yc+(top/innerHeight)*T*d;HOME.pos.set(0,ty,d);HOME.tgt.set(0,ty,0);scene.fog.near=d+2;scene.fog.far=d+22;camera.far=Math.max(60,d+30);camera.updateProjectionMatrix()}
 camera.position.copy(HOME.pos);
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.target.copy(HOME.tgt);
