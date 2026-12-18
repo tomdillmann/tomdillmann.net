@@ -49,7 +49,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=e7d0b965" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=e7d0b965" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=e7d0b965) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=e7d0b965)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=a12cc4a0" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=a12cc4a0" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=a12cc4a0) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=a12cc4a0)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 </head>
 <body>
 <div class="sitebar" style="position: fixed; top: 0; left: 0; right: 0; z-index: 30; background: rgba(13,14,16,0.72); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid rgba(255,255,255,0.08); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.55; padding: 14px clamp(20px, 4vw, 56px) !important; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; ">
@@ -143,13 +143,14 @@ scene.environmentIntensity=0.1;
 
 const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,0.05,60);
 const HOME={pos:new THREE.Vector3(0,3.55,14.2),tgt:new THREE.Vector3(0,3.55,0)};
-if(innerWidth<innerHeight)HOME.pos.set(0,3.35,24.5);
+// portrait: pull back until the whole wall width fits the screen, and push the fog back with it
+if(innerWidth<innerHeight){const d=4.9/(Math.tan(THREE.MathUtils.degToRad(17))*innerWidth/innerHeight);HOME.pos.set(0,3.45,d);HOME.tgt.set(0,3.45,0);scene.fog.near=d+2;scene.fog.far=d+22;camera.far=Math.max(60,d+30);camera.updateProjectionMatrix()}
 camera.position.copy(HOME.pos);
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.target.copy(HOME.tgt);
 controls.enableDamping=true;controls.dampingFactor=.07;
 controls.enablePan=false;
-controls.minDistance=1.1;controls.maxDistance=24;
+controls.minDistance=1.1;controls.maxDistance=Math.max(24,HOME.pos.z+4);
 controls.minAzimuthAngle=-.8;controls.maxAzimuthAngle=.8;
 controls.minPolarAngle=.9;controls.maxPolarAngle=1.78;
 controls.rotateSpeed=.6;
