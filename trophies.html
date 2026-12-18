@@ -49,7 +49,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=a12cc4a0" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=a12cc4a0" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=a12cc4a0) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=a12cc4a0)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=0ea5ed38" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=0ea5ed38" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=0ea5ed38) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=0ea5ed38)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 </head>
 <body>
 <div class="sitebar" style="position: fixed; top: 0; left: 0; right: 0; z-index: 30; background: rgba(13,14,16,0.72); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid rgba(255,255,255,0.08); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.55; padding: 14px clamp(20px, 4vw, 56px) !important; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; ">
@@ -142,9 +142,11 @@ scene.environment=pmrem.fromScene(new RoomEnvironment(),0.03).texture;
 scene.environmentIntensity=0.1;
 
 const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,0.05,60);
+// phones / portrait screens get a two-column, six-row wall; desktop keeps three columns and four rows
+const PH=innerWidth<innerHeight;
+matchMedia('(orientation: portrait)').addEventListener('change',()=>location.reload());
 const HOME={pos:new THREE.Vector3(0,3.55,14.2),tgt:new THREE.Vector3(0,3.55,0)};
-// portrait: pull back until the whole wall width fits the screen, and push the fog back with it
-if(innerWidth<innerHeight){const d=4.9/(Math.tan(THREE.MathUtils.degToRad(17))*innerWidth/innerHeight);HOME.pos.set(0,3.45,d);HOME.tgt.set(0,3.45,0);scene.fog.near=d+2;scene.fog.far=d+22;camera.far=Math.max(60,d+30);camera.updateProjectionMatrix()}
+if(PH){const T=Math.tan(THREE.MathUtils.degToRad(17)),d=Math.max(3.45/(T*innerWidth/innerHeight),5.4/T);HOME.pos.set(0,5.1,d);HOME.tgt.set(0,5.1,0);scene.fog.near=d+2;scene.fog.far=d+22;camera.far=Math.max(60,d+30);camera.updateProjectionMatrix()}
 camera.position.copy(HOME.pos);
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.target.copy(HOME.tgt);
@@ -1171,7 +1173,9 @@ function fr35(){
 }
 
 /* ---------- trophy wall: dark panelled shelving, floor to ceiling ---------- */
-const CEIL=6.97,SEC=2.94,IW=SEC*3,HW=IW/2,Y0=.5,SH=[Y0,2.025,3.55,5.075],YT=6.6;
+const CEIL=PH?10.02:6.97,SEC=2.94,IW=SEC*(PH?2:3),HW=IW/2,Y0=.5,SH=PH?[Y0,2.025,3.55,5.075,6.6,8.125]:[Y0,2.025,3.55,5.075],YT=PH?9.65:6.6;
+// x of the tall two-row bay: C3+C4 on desktop, bottom left on phones
+const TALLX=PH?-SEC/2:SEC,LOWX=PH?SEC/2:-SEC/2;
 const cab=new THREE.Group();scene.add(cab);
 M.brass=M.chrome;
 const lac=M.piano;
@@ -1188,7 +1192,7 @@ const backW=new THREE.Mesh(new THREE.PlaneGeometry(40,CEIL),panel(40,CEIL));back
 cab.add(at(box(IW+.3,Y0,.90,paintM),0,Y0/2,-.24));
 cab.add(at(box(IW+.3,.06,.92,edgeM),0,Y0-.03,-.24));
 // pilasters between sections and at the ends
-for(let k=0;k<=3;k++){const x=-HW+k*SEC;
+for(let k=0;k<=(PH?2:3);k++){const x=-HW+k*SEC;
  cab.add(at(box(.16,CEIL-Y0,.88,paintM),x,(CEIL+Y0)/2,-.25));
  for(const s of[-1,1])cab.add(at(box(.012,CEIL-Y0-.2,.01,new THREE.MeshStandardMaterial({color:0x151b1e,roughness:.7})),x+s*.045,(CEIL+Y0)/2,.193));
 }
@@ -1197,7 +1201,7 @@ cab.add(at(box(IW+.4,.24,.94,paintM),0,CEIL-.12,-.23));
 cab.add(at(box(IW+.44,.04,.98,edgeM),0,CEIL-.26,-.22));
 // shelves: thick painted boards with a lit strip underneath
 // the C3 shelf is left out so C3 and C4 make one tall bay
-for(const y of [...SH.slice(1),YT]){const w=y===SH[1]?IW-SEC:IW,cx=y===SH[1]?-SEC/2:0;
+for(const y of [...SH.slice(1),YT]){const w=y===SH[1]?IW-SEC:IW,cx=y===SH[1]?LOWX:0;
  cab.add(at(box(w,.055,.86,paintM),cx,y-.0275,-.26));
  cab.add(at(box(w,.06,.02,edgeM),cx,y-.03,.17));
 }
@@ -1212,9 +1216,9 @@ const washT=ctex(16,256,(x,W,H)=>{const g=x.createLinearGradient(0,0,0,H);g.addC
 const washM=new THREE.MeshBasicMaterial({map:washT,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false});
 const ledBar=(cx,w,lo,hi,ext=.4)=>{cab.add(at(box(w,.012,.014,ledBarM),cx,hi-.03,-.67));cab.add(at(box(w,.02,.03,edgeM),cx,hi-.018,-.66));
  const h=Math.min(.4,(hi-lo)*.4),p=new THREE.Mesh(new THREE.PlaneGeometry(w+ext,h),washM);p.position.set(cx,hi-.036-h/2,-.697);cab.add(p)};
-bays.forEach(([lo,hi],i)=>{const w=i<=1?IW-SEC-.04:IW-.04,cx=i<=1?-SEC/2:0;ledBar(cx,w,lo,hi,0)});
-ledBar(SEC,SEC-.04,SH[0],SH[2],0);
-const bayTop=(b,x)=>b===0&&x>SEC/2?SH[2]:bays[b][1];
+bays.forEach(([lo,hi],i)=>{const w=i<=1?IW-SEC-.04:IW-.04,cx=i<=1?LOWX:0;ledBar(cx,w,lo,hi,0)});
+ledBar(TALLX,SEC-.04,SH[0],SH[2],0);
+const bayTop=(b,x)=>b===0&&(PH?x<0:x>SEC/2)?SH[2]:bays[b][1];
 // floor: dark oiled boards
 const parq=ctex(1024,1024,(x,W,H)=>{x.fillStyle='#120c08';x.fillRect(0,0,W,H);const bw=128;
  for(let c=0;c<W/bw;c++){let y=-Math.random()*600;while(y<H){const L=420+Math.random()*420;x.fillStyle=`hsl(${24+Math.random()*6},${30+Math.random()*8}%,${12+Math.random()*5}%)`;x.fillRect(c*bw+1,y+1,bw-2,L-2);y+=L}}});
@@ -1234,6 +1238,9 @@ const build={lm25:()=>leMans('2025'),lm26:()=>leMans('2026'),seb:sebring,wing:wi
 const BIG={wg24:1.3923,dt26:1.2196,ind24:1.3905,ind25:1.3905,pcc14:2.7,sha15:3.13,gp2:1.4807,spa26:1.3423,plm25:1.5116,plm26:1.5116,mon15:1.7046,f3:1.8035,mos:1.6652,mos26:1.6033,rda26:1.8608,elms24:1.4668,bish:0.8829,fr35:1.2602,lmc:1.1928,seb:1.1947,vc24:1.2458,vc25:1.2458,wing:1.1624};
 const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.55],lm26:[3,.55],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC-.12],rda26:[2,-SEC+.72],elms24:[2,-.75],spa26:[2,0],wing:[2,.75],mon15:[2,SEC-.74],dt26:[2,SEC],gp2:[2,SEC+.74],sha15:[0,SEC-.58],pcc14:[0,SEC+.55],vc24:[1,.02],vc25:[1,.66],ind24:[1,-SEC-.82],ind25:[1,-SEC-.24],plm25:[1,-SEC+.32],plm26:[1,-SEC+.84],wg24:[1,-.66],fr16:[0,-SEC-.72],fr20lm:[0,-SEC],fr20mc:[0,-SEC+.72]};
 for(const k in layout){const x=layout[k][1],n=Math.round(x/SEC);layout[k][1]=n*SEC+(x-n*SEC)*1.2}
+// phones: desktop bay -> phone bay in reading order (A1 B1 / C1 A2 / B2 C2 / A3 B3 / tall + A4 / tall + B4)
+if(PH){const MP={'3,0':[5,0],'3,1':[5,1],'3,2':[4,0],'2,0':[4,1],'2,1':[3,0],'2,2':[3,1],'1,0':[2,0],'1,1':[2,1],'0,2':[0,0],'1,2':[0,0],'0,0':[1,1],'0,1':[0,1]};
+ for(const k in layout){const [b,x]=layout[k],c=Math.round(x/SEC)+1,o=x-(c-1)*SEC,[nb,nc]=MP[b+','+c];layout[k]=[nb,(nc-.5)*SEC+o]}}
 const S=1.06;const pick=[];
 DATA.forEach((d,i)=>{
  const [b,x]=layout[d.id];const g=build[d.id]();const sc=S*(BIG[d.id]||1);g.scale.setScalar(sc);
