@@ -49,7 +49,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=2310fdb5" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=2310fdb5" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=2310fdb5) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=2310fdb5)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=b7db2ccd" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=b7db2ccd" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=b7db2ccd) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=b7db2ccd)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -1165,7 +1165,7 @@ function fr16Cup(){
  g.add(at(namePlate(P(145),P(80),'#5a1a1c','#d9b866',[['Super  Meeting  2004','italic 600 92px "Times New Roman",Times,serif',.27,.86],['RACING FESTIVAL','600 104px "Times New Roman",Times,serif',.5,.9],['Formula Renault 1600','600 94px "Times New Roman",Times,serif',.72,.9],['Winner','italic 600 92px "Times New Roman",Times,serif',.93,.4]],.25,.5,false),0,P(57.5),P(86.25)+.0007));
  const sil=new THREE.MeshStandardMaterial({color:0xdfe1e5,metalness:1,roughness:.12,envMap:M.chrome.envMap,side:THREE.DoubleSide});
  // stem (close-up photo): one fat baluster, wide foot, a single waist, then a broad top knop into the bowl
- {const pts=[[47,115],[47,119],[43,124],[40,136],[37,152],[33,170],[29.5,188],[34,203],[47,218],[49,226],[45,238],[36,248],[60,255]].map(([r,y],i,a)=>new THREE.Vector2(i<a.length-1?r*83.5/47:r,y));
+ {const pts=[[47,115],[47,119],[46.5,126],[45.5,140],[43,155],[37.5,172],[31,188],[33.5,202],[38.5,216],[40,226],[37.5,238],[33.5,248],[60,255]].map(([r,y],i,a)=>new THREE.Vector2(i<a.length-1?r*83.5/47:r,y));
   const sp=new THREE.SplineCurve(pts.slice(2)).getPoints(48);g.add(lathe([[0,115]].concat(pts.slice(0,2).map(p=>[p.x,p.y]),sp.map(p=>[p.x,p.y])).map(([r,y])=>[P(r),P(y)]),sil,72))}
  // bowl: tulip profile, wall thickness 3px; flutes and a wavy rim are pushed into the vertices
  // taller and more conical: halfway between the tulip and a straight cone, bowl stretched by BH
