@@ -49,7 +49,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=ae28e7f1" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=ae28e7f1" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=ae28e7f1) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=ae28e7f1)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=e7d0b965" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=e7d0b965" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=e7d0b965) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=e7d0b965)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 </head>
 <body>
 <div class="sitebar" style="position: fixed; top: 0; left: 0; right: 0; z-index: 30; background: rgba(13,14,16,0.72); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid rgba(255,255,255,0.08); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.55; padding: 14px clamp(20px, 4vw, 56px) !important; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; ">
@@ -142,8 +142,8 @@ scene.environment=pmrem.fromScene(new RoomEnvironment(),0.03).texture;
 scene.environmentIntensity=0.1;
 
 const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,0.05,60);
-const HOME={pos:new THREE.Vector3(0,2.9,11),tgt:new THREE.Vector3(0,2.9,0)};
-if(innerWidth<innerHeight)HOME.pos.set(0,2.7,19);
+const HOME={pos:new THREE.Vector3(0,3.55,14.2),tgt:new THREE.Vector3(0,3.55,0)};
+if(innerWidth<innerHeight)HOME.pos.set(0,3.35,24.5);
 camera.position.copy(HOME.pos);
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.target.copy(HOME.tgt);
@@ -1170,7 +1170,7 @@ function fr35(){
 }
 
 /* ---------- trophy wall: dark panelled shelving, floor to ceiling ---------- */
-const CEIL=5.75,SEC=2.45,IW=SEC*3,HW=IW/2,Y0=.5,SH=[Y0,1.72,2.94,4.16],YT=5.38;
+const CEIL=6.97,SEC=2.94,IW=SEC*3,HW=IW/2,Y0=.5,SH=[Y0,2.025,3.55,5.075],YT=6.6;
 const cab=new THREE.Group();scene.add(cab);
 M.brass=M.chrome;
 const lac=M.piano;
@@ -1230,8 +1230,9 @@ const shM=new THREE.MeshBasicMaterial({map:shadowT,transparent:true,depthWrite:f
 
 /* ---------- place trophies ---------- */
 const build={lm25:()=>leMans('2025'),lm26:()=>leMans('2026'),seb:sebring,wing:wingfoot,bish:imsaChamp,lmc:lmCupTitle,f3:()=>F3_USE_OLD?lmCup(M.gold,'F3','2010','GERMAN F3 · 2010','rgba(60,40,10,.9)'):f3Title(),fr35:fr35,mos:mosport,plm25:()=>petitLM('2025'),plm26:()=>petitLM('2026'),rda26:roadAmerica,mos26:mosport26,elms24:elmsCup,pcc14:porscheCup,sha15:wecShanghai,spa26:elmsSpa,ind24:()=>indy('2024'),ind25:()=>indy('2025'),wg24:watkinsGlen,dt26:daytona,mon15:monacoCup,vc24:()=>elmsVC('2024'),vc25:()=>elmsVC('2025'),gp2:gp2Bahrain,fr16:()=>f3cup('FR 1.6','FORMULA RENAULT 1.6 · SPA','2004 · WINNER'),fr20lm:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · LE MANS','2006 · WINNER'),fr20mc:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · MAGNY-COURS','2006 · WINNER')};
-const BIG={wg24:1.15,dt26:1.25,ind24:1.1,ind25:1.1,pcc14:2.7,sha15:3.13,gp2:1.3,spa26:1.27,plm25:1.1,plm26:1.1,mon15:1.35,f3:1.51,mos:1.15,mos26:1.15,rda26:1.35,elms24:1.15};
+const BIG={wg24:1.3923,dt26:1.2196,ind24:1.3905,ind25:1.3905,pcc14:2.7,sha15:3.13,gp2:1.4807,spa26:1.3423,plm25:1.5116,plm26:1.5116,mon15:1.7046,f3:1.8035,mos:1.6652,mos26:1.6033,rda26:1.8608,elms24:1.4668,bish:0.8829,fr35:1.2602,lmc:1.1928,seb:1.1947,vc24:1.2458,vc25:1.2458,wing:1.1624};
 const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.55],lm26:[3,.55],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC-.12],rda26:[2,-SEC+.72],elms24:[2,-.75],spa26:[2,0],wing:[2,.75],mon15:[2,SEC-.74],dt26:[2,SEC],gp2:[2,SEC+.74],sha15:[0,SEC-.58],pcc14:[0,SEC+.55],vc24:[1,.02],vc25:[1,.66],ind24:[1,-SEC-.82],ind25:[1,-SEC-.24],plm25:[1,-SEC+.32],plm26:[1,-SEC+.84],wg24:[1,-.66],fr16:[0,-SEC-.72],fr20lm:[0,-SEC],fr20mc:[0,-SEC+.72]};
+for(const k in layout){const x=layout[k][1],n=Math.round(x/SEC);layout[k][1]=n*SEC+(x-n*SEC)*1.2}
 const S=1.06;const pick=[];
 DATA.forEach((d,i)=>{
  const [b,x]=layout[d.id];const g=build[d.id]();const sc=S*(BIG[d.id]||1);g.scale.setScalar(sc);
