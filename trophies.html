@@ -49,7 +49,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=f7491a9a" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=f7491a9a" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=f7491a9a) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=f7491a9a)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=2740a3d5" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=2740a3d5" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=2740a3d5) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=2740a3d5)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -561,8 +561,12 @@ function roadAmerica(){
  const inn=insetPoly(ra,24);
  {const V=([x,y])=>new THREE.Vector2((x-cx)*kt,(by-y)*kt),sh=new THREE.Shape(ra.map(V));sh.holes.push(new THREE.Path(inn.map(V)));
   const rg=new THREE.ExtrudeGeometry(sh,{depth:.016,bevelEnabled:false,curveSegments:4});rg.translate(0,0,-.008);top.add(new THREE.Mesh(rg,redC));}
+ // waving chequered flag as on the real trophy: big squares (about 7 across), frosted / clear, bent by the wave
+ const waveChk=(()=>{const C=150,W=(x,y)=>{const a=-.2,xr=x*Math.cos(a)-y*Math.sin(a),yr=x*Math.sin(a)+y*Math.cos(a);return[xr+38*Math.sin(yr/140),yr+70*Math.sin(xr/210)]};let o='';
+  for(let i=-3;i<11;i++)for(let j=-3;j<9;j++){if((i+j)&1)continue;const p=[];for(const [u,v] of[[0,0],[.5,0],[1,0],[1,.5],[1,1],[.5,1],[0,1],[0,.5]]){const [x,y]=W((i+u)*C,(j+v)*C);p.push(x.toFixed(1)+','+y.toFixed(1))}
+   o+=`<polygon points="${p.join(' ')}" fill="#d4d8dc" fill-opacity=".3"/>`}return o})();
  const chkArt=`<defs><pattern id="rc" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><rect width="64" height="64" fill="#ffffff" fill-opacity="0"/><rect width="32" height="32" fill="#c9ced4" fill-opacity=".2"/><rect x="32" y="32" width="32" height="32" fill="#c9ced4" fill-opacity=".2"/></pattern><linearGradient id="rf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".02"/><stop offset=".6" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-  <rect x="0" y="0" width="1008" height="750" fill="url(#rc)"/><rect x="0" y="0" width="1008" height="750" fill="url(#rf)"/>
+  ${waveChk}<rect x="0" y="0" width="1008" height="750" fill="url(#rf)"/>
   <image href="${RA26_LOGO}" x="96" y="566" width="230" height="116" preserveAspectRatio="xMidYMid meet"/>
   <g transform="translate(300 570) scale(.62) translate(-362 -482)">${WT_ART}</g>`;
  // chequered flag in the middle of the track: frosted white squares on clear acrylic
