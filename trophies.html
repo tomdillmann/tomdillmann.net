@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=40458bf5" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=40458bf5" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=40458bf5) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=40458bf5)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=9ab66415" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=9ab66415" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=9ab66415) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=9ab66415)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -1524,7 +1524,7 @@ function fly(pos,tgt,ms=1100){anim={p0:camera.position.clone(),t0:controls.targe
 function show(i){
  focus=i;const d=DATA[i];
  // race photo at the top of the card, for trophies that have one
- {const im=$('cimg'),ph=PHOTOS.includes(d.id)?'assets/trophy-photos/'+d.id+'.jpg':'';if(ph){im.src=ph;im.alt=d.name+' '+d.year;im.hidden=false}else{im.hidden=true;im.removeAttribute('src')}}
+ {const im=$('cimg'),ph=PHOTOS.includes(d.id)?'assets/trophy-photos/'+d.id+'.jpg?v=20261221b':'';if(ph){im.src=ph;im.alt=d.name+' '+d.year;im.hidden=false}else{im.hidden=true;im.removeAttribute('src')}}
  const port=innerWidth<innerHeight,T=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));let dist=Math.max(1.35,d.h*2.7);
  $('cy').dataset.t=d.year;$('ct').dataset.t=d.name;$('cp').dataset.t=d.pc||'';$('cp').hidden=!d.pc;$('card').classList.add('show');
  // on phones: frame the trophy in the free space between whatever covers the top (site menu, subtitle) and the caption
