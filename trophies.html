@@ -49,7 +49,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=3856ebab" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=3856ebab" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=3856ebab) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=3856ebab)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=3955d4c1" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=3955d4c1" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=3955d4c1) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=3955d4c1)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -711,15 +711,19 @@ function gp2Bahrain(){
  const wood=new THREE.MeshPhysicalMaterial({color:0x4e1418,roughness:.3,clearcoat:.9});
  // square frustum helper (half widths at bottom and top)
  const sq=(h0,h1,y0,y1)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(P(h1)*Math.SQRT2,P(h0)*Math.SQRT2,P(y1-y0),4,1),wood);m.rotation.y=Math.PI/4;m.position.y=P((y0+y1)/2);g.add(m)};
- sq(86,86,0,10);sq(86,80,10,15);sq(78,70,15,128);sq(71,70,128,131);
- // brushed aluminium plate with a navy double border, GP2 Series logo and black lettering
- const pl=alPlate(P(146),P(108),{t:.0011,draw:(x,W,H)=>{x.strokeStyle='#26346b';x.lineWidth=5;x.strokeRect(16,16,W-32,H-32);x.lineWidth=2;x.strokeRect(28,28,W-56,H-56);
-  for(const [a,b] of[[28,28],[W-28,28],[28,H-28],[W-28,H-28]]){x.beginPath();x.arc(a,b,9,0,7);x.stroke()}
-  lgDraw(x,'gp2',W/2,H*.27,W*.28,'#2a63b0');x.textAlign='center';x.fillStyle='#111';x.font=`900 ${H*.15}px Arial,Helvetica,sans-serif`;x.fillText('WINNING DRIVER',W/2,H*.6);
-  x.font=`800 ${H*.054}px Arial,Helvetica,sans-serif`;x.fillText('RACE 2 GP2 SERIES - SAKHIR, BAHRAIN',W/2,H*.73);x.font=`700 ${H*.07}px Arial,Helvetica,sans-serif`;x.fillText('28TH OF APRIL 2012',W/2,H*.86)}});
- pl.position.set(0,P(71.5),P(74)+.0007);pl.rotation.x=-Math.atan2(8,113);g.add(pl);
+ // (Tom's front photo) thick plinth with a cove up to a straight-sided block; the plate covers almost the whole block front
+ sq(96,96,0,12);sq(96,90,12,16);sq(88,80,16,22);sq(80,75,22,25);sq(74,74,25,131);
+ const pl=alPlate(P(144),P(102),{t:.0011,draw:(x,W,H)=>{const nv='#2e2a4a';x.strokeStyle=nv;
+  const kr=(m,c,lw)=>{x.lineWidth=lw;x.beginPath();x.moveTo(m+c,m);x.lineTo(W-m-c,m);x.lineTo(W-m-c,m+c*.5);x.lineTo(W-m-c*.5,m+c*.5);x.lineTo(W-m-c*.5,m+c);x.lineTo(W-m,m+c);
+   x.lineTo(W-m,H-m-c);x.lineTo(W-m-c*.5,H-m-c);x.lineTo(W-m-c*.5,H-m-c*.5);x.lineTo(W-m-c,H-m-c*.5);x.lineTo(W-m-c,H-m);x.lineTo(m+c,H-m);x.lineTo(m+c,H-m-c*.5);x.lineTo(m+c*.5,H-m-c*.5);x.lineTo(m+c*.5,H-m-c);x.lineTo(m,H-m-c);
+   x.lineTo(m,m+c);x.lineTo(m+c*.5,m+c);x.lineTo(m+c*.5,m+c*.5);x.lineTo(m+c,m+c*.5);x.closePath();x.stroke()};
+  kr(14,34,4);kr(26,22,2);
+  lgDraw(x,'gp2',W/2,H*.3,W*.33,'#3d79c0');x.textAlign='center';x.fillStyle=nv;
+  const fit=(t,y,px,tw)=>{x.font=`900 ${px}px Arial,Helvetica,sans-serif`;const m=x.measureText(t).width;x.save();x.translate(W/2,y);x.scale(W*tw/m,1);x.fillText(t,0,0);x.restore()};
+  fit('WINNING DRIVER',H*.64,H*.135,.74);x.fillStyle='#2b2738';fit('RACE 2 GP2 SERIES - SAKHIR, BAHRAIN',H*.765,H*.075,.7);fit('28TH OF APRIL 2012',H*.875,H*.062,.36)}});
+ pl.position.set(0,P(78),P(74)+.0007);g.add(pl);
  // ribbed silver foot dome, neck with a knop
- g.add(lathe(L([[0,131],[57,131],[57,136],[52,139],[50,146],[44,149],[42,156],[35,160],[33,167],[26,171],[24,178],[18,182],[16,190],[11,196],[9,204],[15,210],[16,218],[10,224],[9,230],[12,235]]),ag,96));
+ g.add(lathe(L([[0,131],[53,131],[53,134],[51,136],[51,160],[48,163],[44,163],[42,168],[38,168],[36,173],[32,173],[30,178],[26,178],[22,184],[16,190],[11,196],[9,204],[15,210],[16,218],[10,224],[9,230],[12,235]]),ag,96));
  // tulip bowl: horizontally brushed / spun silver, polished band with a centre groove below the rim
  const out=[[12,235],[30,249],[50,272],[67,305],[80,343],[89,380],[93,412],[93,416],[94,418],[94,470],[96,474],[96,478]];
  const inn=[[93,478],[91,470],[91,418],[90,412],[86,380],[77,345],[64,308],[46,277],[0,262]];
@@ -889,33 +893,47 @@ function almsTrophy(){
  g.add(at(box(E(490),E(14),E(250),blk),0,E(7),0));
  const fb=frustBox(E(476),E(236),E(345),E(140),E(26),blk);fb.position.y=E(14);g.add(fb);
  const y0=E(40),top=new THREE.Group();top.position.y=y0;g.add(top);
- const metal=c=>new THREE.MeshStandardMaterial({color:c,metalness:.85,roughness:.32,envMap:M.chrome.envMap,envMapIntensity:.8});
- const brush=(id,c0,c1,c2,ang)=>`<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c0}"/><stop offset=".55" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><pattern id="${id}p" width="600" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(${ang})"><rect width="600" height="1" fill="#fff" opacity=".07"/><rect y="2" width="600" height="1" fill="#000" opacity=".06"/></pattern></defs><rect x="0" y="0" width="800" height="800" fill="url(#${id}g)"/><rect x="0" y="0" width="800" height="800" fill="url(#${id}p)"/>`;
+ const brT=ctex(1024,1024,(x,W,H)=>{x.fillStyle='#808080';x.fillRect(0,0,W,H);for(let q=0;q<5000;q++){const y=Math.random()*H;x.fillStyle=`rgba(${Math.random()<.5?'30,30,30':'225,225,225'},${(.12+Math.random()*.3).toFixed(2)})`;x.fillRect(Math.random()*W,y,30+Math.random()*260,1)}},false);brT.colorSpace=THREE.NoColorSpace;brT.wrapS=brT.wrapT=THREE.RepeatWrapping;brT.rotation=-.42;
+ const metal=c=>new THREE.MeshStandardMaterial({color:c,metalness:.85,roughness:.36,envMap:M.chrome.envMap,envMapIntensity:.9});
+ const brush=(id,c0,c1,c2,ang)=>`<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c0}"/><stop offset=".55" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><pattern id="${id}p" width="600" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(${ang})"><rect width="600" height="1" fill="#fff" opacity=".1"/><rect y="2" width="600" height="1" fill="#000" opacity=".09"/></pattern></defs><rect x="0" y="0" width="800" height="800" fill="url(#${id}g)"/><rect x="0" y="0" width="800" height="800" fill="url(#${id}p)"/>`;
  const F='font-family="Arial,Helvetica,sans-serif" fill="#fff"';
  // gold panel (back): darker curved band top-left, Asian Le Mans Series logo
- const goldP=[[132,600],[315,139],[466,139],[275,600]];
+  // every panel is the same parallelogram angle (left and right edges parallel, flat top and bottom); only the sizes differ
+ const SL=.397,PG=(x,w,yt)=>[[x,600],[x+SL*(600-yt),yt],[x+w+SL*(600-yt),yt],[x+w,600]];
+ const goldP=PG(132,143,139);
  const swoosh=`<defs><linearGradient id="asw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d8262c"/><stop offset=".55" stop-color="#ef7d22"/><stop offset="1" stop-color="#f6c21c"/></linearGradient><linearGradient id="asw2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d5fb8"/><stop offset=".5" stop-color="#2b9b5a"/><stop offset="1" stop-color="#9cc43a"/></linearGradient></defs>
   <path d="M354 204 C368 194 384 199 398 192 C410 187 422 186 434 182 C424 190 410 192 398 197 C384 203 368 199 356 207 Z" fill="url(#asw)"/>
   <path d="M362 209 C376 203 390 208 404 203 C414 200 424 199 431 197 C424 203 412 205 402 207 C388 211 376 207 364 211 Z" fill="url(#asw2)"/>`;
- const goldArt=brush('ag','#94763f','#a98a52','#7c6234',-30)+`<path d="M120 330 C200 230 300 160 470 128 L120 128 Z" fill="#5a4426" opacity=".4"/>${swoosh}
-  <image href="${ALMS_GOLD}" x="275" y="165" width="170" height="90" preserveAspectRatio="none"/>`;
+ const goldArt=brush('ag','#94763f','#a98a52','#7c6234',-30)+`<path d="M200 380 C232 300 268 228 320 190 C360 162 410 146 470 139 L300 139 L200 380 Z" fill="#4a3820" opacity=".55"/>${swoosh}
+  <image href="${ALMS_GOLD}" x="275" y="165" width="170" height="90" preserveAspectRatio="none" transform="rotate(3 360 210)"/>`;
  artSlab(top,k,ox,oy,goldP,E(9),-E(37),goldArt,metal(0xd8d0c0),metal(0x9c7f45),3);
  // blue anodised panel: outlined LMP2 and the three rounds with track maps
- const blueP=[[205,600],[333,260],[496,260],[361,600]];
+ const blueP=PG(205,156,260);
  const trk=(x,y,s,d)=>`<path transform="translate(${x} ${y}) scale(${s})" d="${d}" fill="none" stroke="#fff" stroke-width="${1.6/s}"/>`;
  const rnd=(x,y,a,b)=>`<text x="${x}" y="${y}" font-size="4.6" ${F}>${a}</text><text x="${x}" y="${y+5}" font-size="4.6" ${F}>${b}</text>`;
- const blueArt=brush('ab','#1b55c4','#2d78e2','#1648a8',-28)+`<image href="${ALMS_BLUE}" x="290" y="255" width="210" height="157" preserveAspectRatio="none"/>`;
+ const blueArt=brush('ab','#1b55c4','#2d78e2','#1648a8',-28)+`<image href="${ALMS_BLUE}" x="290" y="255" width="210" height="157" preserveAspectRatio="none" transform="rotate(4.3 395 333)"/>`;
  artSlab(top,k,ox,oy,blueP,E(5),-E(13),blueArt,metal(0xffffff),metal(0x2a6ad0),3);
  // clear acrylic plate carrying the raised "3"
  // clear plexiglass: faint tint on the faces, bright polished edges
  const clr=new THREE.MeshPhysicalMaterial({color:0xeaf6f8,roughness:.02,metalness:0,transparent:true,opacity:.09,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:2,depthWrite:false});
  const clrE=new THREE.MeshPhysicalMaterial({color:0xcfe9ee,roughness:.05,transparent:true,opacity:.85,clearcoat:1,envMapIntensity:2});
- artSlab(top,k,ox,oy,[[161,600],[236,404],[402,404],[326,600]],E(9),E(5),null,clr,clrE);
+ artSlab(top,k,ox,oy,PG(161,165,404),E(9),E(5),null,clr,clrE);
  const bronze=new THREE.MeshStandardMaterial({color:0xe0b878,metalness:1,roughness:.26,envMap:M.chrome.envMap,envMapIntensity:1.6});
- const n3=goldText('3',E(70),E(80),'800 440px Arial,Helvetica,sans-serif',bronze,6,E(7));n3.position.set(E(238-ox),E(oy-472),E(9.7));top.add(n3);
+ // the 3: thick dark-bronze extruded numeral standing proud of the plexiglass (photo: 52 x 62 px, centred at 238,470), glyph stretched to fill that box
+ {const gw=52,gh=62,c=document.createElement('canvas');c.width=520;c.height=620;const x=c.getContext('2d');x.font='900 600px "Liberation Sans",Arial,Helvetica,sans-serif';x.textBaseline='alphabetic';
+  const m=x.measureText('3'),bw=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,bh=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;x.fillStyle='#fff';
+  x.save();x.scale(520/bw,620/bh);x.fillText('3',m.actualBoundingBoxLeft,m.actualBoundingBoxAscent);x.restore();
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.NoColorSpace;
+  const bz=new THREE.MeshStandardMaterial({color:0x4a3a28,metalness:.9,roughness:.32,envMap:M.chrome.envMap,envMapIntensity:1.2,alphaMap:t,alphaTest:.5,side:THREE.DoubleSide});
+  const n3=new THREE.Group(),L=20,D=E(12);for(let q=0;q<L;q++){const p=new THREE.Mesh(new THREE.PlaneGeometry(E(gw),E(gh)),bz);p.position.z=q*D/(L-1);n3.add(p)}
+  // light chamfer line on the front face, as in the photo
+  const oc=document.createElement('canvas');oc.width=520;oc.height=620;const ox2=oc.getContext('2d');ox2.save();ox2.scale(520/bw,620/bh);ox2.strokeStyle='#fff';ox2.lineWidth=14*bw/520;ox2.font=x.font;ox2.strokeText('3',m.actualBoundingBoxLeft,m.actualBoundingBoxAscent);ox2.restore();
+  ox2.globalCompositeOperation='destination-in';ox2.drawImage(c,0,0);const ot=new THREE.CanvasTexture(oc);ot.colorSpace=THREE.SRGBColorSpace;
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(E(gw),E(gh)),new THREE.MeshStandardMaterial({map:ot,color:0xd8c8a8,transparent:true,metalness:.6,roughness:.3,depthWrite:false}));fl.position.z=D+.0002;n3.add(fl);
+  n3.position.set(E(238-ox),E(oy-470),E(9.7));top.add(n3)}
  // brushed graphite panel in front with the season, held by a small black block behind
- const darkP=[[257,600],[302,438],[505,438],[457,600]];
- const darkArt=brush('ad','#5b5f66','#3c3f45','#26282c',-35)+`<image href="${ALMS_DARK}" x="290" y="515" width="180" height="55" preserveAspectRatio="none"/><line x1="298" y1="543.6" x2="432" y2="537.6" stroke="#fff" stroke-width=".7" opacity=".85"/>`;
+ const darkP=PG(257,200,438);
+ const darkArt=brush('ad','#5b5f66','#3c3f45','#26282c',-35)+`<image href="${ALMS_DARK}" x="290" y="515" width="180" height="55" preserveAspectRatio="none" transform="rotate(3.1 380 542)"/><line x1="298" y1="541" x2="432" y2="541" stroke="#fff" stroke-width=".7" opacity=".85"/>`;
  artSlab(top,k,ox,oy,darkP,E(7),E(23),darkArt,metal(0xffffff),metal(0x3a3d42),3);
  g.userData.h=y0+E(oy-133);return g;
 }
