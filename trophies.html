@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=3ca70b35" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=3ca70b35" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=3ca70b35) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=3ca70b35)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=22cd96f1" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=22cd96f1" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=22cd96f1) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=22cd96f1)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -318,10 +318,17 @@ function elmsVC(year){
   const txt=(x,W,H,f)=>{x.textAlign='center';x.font=`600 ${H*.14}px Arial,Helvetica,sans-serif`;lines.forEach((l,i)=>f(l,W/2,H*(.33+i*.255)))};
   const bump=ctex(1024,Math.round(1024*ph/pw),(x,W,H)=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.filter='blur(1.2px)';x.fillStyle='#000';txt(x,W,H,(l,a,b)=>x.fillText(l,a,b))},false);bump.colorSpace=THREE.NoColorSpace;
   const pmap=ctex(1024,Math.round(1024*ph/pw),(x,W,H)=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);txt(x,W,H,(l,a,b)=>{x.fillStyle='rgba(112,116,124,.85)';x.fillText(l,a,b)})});
-  const PT=.0034,PC=rc(P(113))+PT/2+.0004;const pl=alPlate(pw,ph,{curve:PC,t:PT,bump,map:pmap});
-  pl.position.set(0,P(113),PC);
-  // same polished metal as the collar, caption stamped in
-  pl.traverse(o=>{if(o.isMesh&&Array.isArray(o.material)){const fm=outerC();fm.map=pmap;fm.bumpMap=bump;fm.bumpScale=.2;const sm=outerC();sm.color=new THREE.Color(0x8f9298);sm.roughness=.42;sm.envMapIntensity=.55;o.material=o.material.map((m,q)=>m.visible===false?m:(q===4?fm:sm))}});pl.rotation.x=-.22;g.add(pl)}
+  // the plate is a true slice of the cone: it follows the collar's taper and curve exactly and stands about 1 mm proud of the band
+  const yc=P(113),ya=yc-ph/2,yb=yc+ph/2,ri=y=>rc(y)+.0017,ro=y=>rc(y)+.0040,TL=pw/ro(yc),T0=-TL/2;
+  const face=outerC();face.map=pmap;face.bumpMap=bump;face.bumpScale=.2;const side=outerC();side.color=new THREE.Color(0x8f9298);side.roughness=.42;side.envMapIntensity=.55;
+  const fg=new THREE.CylinderGeometry(ro(yb),ro(ya),ph,96,1,true,T0,TL);const fm=new THREE.Mesh(fg,face);fm.position.y=yc;g.add(fm);
+  // body behind the face: closed profile turned through the same arc, plus the two end caps
+  const prof=[[ri(ya),ya],[ro(ya),ya],[ro(yb),yb],[ri(yb),yb],[ri(ya),ya]].map(([r,y])=>new THREE.Vector2(r-.00005,y));
+  const lg=new THREE.LatheGeometry(prof,96,T0+Math.PI/2*0,TL);
+  // LatheGeometry measures phi from +z toward +x like the cylinder above only after a quarter turn
+  const bm=new THREE.Mesh(lg,side);bm.rotation.y=0;g.add(bm);
+  const cap=th=>{const sh=new THREE.Shape(prof.map(p=>new THREE.Vector2(p.x,p.y)));const cg=new THREE.ShapeGeometry(sh);const m=new THREE.Mesh(cg,new THREE.MeshStandardMaterial({color:0x8f9298,metalness:1,roughness:.42,envMap:M.chrome.envMap,side:THREE.DoubleSide}));m.rotation.y=th-Math.PI/2;g.add(m)};
+  cap(T0);cap(T0+TL);}
  // body: flared lathe, evenly sampled in height so the slot alpha map lines up
  const H0=232,H1=1180;
  const key=[[138,H0],[128,330],[121,450],[118,600],[121,720],[132,840],[150,950],[180,1060],[230,1180]];
@@ -516,7 +523,7 @@ function mosport26(){
  const art=`<defs><linearGradient id="wf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".25"/><stop offset=".7" stop-color="#fff" stop-opacity=".05"/><stop offset=".9" stop-color="#fff" stop-opacity=".3"/></linearGradient><mask id="wm"><rect x="90" y="180" width="340" height="830" fill="url(#wf)"/></mask><pattern id="wc" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#9da1a8"/><rect x="28" y="28" width="28" height="28" fill="#9da1a8"/></pattern></defs>
   <rect x="90" y="180" width="340" height="830" fill="#f3f4f5"/><rect x="90" y="180" width="340" height="830" fill="url(#wc)" mask="url(#wm)" opacity=".55"/>
   <image href="${MOS26_LOGO}" x="124" y="272" width="216" height="83.3" preserveAspectRatio="none"/>
-  <text x="186" y="1000" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="17" letter-spacing="1" fill="#111">1st PLACE DRIVER</text>`;
+  <text x="186" y="984" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="17" letter-spacing="1" fill="#111">1st PLACE DRIVER</text>`;
  const wPts=wsh[0].getPoints(24).map(v=>[v.x,v.y]);
  artSlab(g,k,ox,oy,wPts,.006,.004,art,new THREE.MeshStandardMaterial({roughness:.3,metalness:.05}),new THREE.MeshStandardMaterial({color:0xe9eaec,roughness:.4}));
  // raised Mosport circuit: black edge with a red top
@@ -694,11 +701,11 @@ function elmsSpa(){
  const tri=pts=>new THREE.Shape(pts.map(([a,b])=>new THREE.Vector2(a,b)));
  const ext=(sh,d,m)=>{const geo=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelThickness:.0008,bevelSize:.0008,bevelSegments:1});geo.translate(0,0,-d/2);return new THREE.Mesh(geo,m)};
  // one petal, from Tom's trace on his photo (real side-on shape: photo width / sin 72); below the break the legs spread out to the edge of the base disc, like an X
- const BL=[[0.02976,0.50686],[0.15869,0.6],[0.16807,0.59729],[0.02238,0.18736],[0.0224,0.17498],[0.02351,0.16213],[0.02426,0.15246],[0.05505,-0.0006],[0.0435,-0.0006],[0.01045,0.11465],[0.00771,0.12803],[0.0,0.27184],[0.02966,0.49874]],GD=[[0.02239,0.18127],[0.0224,0.17498],[0.02351,0.16213],[0.02426,0.15246],[0.05505,-0.0006],[0.0435,-0.0006],[0.01045,0.11465],[0.00771,0.12803],[0.00486,0.18127]],RD=[[0.03818,0.085],[0.05505,-0.0006],[0.0435,-0.0006],[0.01888,0.085]];
+ const BL=[[0.03207,0.50686],[0.17456,0.6],[0.18477,0.59729],[0.02239,0.18736],[0.0224,0.17498],[0.02351,0.16213],[0.02426,0.15246],[0.05505,-0.0006],[0.0435,-0.0006],[0.01045,0.11465],[0.00771,0.12803],[0.0,0.27184],[0.0319,0.49874]],GD=[[0.02239,0.18127],[0.0224,0.17498],[0.02351,0.16213],[0.02426,0.15246],[0.05505,-0.0006],[0.0435,-0.0006],[0.01045,0.11465],[0.00771,0.12803],[0.00486,0.18127]],RD=[[0.03818,0.085],[0.05505,-0.0006],[0.0435,-0.0006],[0.01888,0.085]];
  // the official ELMS letters (only ELMS) cut right through each blade, parallel to the petal's outer edge
  const HL=[[[0.13102,0.53847],[0.13186,0.53669],[0.13181,0.53405],[0.12332,0.51015],[0.11204,0.50588],[0.12044,0.52951],[0.12027,0.52987],[0.1123,0.52826],[0.10633,0.51145],[0.097,0.50767],[0.09505,0.50718],[0.09541,0.50735],[0.09524,0.50771],[0.09587,0.50866],[0.10717,0.54044],[0.107,0.54079],[0.10773,0.54201],[0.10765,0.54263],[0.10818,0.54245],[0.11154,0.53859],[0.11206,0.5384],[0.12507,0.54088],[0.12709,0.54075],[0.12946,0.53991]],[[0.09782,0.53577],[0.09746,0.53561],[0.08318,0.49543],[0.08335,0.49507],[0.10839,0.49978],[0.11315,0.49986],[0.11595,0.49857],[0.11715,0.49696],[0.11745,0.49449],[0.11689,0.49291],[0.11706,0.49256],[0.10708,0.46446],[0.10545,0.46237],[0.10384,0.46117],[0.10109,0.46008],[0.0749,0.45548],[0.07601,0.45361],[0.08384,0.44402],[0.0669,0.42964],[0.06698,0.42902],[0.09634,0.43426],[0.08599,0.40511],[0.0837,0.40119],[0.08163,0.39867],[0.07741,0.39514],[0.07447,0.39352],[0.07048,0.39228],[0.04499,0.38714],[0.04455,0.38671],[0.03605,0.36281],[0.03532,0.36159],[0.03263,0.359],[0.02871,0.35714],[0.02365,0.35539],[0.03541,0.38848],[0.03841,0.39274],[0.04136,0.39523],[0.04537,0.39736],[0.0667,0.40161],[0.07095,0.40276],[0.07461,0.40472],[0.07695,0.40714],[0.0818,0.42079],[0.08137,0.42124],[0.04501,0.41464],[0.04484,0.415],[0.04811,0.42419],[0.04928,0.42584],[0.06945,0.44263],[0.06964,0.44316],[0.0693,0.44387],[0.06103,0.45391],[0.06011,0.4563],[0.06024,0.45833],[0.06369,0.46805],[0.06405,0.46821],[0.06397,0.46883],[0.06786,0.46479],[0.06838,0.4646],[0.09935,0.47016],[0.10597,0.48881],[0.1058,0.48916],[0.07068,0.48272],[0.06892,0.48275],[0.08562,0.52976],[0.08735,0.5321],[0.0894,0.53374],[0.09287,0.53517],[0.09729,0.53596]]];
  // all five petals are identical; the other four have Tom's triangle cut-outs (mapped from his far-left petal trace)
- const BL2=BL,GD2=GD,RD2=RD,HL2=[[[0.13454,0.55924],[0.05377,0.498],[0.04678,0.48537],[0.04043,0.42846],[0.13229,0.55212]],[[0.11179,0.49809],[0.0475,0.41661],[0.04331,0.40907],[0.04684,0.40231],[0.06481,0.36255],[0.11097,0.49189]],[[0.05575,0.33315],[0.02926,0.38695],[0.01986,0.32634],[0.03388,0.26536]],[[0.01153,0.18702],[0.00618,0.19725],[0.01856,0.29748],[0.02773,0.257]]];
+ const BL2=BL,GD2=GD,RD2=RD,HL2=[[[0.14667,0.55924],[0.05783,0.498],[0.05017,0.48537],[0.0428,0.42846],[0.14399,0.55212]],[[0.12023,0.49809],[0.05015,0.41661],[0.04565,0.40907],[0.04929,0.40231],[0.06759,0.36255],[0.11918,0.49189]],[[0.05774,0.33315],[0.03069,0.38695],[0.02054,0.32634],[0.03454,0.26536]],[[0.01154,0.18702],[0.0062,0.19725],[0.01906,0.29748],[0.02821,0.257]]];
  const clipY=(P,lo,hi)=>{let o=P;for(const [c,keep] of [[lo,y=>y>=lo],[hi,y=>y<=hi]]){const r=[];for(let i=0;i<o.length;i++){const a=o[i],b=o[(i+1)%o.length],ia=keep(a[1]),ib=keep(b[1]);if(ia)r.push(a);if(ia!==ib){const t=(c-a[1])/(b[1]-a[1]);r.push([a[0]+(b[0]-a[0])*t,c])}}o=r}return o};
  const blade=(az,red,elms)=>{const piv=new THREE.Group();piv.position.y=y0;piv.rotation.y=az;g.add(piv);
   const [O,HH,GG,RR]=elms?[BL,HL,GD,RD]:[BL2,HL2,GD2,RD2];
@@ -939,12 +946,22 @@ function almsTrophy(){
   const m=x.measureText('3'),bw=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,bh=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;x.fillStyle='#fff';
   x.save();x.scale(520/bw,620/bh);x.fillText('3',m.actualBoundingBoxLeft,m.actualBoundingBoxAscent);x.restore();
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.NoColorSpace;
-  const bz=new THREE.MeshStandardMaterial({color:0xe8c26c,metalness:1,roughness:.2,envMap:M.chrome.envMap,envMapIntensity:2.2,alphaMap:t,alphaTest:.5,side:THREE.DoubleSide});
-  const n3=new THREE.Group(),L=20,D=E(12);for(let q=0;q<L;q++){const p=new THREE.Mesh(new THREE.PlaneGeometry(E(gw),E(gh)),bz);p.position.z=q*D/(L-1);n3.add(p)}
-  // light chamfer line on the front face, as in the photo
-  const oc=document.createElement('canvas');oc.width=520;oc.height=620;const ox2=oc.getContext('2d');ox2.save();ox2.scale(520/bw,620/bh);ox2.strokeStyle='#fff';ox2.lineWidth=14*bw/520;ox2.font=x.font;ox2.strokeText('3',m.actualBoundingBoxLeft,m.actualBoundingBoxAscent);ox2.restore();
-  ox2.globalCompositeOperation='destination-in';ox2.drawImage(c,0,0);const ot=new THREE.CanvasTexture(oc);ot.colorSpace=THREE.SRGBColorSpace;
-  const fl=new THREE.Mesh(new THREE.PlaneGeometry(E(gw),E(gh)),new THREE.MeshStandardMaterial({map:ot,color:0xf0d896,transparent:true,metalness:.9,roughness:.3,depthWrite:false}));fl.position.z=D+.0002;n3.add(fl);
+  const bz=new THREE.MeshStandardMaterial({color:0xe2b866,metalness:1,roughness:.24,envMap:M.chrome.envMap,envMapIntensity:2.2,alphaMap:t,alphaTest:.5,side:THREE.DoubleSide});
+  // real cast relief (Tom's close-up): the numeral rises from the plate with fully rounded, pillowed edges and a soft crown,
+  // built as a height field from the glyph's distance to its own edge
+  const MW=200,MH=238,mc=document.createElement('canvas');mc.width=MW;mc.height=MH;const mx=mc.getContext('2d');mx.drawImage(c,0,0,MW,MH);
+  const px=mx.getImageData(0,0,MW,MH).data,INF=1e9,dist=new Float32Array(MW*MH);for(let q=0;q<MW*MH;q++)dist[q]=px[q*4+3]>127||px[q*4]>127?INF:0;
+  const at=(xx,yy)=>xx<0||yy<0||xx>=MW||yy>=MH?0:dist[yy*MW+xx];
+  for(let yy=0;yy<MH;yy++)for(let xx=0;xx<MW;xx++){const q=yy*MW+xx;if(dist[q])dist[q]=Math.min(dist[q],at(xx-1,yy)+1,at(xx,yy-1)+1,at(xx-1,yy-1)+1.414,at(xx+1,yy-1)+1.414)}
+  for(let yy=MH-1;yy>=0;yy--)for(let xx=MW-1;xx>=0;xx--){const q=yy*MW+xx;if(dist[q])dist[q]=Math.min(dist[q],at(xx+1,yy)+1,at(xx,yy+1)+1,at(xx+1,yy+1)+1.414,at(xx-1,yy+1)+1.414)}
+  // smooth the distance field so the rounded edges have no terraces
+  for(let pass=0;pass<3;pass++){const cp=dist.slice();for(let yy=1;yy<MH-1;yy++)for(let xx=1;xx<MW-1;xx++){const q=yy*MW+xx;if(cp[q]>=INF||!cp[q])continue;let sm=0,nn=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const v=cp[q+dy*MW+dx];if(v<INF){sm+=v;nn++}}dist[q]=sm/nn}}
+  let dm=0;for(let q=0;q<MW*MH;q++)if(dist[q]<INF&&dist[q]>dm)dm=dist[q];
+  const D=E(12),R=dm*.85,geo=new THREE.PlaneGeometry(E(gw),E(gh),MW-1,MH-1),pa=geo.attributes.position;
+  for(let q=0;q<pa.count;q++){const d=dist[q]>=INF?0:dist[q],u=Math.min(1,d/R);pa.setZ(q,D*Math.sqrt(1-(1-u)*(1-u))*(.9+.1*u))}
+  geo.computeVertexNormals();const n3=new THREE.Group(),rel=new THREE.Mesh(geo,bz);n3.add(rel);
+  // flat back so the numeral reads solid through the clear plate
+  n3.add(new THREE.Mesh(new THREE.PlaneGeometry(E(gw),E(gh)),bz));
   n3.position.set(E(264-ox),E(oy-470),E(9.7));top.add(n3)}
  // brushed graphite panel in front with the season, held by a small black block behind
  const darkP=PG(257,200,438);
@@ -1305,10 +1322,12 @@ function imsaChamp(){
  const top=Y(412)+y0;
  g.add(at(cyl(R(180),R(180),R(30),pm,96),0,top+R(15),0));
  const tp=top+R(30),hs=R(333);
- const outer=new THREE.Mesh(new THREE.CylinderGeometry(R(182),R(182),hs,64,1,true,1.1,4.4),sat);outer.position.y=tp+hs/2;g.add(outer);
- const curl=new THREE.Mesh(new THREE.CylinderGeometry(R(92),R(92),hs*.92,48,1,true,4.3,3.9),sat);curl.position.set(R(-70),tp+hs*.46,R(70));g.add(curl);
- const lip=new THREE.Mesh(new THREE.RingGeometry(R(150),R(182),64,1,1.1,4.4),sat);lip.rotation.x=-Math.PI/2;lip.position.y=tp+.001;g.add(lip);
- const smats=[sat];g.userData.onPlace=(grp)=>{grp.updateMatrixWorld(true);const pl=new THREE.Plane(new THREE.Vector3(.35,-1,.35).normalize(),0);pl.translate(new THREE.Vector3(0,tp+hs*.62,0));pl.applyMatrix4(grp.matrixWorld);smats.forEach(m=>m.clippingPlanes=[pl]);renderer.localClippingEnabled=true};
+ // swirl turned a quarter turn so the front matches Tom's front photo: tall rounded curl in the middle, the low outer band sweeping across the front
+ const sw=new THREE.Group();sw.rotation.y=-Math.PI/2;g.add(sw);
+ const outer=new THREE.Mesh(new THREE.CylinderGeometry(R(182),R(182),hs,64,1,true,1.1,4.4),sat);outer.position.y=tp+hs/2;sw.add(outer);
+ const curl=new THREE.Mesh(new THREE.CylinderGeometry(R(92),R(92),hs*.92,48,1,true,4.3,3.9),sat);curl.position.set(R(-70),tp+hs*.46,R(70));sw.add(curl);
+ const lip=new THREE.Mesh(new THREE.RingGeometry(R(150),R(182),64,1,1.1,4.4),sat);lip.rotation.x=-Math.PI/2;lip.position.y=tp+.001;sw.add(lip);
+ const smats=[sat];g.userData.onPlace=(grp)=>{grp.updateMatrixWorld(true);const pl=new THREE.Plane(new THREE.Vector3(-.35,-1,.35).normalize(),0);pl.translate(new THREE.Vector3(0,tp+hs*.62,0));pl.applyMatrix4(grp.matrixWorld);smats.forEach(m=>m.clippingPlanes=[pl]);renderer.localClippingEnabled=true};
  const yp=goldText('2024',.082,.032,'800 160px "Times New Roman",Times,Georgia,serif',new THREE.MeshStandardMaterial({color:0xd8dade,metalness:1,roughness:.18,envMap:M.chrome.envMap,envMapIntensity:.8}),10,.0075);
  const ya=.75;yp.position.set(R(190)*Math.sin(ya),top+R(30)+.0115,R(190)*Math.cos(ya));yp.rotation.y=ya;g.add(yp);
  g.userData.h=tp+hs;return g;
