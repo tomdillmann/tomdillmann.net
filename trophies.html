@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=ce406a20" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=ce406a20" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=ce406a20) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=ce406a20)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=f61e33cc" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=f61e33cc" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=f61e33cc) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=f61e33cc)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -1309,15 +1309,17 @@ function elmsCup(){
  const g=new THREE.Group(),s=.00113;
  const black=new THREE.MeshPhysicalMaterial({color:0x0c0d0f,roughness:.18,clearcoat:1,clearcoatRoughness:.05});
  const chrome=new THREE.MeshStandardMaterial({color:0xd9dbdf,metalness:1,roughness:.05,envMap:M.chrome.envMap});
- const brushed=new THREE.MeshStandardMaterial({color:0xc4c7cc,metalness:1,roughness:.3,envMap:M.chrome.envMap,side:THREE.DoubleSide});
+ // blades: very matt, light clear-anodised aluminium
+ const brushed=new THREE.MeshStandardMaterial({color:0xdadde1,metalness:.55,roughness:.68,envMap:M.chrome.envMap,envMapIntensity:.6,side:THREE.DoubleSide});
  // hex slab
  // all body outlines from Tom's own trace on his podium photo (blades unchanged)
- const hb=new THREE.CylinderGeometry(124*s/Math.cos(Math.PI/6),124*s/Math.cos(Math.PI/6),35.3*s,6);hb.rotateY(Math.PI/6);
- g.add(at(new THREE.Mesh(hb,black),0,17.65*s,0));
+ // slab: same hex orientation as the body, only a little wider than its foot, and taller (Tom's close-up)
+ const hb=new THREE.CylinderGeometry(122*s,122*s,45*s,6);hb.rotateY(Math.PI/6);
+ g.add(at(new THREE.Mesh(hb,black),0,22.5*s,0));
  // faceted frustum: front black with lettering, alternating chrome faces
- const y0=35.3*s,y1=318.2*s,a0=99.3*s,a1=28.6*s;
+ const y0=45*s,y1=318.2*s,a0=99.3*s,a1=28.6*s;
  const txt=ctex(512,640,(x,W,H)=>{x.fillStyle='#0c0d0f';x.fillRect(0,0,W,H);x.fillStyle='#f2f2f2';x.textAlign='center';x.font='700 46px Arial,Helvetica,sans-serif';
-  x.fillText('2024',W/2,300);x.fillText('LMP2',W/2,380);x.fillText('WINNING TEAM',W/2,430);x.font='800 48px Arial,Helvetica,sans-serif';x.fillText('LE CASTELLET',W/2,560)});
+  x.fillText('2024',W/2,384);x.fillText('LMP2',W/2,464);x.fillText('WINNING TEAM',W/2,510);x.font='800 48px Arial,Helvetica,sans-serif';x.fillText('LE CASTELLET',W/2,595)});
  const front=new THREE.MeshPhysicalMaterial({map:txt,roughness:.18,clearcoat:1});
  for(let i=0;i<6;i++){const c=i*Math.PI/3,v=(r,a,y)=>{const R=r/Math.cos(Math.PI/6);return [R*Math.sin(c+a),y,R*Math.cos(c+a)]};
   const p=[v(a0,-Math.PI/6,y0),v(a0,Math.PI/6,y0),v(a1,Math.PI/6,y1),v(a1,-Math.PI/6,y1)];
@@ -1336,8 +1338,8 @@ function elmsCup(){
  const band=ctex(2048,128,(x,W,H)=>{x.fillStyle='#0b0c0e';x.fillRect(0,0,W,H);x.fillStyle='#e8e9eb';x.textAlign='center';
   for(let i=0;i<4;i++){const cx=W*(i+.5)/4;lgDraw(x,'elms',cx,H/2,240,'keepOrange:#e8e9eb')}});
  const rb=new THREE.Mesh(new THREE.CylinderGeometry(125.5*s,125.6*s,46*s,128,1,true),[new THREE.MeshPhysicalMaterial({map:band,roughness:.25,clearcoat:.8,side:THREE.DoubleSide})]);rb.position.y=635*s;g.add(rb);
- // flared black lip on top of the band
- g.add(lathe([[125.4,658],[126.4,658.4],[130.7,662.3],[131.2,667],[126.6,670],[124.4,670],[124.4,658]].map(([r,y])=>[r*s,y*s]),black,128));
+ // flared chrome lip on top of the black ELMS band
+ g.add(lathe([[125.4,658],[126.4,658.4],[130.7,662.3],[131.2,667],[126.6,670],[124.4,670],[124.4,658]].map(([r,y])=>[r*s,y*s]),chrome,128));
  // six flat chevron blades hugging the bowl: out from the stem, then bending back up toward the rim
  const bandPts=(path,w)=>{const L=[],R=[];for(let i=0;i<path.length;i++){const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)];const t=[b[0]-a[0],b[1]-a[1]],l=Math.hypot(...t),n=[-t[1]/l,t[0]/l];
   let f=1;if(i>0&&i<path.length-1){const t1=[path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]],l1=Math.hypot(...t1);f=1/Math.max(.4,(n[0]*-t1[1]+n[1]*t1[0])/l1)}
