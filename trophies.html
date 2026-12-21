@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=f018c3e0" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=f018c3e0" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=f018c3e0) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=f018c3e0)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=c82cfa64" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=c82cfa64" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=c82cfa64) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=c82cfa64)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -98,7 +98,7 @@ import {SVGLoader} from 'three/addons/loaders/SVGLoader.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 // trophies with a race photo on their card (files in assets/trophy-photos/<id>.jpg)
-const PHOTOS=['dt26','elms24','plm26','rda26','spa26','lm26','mos26','mos','wg24','mon15','f3','fr20lm','fr16','vc25','ind25','lm25','plm25','wing','vc24','lmc','fr35','pcc14','gp2','alms26','seb','sha15'];
+const PHOTOS=['dt26','elms24','plm26','rda26','spa26','lm26','mos26','mos','wg24','mon15','f3','fr20lm','fr16','vc25','ind25','lm25','plm25','wing','vc24','lmc','fr35','pcc14','gp2','alms26','seb','sha15','ind24','bish'];
 const DATA=[
  {id:'lm25',pc:'Winner LMP2',name:'24 Hours of Le Mans',year:'2025',d:'Winner’s trophy, 1st in the LMP2 category. Gold columns, black base and the clear “24h” disc.'},
  {id:'seb',pc:'Winner LMP2',name:'Sebring 12 Hours',year:'2025',d:'Rolex first place driver plate from the 73rd running of the Mobil 1 Twelve Hours of Sebring.'},
@@ -1524,7 +1524,7 @@ function fly(pos,tgt,ms=1100){anim={p0:camera.position.clone(),t0:controls.targe
 function show(i){
  focus=i;const d=DATA[i];
  // race photo at the top of the card, for trophies that have one
- {const im=$('cimg'),ph=PHOTOS.includes(d.id)?'assets/trophy-photos/'+d.id+'.jpg?v=20261221b':'';if(ph){im.src=ph;im.alt=d.name+' '+d.year;im.hidden=false}else{im.hidden=true;im.removeAttribute('src')}}
+ {const im=$('cimg'),ph=PHOTOS.includes(d.id)?'assets/trophy-photos/'+d.id+'.jpg?v=20261221c':'';if(ph){im.src=ph;im.alt=d.name+' '+d.year;im.hidden=false}else{im.hidden=true;im.removeAttribute('src')}}
  const port=innerWidth<innerHeight,T=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));let dist=Math.max(1.35,d.h*2.7);
  $('cy').dataset.t=d.year;$('ct').dataset.t=d.name;$('cp').dataset.t=d.pc||'';$('cp').hidden=!d.pc;$('card').classList.add('show');
  // on phones: frame the trophy in the free space between whatever covers the top (site menu, subtitle) and the caption
