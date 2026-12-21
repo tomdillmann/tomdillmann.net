@@ -49,7 +49,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=c4fc2587" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=c4fc2587" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=c4fc2587) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=c4fc2587)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=b9e67c11" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=b9e67c11" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=b9e67c11) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=b9e67c11)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -921,12 +921,12 @@ function almsTrophy(){
   const m=x.measureText('3'),bw=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,bh=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;x.fillStyle='#fff';
   x.save();x.scale(520/bw,620/bh);x.fillText('3',m.actualBoundingBoxLeft,m.actualBoundingBoxAscent);x.restore();
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.NoColorSpace;
-  const bz=new THREE.MeshStandardMaterial({color:0x4a3a28,metalness:.9,roughness:.32,envMap:M.chrome.envMap,envMapIntensity:1.2,alphaMap:t,alphaTest:.5,side:THREE.DoubleSide});
+  const bz=new THREE.MeshStandardMaterial({color:0xe8c26c,metalness:1,roughness:.2,envMap:M.chrome.envMap,envMapIntensity:2.2,alphaMap:t,alphaTest:.5,side:THREE.DoubleSide});
   const n3=new THREE.Group(),L=20,D=E(12);for(let q=0;q<L;q++){const p=new THREE.Mesh(new THREE.PlaneGeometry(E(gw),E(gh)),bz);p.position.z=q*D/(L-1);n3.add(p)}
   // light chamfer line on the front face, as in the photo
   const oc=document.createElement('canvas');oc.width=520;oc.height=620;const ox2=oc.getContext('2d');ox2.save();ox2.scale(520/bw,620/bh);ox2.strokeStyle='#fff';ox2.lineWidth=14*bw/520;ox2.font=x.font;ox2.strokeText('3',m.actualBoundingBoxLeft,m.actualBoundingBoxAscent);ox2.restore();
   ox2.globalCompositeOperation='destination-in';ox2.drawImage(c,0,0);const ot=new THREE.CanvasTexture(oc);ot.colorSpace=THREE.SRGBColorSpace;
-  const fl=new THREE.Mesh(new THREE.PlaneGeometry(E(gw),E(gh)),new THREE.MeshStandardMaterial({map:ot,color:0xd8c8a8,transparent:true,metalness:.6,roughness:.3,depthWrite:false}));fl.position.z=D+.0002;n3.add(fl);
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(E(gw),E(gh)),new THREE.MeshStandardMaterial({map:ot,color:0xf0d896,transparent:true,metalness:.9,roughness:.3,depthWrite:false}));fl.position.z=D+.0002;n3.add(fl);
   n3.position.set(E(264-ox),E(oy-470),E(9.7));top.add(n3)}
  // brushed graphite panel in front with the season, held by a small black block behind
  const darkP=PG(257,200,438);
@@ -997,11 +997,12 @@ function daytona(){
   x.font='400 62px Futura,"Century Gothic","Trebuchet MS",Arial,sans-serif';x.fillText('LMP2',W/2,200);x.font='300 54px Futura,"Century Gothic","Trebuchet MS",Arial,sans-serif';x.fillText('IMSA WeatherTech',W/2,290);x.fillText('SportsCar Championship',W/2,370);x.fillText('January 24-25, 2026',W/2,450)});
  const dg=new THREE.Mesh(new THREE.CylinderGeometry(E(217.3),E(217.3),E(200),64,1,true,-.95,1.9),dr);dg.position.y=E(oy-1110);g.add(dg);
  // handles (Tom's front photo): round silver loop springing from a small scroll under the rim, arching out past the rim, then sweeping down and in to a curled tail on the lower bowl
- const hp=[[220.0,741.4],[236.3,721.4],[258.2,694.2],[283.6,657.8],[312.7,603.3],[341.8,539.6],[363.6,476.0],[374.5,425.1],[370.9,385.1],[356.3,363.3],[334.5,356.0],[309.1,363.3],[287.2,381.5],[265.4,396.0],[247.2,401.5]];
- [1,-1].forEach(s=>{const V=([r,y])=>new THREE.Vector3(s*E(r),E(oy-y),0),c=new THREE.CatmullRomCurve3(hp.map(V));
-  const st=new THREE.Mesh(new THREE.TubeGeometry(c,140,E(8.5),12,false),sil);st.scale.z=1.6;g.add(st);
-  const sc=new THREE.CatmullRomCurve3([[247,401],[236,392],[232,382],[240,375],[248,382]].map(V));g.add(new THREE.Mesh(new THREE.TubeGeometry(sc,30,E(5),8,false),sil));
-  const tl=new THREE.CatmullRomCurve3([[220,741],[210,748],[214,756],[222,752]].map(([r,y])=>V([r,y])));g.add(new THREE.Mesh(new THREE.TubeGeometry(tl,24,E(5.5),8,false),sil));
+ const hp=[[220.0,465.1],[245.4,463.3],[267.2,452.4],[285.4,432.4],[298.2,405.1],[307.2,377.8],[318.2,361.5],[336.3,354.2],[358.1,361.5],[376.3,385.1],[389.1,425.1],[390.9,466.9],[380.0,512.4],[358.1,554.2],[325.4,599.6],[285.4,643.3],[254.5,676.0],[236.3,697.8],[227.2,714.2],[220.0,723.2]];
+ // both ends of the handle meet the bowl wall (Tom): snap them onto the lathe radius
+ hp[0][0]=rB(hp[0][1])-4;hp[hp.length-1][0]=rB(hp[hp.length-1][1])-4;
+[1,-1].forEach(s=>{const V=([r,y])=>new THREE.Vector3(s*E(r),E(oy-y),0),c=new THREE.CatmullRomCurve3(hp.map(V));
+  const st=new THREE.Mesh(new THREE.TubeGeometry(c,200,E(5.2),12,false),sil);st.scale.z=1.4;g.add(st);
+  const tl=new THREE.CatmullRomCurve3([[229.1,717.8],[238.2,730.5],[240.0,741.4],[232.7,745.1]].map(V));g.add(new THREE.Mesh(new THREE.TubeGeometry(tl,24,E(4.2),8,false),sil));
   });
  g.userData.h=E(oy-76.0);return g;
 }
@@ -1476,7 +1477,7 @@ const shM=new THREE.MeshBasicMaterial({map:shadowT,transparent:true,depthWrite:f
 /* ---------- place trophies ---------- */
 const build={alms26:almsTrophy,lm25:()=>leMans('2025'),lm26:()=>leMans('2026'),seb:sebring,wing:wingfoot,bish:imsaChamp,lmc:lmCupTitle,f3:()=>F3_USE_OLD?lmCup(M.gold,'F3','2010','GERMAN F3 · 2010','rgba(60,40,10,.9)'):f3Title(),fr35:fr35,mos:mosport,plm25:()=>petitLM('2025'),plm26:()=>petitLM('2026'),rda26:roadAmerica,mos26:mosport26,elms24:elmsCup,pcc14:porscheCup,sha15:wecShanghai,spa26:elmsSpa,ind24:()=>indy('2024'),ind25:()=>indy('2025'),wg24:watkinsGlen,dt26:daytona,mon15:monacoCup,vc24:()=>elmsVC('2024'),vc25:()=>elmsVC('2025'),gp2:gp2Bahrain,fr16:fr16Cup,fr20lm:()=>f3cup('FR 2.0','FORMULA RENAULT 2.0 · LE MANS','2006 · WINNER'),fr20mc:()=>f3cup('FR 2.0','','',namePlate(.2,.07,'#c9cbce','#1a1a1a',[['CHAMPIONNAT DE FRANCE','500 98px "Arial Narrow",Arial,sans-serif',.25,.8],['FORMULA RENAULT 2.0','500 98px "Arial Narrow",Arial,sans-serif',.5,.75],['MAGNY COURS-SAMEDI 21 OCTOBRE 2006','500 84px "Arial Narrow",Arial,sans-serif',.73,.94],['1er','600 80px "Arial Narrow",Arial,sans-serif',.93,.12]],.75,.32))};
 const BIG={fr16:1.221,fr20lm:1.3991,fr20mc:1.3991,wg24:1.3923,dt26:1.2196,ind24:1.3905,ind25:1.3905,pcc14:2.7,sha15:3.13,gp2:1.4807,spa26:1.3423,plm25:1.5116,plm26:1.5116,mon15:1.7046,f3:1.8035,mos:1.6652,mos26:1.6033,rda26:1.8608,elms24:1.4668,bish:0.8829,fr35:1.2602,lmc:1.1928,seb:1.1947,vc24:1.2458,vc25:1.2458,wing:1.1624};
-const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.55],lm26:[3,.55],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC-.12],rda26:[2,-SEC+.72],elms24:[2,-.75],spa26:[2,0],wing:[2,.75],mon15:[2,SEC-.74],dt26:[2,SEC],gp2:[2,SEC+.74],sha15:[0,SEC-.58],pcc14:[0,SEC+.55],vc24:[1,.27],vc25:[1,.8],ind24:[1,-SEC-.82],ind25:[1,-SEC-.24],plm25:[1,-SEC+.32],plm26:[1,-SEC+.84],wg24:[1,-.8],fr16:[0,-SEC-.72],fr20lm:[0,-SEC],fr20mc:[0,-SEC+.72],alms26:[1,-.27]};
+const layout={seb:[3,-SEC-.55],bish:[3,-SEC+.55],lm25:[3,-.66],lm26:[3,.2],f3:[3,SEC-.72],fr35:[3,SEC],lmc:[3,SEC+.72],mos:[2,-SEC-.72],mos26:[2,-SEC-.12],rda26:[2,-SEC+.72],elms24:[2,-.8],spa26:[2,-.27],wing:[3,.86],mon15:[2,SEC-.74],dt26:[2,SEC],gp2:[2,SEC+.74],sha15:[0,SEC-.58],pcc14:[0,SEC+.55],vc24:[2,.27],vc25:[2,.8],ind24:[1,-SEC-.82],ind25:[1,-SEC-.24],plm25:[1,-SEC+.32],plm26:[1,-SEC+.84],wg24:[1,-.42],fr16:[0,-SEC-.72],fr20lm:[0,-SEC],fr20mc:[0,-SEC+.72],alms26:[1,.42]};
 for(const k in layout){const x=layout[k][1],n=Math.round(x/SEC);layout[k][1]=n*SEC+(x-n*SEC)*1.2}
 // phones: desktop bay -> phone bay in reading order (A1 B1 / C1 A2 / B2 C2 / A3 B3 / tall + A4 / tall + B4)
 if(PH){const MP={'3,0':[5,0],'3,1':[5,1],'3,2':[4,0],'2,0':[4,1],'2,1':[3,0],'2,2':[3,1],'1,0':[2,0],'1,1':[2,1],'0,2':[0,0],'1,2':[0,0],'0,0':[1,1],'0,1':[0,1]};
