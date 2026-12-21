@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=a09d50c0" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=a09d50c0" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=a09d50c0) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=a09d50c0)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=d15b26f6" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=d15b26f6" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=d15b26f6) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=d15b26f6)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -690,16 +690,15 @@ function elmsSpa(){
  const y0=ch+.0146;
  const tri=pts=>new THREE.Shape(pts.map(([a,b])=>new THREE.Vector2(a,b)));
  const ext=(sh,d,m)=>{const geo=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelThickness:.0008,bevelSize:.0008,bevelSegments:1});geo.translate(0,0,-d/2);return new THREE.Mesh(geo,m)};
- // one blade, traced from Tom's photo: narrow gold neck at the axle, low inner top, outer tip rising as it spreads; thick truss bars
- const BL=[[0,0],[.03,0],[.042,.14],[.31,.6],[.075,.47],[.01,.14]];
- const lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
- const A=BL[5],B=BL[2],T=BL[3],I=BL[4],Mo=lerp(B,T,.42),Mi=lerp(A,I,.55);
- const holes=[[I,T,Mo],[Mi,I,Mo],[A,Mi,Mo],[A,Mo,B]].map(t=>insetPoly(t,.013)).filter(h=>{const ar=Math.abs(h.reduce((s,p,j)=>{const q=h[(j+1)%h.length];return s+p[0]*q[1]-q[0]*p[1]},0))/2;return ar>.0004});
+ // one blade, from Tom's trace on his photo (real side-on shape: photo width / sin 72), gold neck panel traced too
+ const BL=[[0.02576,0.50686],[0.13224,0.6],[0.14021,0.59729],[0.02235,0.18736],[0.02007,0.17437],[0.01779,0.16354],[0.02861,0.0],[0.01836,0.00596],[0.0,0.137],[0.0,0.27184],[0.02576,0.49874]],GD=[[0.02633,0.00704],[0.01552,0.16462],[0.00014,0.21498],[0.0,0.13592],[0.01836,0.01245]],RD=[[0.02633,0.00704],[0.02098,0.085],[0.00757,0.085],[0.01836,0.01245]];
+ // the official ELMS letters (only ELMS) cut right through each blade, as large as the blade face allows
+ const HL=[[[0.06576,0.53447],[0.06363,0.53329],[0.06178,0.53058],[0.05317,0.50038],[0.06148,0.48796],[0.06999,0.51783],[0.07042,0.51807],[0.0773,0.51073],[0.07124,0.48948],[0.07793,0.47896],[0.07955,0.47707],[0.07931,0.47749],[0.07974,0.47773],[0.07978,0.47915],[0.09123,0.51932],[0.09166,0.51955],[0.0918,0.52131],[0.09232,0.52188],[0.09166,0.52207],[0.08549,0.52059],[0.08483,0.52078],[0.07349,0.53263],[0.07136,0.53395],[0.06837,0.53481]],[[0.09731,0.50789],[0.09754,0.50747],[0.08307,0.45668],[0.08264,0.45644],[0.06077,0.47919],[0.05603,0.48269],[0.05228,0.4834],[0.04991,0.48264],[0.04783,0.48036],[0.04726,0.47837],[0.04683,0.47814],[0.03671,0.44262],[0.03685,0.43935],[0.03761,0.43698],[0.0396,0.4339],[0.06271,0.41044],[0.06024,0.40935],[0.04545,0.40531],[0.0522,0.37862],[0.05168,0.37805],[0.02583,0.40444],[0.01532,0.3676],[0.0148,0.362],[0.01509,0.35797],[0.0168,0.35138],[0.01861,0.34764],[0.02174,0.34352],[0.04375,0.32001],[0.04389,0.31926],[0.03528,0.28905],[0.03514,0.2873],[0.036,0.28274],[0.03861,0.27805],[0.04245,0.27265],[0.05438,0.31447],[0.05442,0.32092],[0.05323,0.32557],[0.05071,0.33059],[0.03226,0.35021],[0.0288,0.35443],[0.02652,0.35902],[0.0259,0.36315],[0.03082,0.38041],[0.03158,0.38055],[0.06351,0.34776],[0.06393,0.348],[0.06724,0.35962],[0.06724,0.36213],[0.05897,0.39356],[0.05916,0.39422],[0.06002,0.3947],[0.07556,0.39888],[0.07822,0.40064],[0.07954,0.40277],[0.08304,0.41505],[0.08281,0.41548],[0.08333,0.41605],[0.0765,0.41476],[0.07584,0.41495],[0.04861,0.44281],[0.05532,0.46638],[0.05575,0.46662],[0.08654,0.43487],[0.08834,0.43364],[0.10528,0.49306],[0.10523,0.49666],[0.10433,0.49979],[0.10186,0.50372],[0.09797,0.5077]]];
  const blade=(az,red)=>{const piv=new THREE.Group();piv.position.y=y0;piv.rotation.y=az;g.add(piv);
-  const sh=tri(BL);holes.forEach(h=>sh.holes.push(new THREE.Path(h.map(([a,b])=>new THREE.Vector2(a,b)))));
+  const sh=tri(BL);HL.forEach(h=>sh.holes.push(new THREE.Path(h.map(([a,b])=>new THREE.Vector2(a,b)))));
   piv.add(ext(sh,.007,navy));
-  piv.add(ext(tri([[.004,.004],[.028,.004],[.039,.133],[.011,.133]]),.0105,gold));
-  if(red)piv.add(ext(tri([[.0045,.005],[.0275,.005],[.033,.07],[.0075,.07]]),.0115,new THREE.MeshPhysicalMaterial({color:0xc8202a,roughness:.25,clearcoat:1})))};
+  piv.add(ext(tri(GD),.0105,gold));
+  if(red)piv.add(ext(tri(RD),.0115,new THREE.MeshPhysicalMaterial({color:0xc8202a,roughness:.25,clearcoat:1})))};
  // five identical blades, exactly 72 degrees apart, one pointing straight at the viewer
  for(let i=0;i<5;i++)blade(-Math.PI/2+i*Math.PI*2/5,i===1);
  g.userData.h=y0+.6;return g;
