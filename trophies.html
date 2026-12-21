@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=9961997c" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=9961997c" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=9961997c) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=9961997c)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=98fc907d" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=98fc907d" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=98fc907d) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=98fc907d)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -590,7 +590,8 @@ function monacoCup(){
  const wood=new THREE.MeshPhysicalMaterial({color:0xb06a58,map:woodT,roughness:.38,clearcoat:.55,clearcoatRoughness:.2});
  const ag=new THREE.MeshStandardMaterial({color:0xdcdee2,metalness:1,roughness:.1,envMap:M.chrome.envMap,side:THREE.DoubleSide});
  // turned mahogany base: wide moulded foot, straight drum, thin top disc
- g.add(lathe(L([[0,0],[255,0],[256,12],[248,22],[242,40],[228,56],[208,72],[192,88],[183,106],[180,120],[180,300],[196,302],[200,316],[195,327],[178,330],[0,330]]),wood,128));
+ // turned mahogany base (Tom's own trace over the 3D render)
+ g.add(lathe(L([[0,0],[264,0],[260,8],[255.6,10.5],[250,14.7],[249,24],[247,37.6],[245,47.5],[238,59],[233.8,69],[228,77],[218,85],[210,94],[191.8,100],[179.8,102.7],[181.6,289.9],[198.6,298],[203.9,310],[202.6,316.8],[193.5,329.7],[176,332.6],[0,332.6]]),wood,128));
  // aluminium plate with notched corners, a screw at each end
  const pt=ctex(1200,380,(x,W,H)=>{x.clearRect(0,0,W,H);alBrush(x,W,H,'#d7d9dd');x.globalCompositeOperation='destination-out';for(const [cx,cy] of[[0,0],[W,0],[0,H],[W,H]]){x.beginPath();x.arc(cx,cy,46,0,7);x.fill()}x.globalCompositeOperation='source-over'});
  const ptx=ctex(1200,380,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(40,42,46,.92)';x.textAlign='center';x.font='700 54px "Times New Roman",Times,serif';x.fillText('FORMULA RENAULT 3.5',W/2,92);x.font='italic 400 42px "Times New Roman",Times,serif';x.fillText('21 au 24 mai 2015',W/2,150);
@@ -599,13 +600,13 @@ function monacoCup(){
  const pq=alPlate(pr*pa,P(118),{map:pt,curve:pr,t:.0011,cut:true,screws:[[.035,.5],[.965,.5]],sr:.0018});pq.position.set(0,P(210),pr+.0006);g.add(pq);
  const pqt=new THREE.Mesh(new THREE.CylinderGeometry(pr+.0013,pr+.0013,P(118),64,1,true,-pa/2,pa),new THREE.MeshStandardMaterial({map:ptx,transparent:true,metalness:.2,roughness:.6,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));pqt.position.y=P(210);g.add(pqt);
  // silver foot: stepped dome, ring band, ribbed spool stem, collar into the bowl
- const st=[[0,330],[166,330],[166,340],[156,346],[150,362],[132,378],[112,392],[96,402],[96,410],[100,414],[100,424],[84,430],[68,436],[64,444],[70,452],[62,460],[68,468],[60,476],[66,484],[58,492],[64,498],[82,504],[84,510]];
+ const st=[[0,332.6],[147,332.6],[146.9,335.6],[137,355],[126.6,375.7],[119.5,395.7],[112,407.5],[101.6,418],[94.5,423],[84.6,425],[84.6,428.5],[84,436],[78.5,441],[69.7,452],[66.9,465],[68,473.8],[70.5,479.7],[74,487],[79,492.6],[84,496],[82.8,503],[81.7,507]];
  g.add(lathe(L(st),ag,96));
  // shallow round bowl with a flared lip
- const out=[[84,510],[140,518],[185,534],[215,556],[234,584],[244,620],[247,660],[248,700],[247,724],[251,734],[259,741],[268,745]];
- const inn=[[262,746],[252,741],[243,733],[240,720],[240,700],[239,660],[236,622],[226,590],[206,563],[176,544],[130,530],[60,524],[0,523]];
+ const out=[[81.7,507],[98.7,512],[140,519],[165.7,527],[185,535.5],[212,559.7],[222.8,571],[230,582.6],[236,595],[240,609.6],[248.6,663.8],[249,701],[247.6,751],[253,753.7],[262,756.6],[264.5,762.6],[260,770],[250,776]];
+ const inn=[[246,776],[244,770],[241,751],[242,701],[241.6,664],[233,610],[229,595],[223,583],[216,571],[205,560],[178,536],[158,527],[130,522],[60,517],[0,516]];
  g.add(lathe(L(out.concat(inn)),ag,160));
- {const tr=new THREE.Mesh(new THREE.TorusGeometry(P(266),P(3.2),10,160),ag);tr.rotation.x=Math.PI/2;tr.position.y=P(745);g.add(tr)}
+ 
  // engraved Automobile Club de Monaco logo (official mark) on the front of the bowl
  const cr=ctex(512,512,(x,W,H)=>{x.clearRect(0,0,W,H)});
  {const im=new Image();im.onload=()=>{const c=cr.image,x=c.getContext('2d');const h=490,w=h*(im.width/im.height)*(110/(244*.6));x.drawImage(im,(512-w)/2,11,w,h);x.globalCompositeOperation='source-in';x.fillStyle=MON_ENG;x.fillRect(0,0,512,512);cr.needsUpdate=true};im.src=ACM_LOGO}
@@ -615,7 +616,7 @@ function monacoCup(){
  for(const s of[-1,1]){const V=([r,y])=>new THREE.Vector3(s*P(r),P(y),0);
   const arm=[[108,516],[165,538],[232,578],[292,632],[338,697],[360,758],[358,804],[342,830],[318,838],[297,826],[294,806],[307,796],[319,806]].map(V);
   g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arm),120,P(8),10),ag));
-  const tie=[[300,796],[288,770],[276,752],[266,744]].map(V);g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tie),30,P(6),8),ag));
+  const tie=[[300,800],[288,780],[274,766],[263,762]].map(V);g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tie),30,P(6),8),ag));
   const lo=new THREE.Mesh(new THREE.SphereGeometry(P(11),16,12),ag);lo.position.copy(V([108,516]));g.add(lo)}
  g.userData.h=P(840);return g;
 }
@@ -748,36 +749,40 @@ function gp2Bahrain(){
 
 // WEC 6 Hours of Shanghai LMP2 winner: silver bowl with small scroll handles, ornate stem, plain drum, black stepped base (from Tom's podium photo, px coords)
 function wecShanghai(){
- const g=new THREE.Group(),k=.00082,P=v=>v*k;
+ // all outlines from Tom's own trace over his podium photo (photo px, y up from the base bottom)
+ const g=new THREE.Group(),k=.000383,P=v=>v*k;
  const ag=new THREE.MeshStandardMaterial({color:0xe0e2e6,metalness:1,roughness:.08,envMap:M.chrome.envMap,side:THREE.DoubleSide});
  const blk=new THREE.MeshPhysicalMaterial({color:0x17181b,roughness:.35,clearcoat:.6});
- const sq=(r0,r1,h,y,m)=>{const me=new THREE.Mesh(new THREE.CylinderGeometry(P(r1)*Math.SQRT2,P(r0)*Math.SQRT2,P(h),4,1),m);me.rotation.y=Math.PI/4;me.position.y=P(y+h/2);g.add(me)};
- // base: wide thin plate, tapered block
- sq(128,128,16,0,blk);sq(102,92,112,16,blk);sq(94,94,6,128,blk);
- const pt=ctex(640,360,(x,W,H)=>{x.fillStyle='#f1f1ef';x.fillRect(0,0,W,H);x.strokeStyle='#777';x.lineWidth=5;x.strokeRect(6,6,W-12,H-12);x.fillStyle='#161616';x.textAlign='center';
-  x.font='600 30px Arial,sans-serif';x.fillText('FIA WORLD ENDURANCE CHAMPIONSHIP',W/2,70);x.font='italic 600 36px "Times New Roman",serif';x.fillText('6 HOURS of SHANGHAI',W/2,130);
-  x.font='600 32px Arial,sans-serif';x.fillText('1 NOVEMBER 2015',W/2,190);x.fillText('LMP2',W/2,248);x.font='700 34px Arial,sans-serif';x.fillText('1st',W/2,308)});
- const pl=new THREE.Mesh(new THREE.PlaneGeometry(P(165),P(92)),new THREE.MeshStandardMaterial({map:pt,roughness:.4}));
- pl.position.set(0,P(72),P(97)+.0008);pl.rotation.x=-Math.atan2(10,112);g.add(pl);
- // drum with stepped foot and domed shoulder
- // drum: fine brushed satin finish (circumferential grain), rest polished chrome
+ const sq=(r0,r1,y0,y1,m)=>{const me=new THREE.Mesh(new THREE.CylinderGeometry(P(r1)*Math.SQRT2,P(r0)*Math.SQRT2,P(y1-y0),4,1),m);me.rotation.y=Math.PI/4;me.position.y=P((y0+y1)/2);g.add(me)};
+ sq(307.6,305,0,13.5,blk);sq(305,268,13.5,39.5,blk);sq(257,254,39.5,218.5,blk);
+ const pt=ctex(880,364,(x,W,H)=>{x.fillStyle='#f1f1ef';x.fillRect(0,0,W,H);x.strokeStyle='#8a8a8a';x.lineWidth=8;x.strokeRect(4,4,W-8,H-8);x.fillStyle='#161616';x.textAlign='center';
+  x.font='600 34px Arial,sans-serif';x.fillText('FIA WORLD ENDURANCE CHAMPIONSHIP',W/2,74);x.fillText('6 HOURS OF SHANGHAI',W/2,134);
+  x.fillText('1 NOVEMBER 2015',W/2,194);x.fillText('LMP2',W/2,252);x.font='700 46px Arial,sans-serif';x.fillText('1st',W/2,318)});
+ const pl=new THREE.Mesh(new THREE.PlaneGeometry(P(435),P(180)),new THREE.MeshStandardMaterial({map:pt,roughness:.4}));
+ pl.position.set(0,P(142),P(255.5)+.0008);g.add(pl);
  const brT=ctex(8,2048,(x,W,H)=>{for(let y=0;y<H;y++){const v=178+Math.random()*44|0;x.fillStyle=`rgb(${v},${v},${v})`;x.fillRect(0,y,W,1)}},false);
- const brushed=new THREE.MeshStandardMaterial({color:0xd2d4d8,metalness:1,roughness:.34,roughnessMap:brT,bumpMap:brT,bumpScale:.04,envMap:M.chrome.envMap,side:THREE.DoubleSide});
- g.add(lathe([[0,134],[72,134],[72,142],[66,146],[66,236],[60,244],[48,256],[34,266],[22,272],[16,276],[0,276]].map(([r,y])=>[P(r),P(y)]),brushed,128));
- for(const y of[146,236]){const t=new THREE.Mesh(new THREE.TorusGeometry(P(66.5),P(2.2),8,96).rotateX(Math.PI/2),ag);t.position.y=P(y);g.add(t)}
- // ornate stem: knobs and collars
- g.add(lathe([[16,276],[18,282],[14,290],[13,304],[20,312],[24,322],[20,332],[13,340],[12,352],[17,358],[17,364],[12,368],[14,374],[24,380],[0,380]].map(([r,y])=>[P(r),P(y)]),ag,64));
- // bowl: rounded body, band, flared rim
- const BW=1.105,HY=y=>378+(y-378)*1.1,out=[[24,378],[48,382],[70,390],[86,402],[96,418],[100,436],[100,452],[98,456],[100,460],[104,486],[108,492]].map(([r,y],i)=>[i?r*BW:r,HY(y)]);
- const inn=out.slice(3).reverse().map(([r,y])=>[r-3,y]).concat([[0,HY(400)]]);
+ const brushed=new THREE.MeshStandardMaterial({color:0xd2d4d8,metalness:1,roughness:.3,roughnessMap:brT,bumpMap:brT,bumpScale:.04,envMap:M.chrome.envMap,side:THREE.DoubleSide});
+ // foot rings, drum, domed shoulder, knobbed stem
+ const L=[[0,219.4],[183.6,219.4],[183.6,230.0],[173.0,236.7],[181.0,244.7],[171.6,254.0],[171.6,423.4],[163.6,434.0],[149.0,452.7],[122.3,468.7],[98.3,488.7],[62.3,504.7],[57.0,519.4],[62.3,528.7],[53.0,536.7],[61.0,544.7],[54.3,554.0],[59.6,563.4],[46.3,571.4],[55.6,576.7],[71.6,590.0],[81.0,600.7],[83.6,619.4],[78.3,632.7],[66.3,646.0],[66.3,662.0],[53.0,670.0],[36.4,677.5],[35.6,690.0],[42.1,696.5],[37.0,704.4],[72.3,707.1]];
+ const di=L.findIndex(p=>p[1]>=254.0)+0,de=L.findIndex(p=>p[1]>=423.4-.01);
+ g.add(lathe(L.slice(0,di+1).map(([r,y])=>[P(r),P(y)]),ag,128));
+ g.add(lathe(L.slice(di,de+1).map(([r,y])=>[P(r),P(y)]),brushed,128));
+ g.add(lathe(L.slice(de).concat([[0,L[L.length-1][1]]]).map(([r,y])=>[P(r),P(y)]),ag,96));
+ // bowl
+ const out=[[72.3,707.1],[116.3,725.1],[150.3,743.1],[178.3,761.1],[202.3,783.1],[222.3,815.1],[234.3,845.1],[244.3,877.1],[248.3,915.1],[258.3,989.1],[260.3,1063.1],[266.3,1075.1],[252.8,1082.0],[244.3,1091.1]],inn=[[240,1089.5],[254,1074.5],[252,1061.5],[252.3,989.1],[242.3,915.1],[238.3,877.1],[228.3,845.1],[216.3,815.1],[196.3,783.1],[172.3,761.1],[144.3,743.1],[0,714.5]];
  g.add(lathe(out.concat(inn).map(([r,y])=>[P(r),P(y)]),ag,128));
- for(const [r,y,t] of[[100*BW,454,2.5],[108.5*BW,492,2.8]]){const tr=new THREE.Mesh(new THREE.TorusGeometry(P(r),P(t),10,128).rotateX(Math.PI/2),ag);tr.position.y=P(HY(y));g.add(tr)}
- // small cast scroll handles on the band
- for(const s of[-1,1]){const C=[[96,430],[112,424],[126,432],[130,448],[124,464],[114,474],[112,486],[120,494],[128,490]].map(([r,y])=>[r*BW,HY(y)]).map(([r,y])=>new THREE.Vector3(s*P(r),P(y),0));
-  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(C),64,P(3.4),8),ag));
-  const c2=[[104,446],[116,452],[118,462],[110,466],[106,460]].map(([r,y])=>[r*BW,HY(y)]).map(([r,y])=>new THREE.Vector3(s*P(r),P(y),0));g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c2),24,P(2.6),8),ag));
-  const b=new THREE.Mesh(new THREE.SphereGeometry(P(5),12,10),ag);b.position.set(s*P(96*BW),P(HY(430)),0);g.add(b)}
- g.userData.h=P(HY(498));return g;
+ {const tr=new THREE.Mesh(new THREE.TorusGeometry(P(246),P(4),10,128).rotateX(Math.PI/2),ag);tr.position.y=P(1089.5);g.add(tr)}
+ // beaded cast scroll handles, shape from the photo: from under the rim out to a top curl, down the outside and back into the bowl
+ const hm=new THREE.MeshStandardMaterial({color:0xd8dade,metalness:1,roughness:.2,envMap:M.chrome.envMap});
+ const bead=new THREE.SphereGeometry(P(13),10,8);
+ for(const s of[-1,1]){
+  const tube=(pts,rad,bs)=>{const c=new THREE.CatmullRomCurve3(pts.map(([r,y])=>new THREE.Vector3(s*P(r),P(1169.5-y),0)));g.add(new THREE.Mesh(new THREE.TubeGeometry(c,140,P(rad),8),hm));
+   const n=Math.round(c.getLength()/P(bs));for(let i=0;i<=n;i++){const b=new THREE.Mesh(bead,hm);b.position.copy(c.getPoint(i/n));g.add(b)}};
+  tube([[252,108],[290,86],[340,72],[378,78],[392,104],[372,122],[352,112],[358,96],[372,98]],9,22);
+  tube([[386,112],[384,170],[372,220],[350,262],[320,292],[300,316],[296,342],[312,352],[322,338]],9,22);
+  tube([[300,316],[272,340],[252,362],[238,374]],8,20);
+ }
+ g.userData.h=P(1097.5);return g;
 }
 
 // Porsche Carrera Cup France 2014, Le Castellet win: tall ribbed silver cup with cast scroll handles, burgundy base (from Tom's podium photo, px coords, y down)
@@ -786,27 +791,25 @@ function porscheCup(){
  const ag=new THREE.MeshStandardMaterial({color:0xe2e4e8,metalness:1,roughness:.07,envMap:M.chrome.envMap,side:THREE.DoubleSide});
  const wood=new THREE.MeshPhysicalMaterial({color:0x3e1014,roughness:.3,clearcoat:.8});
  const sq=(r0,r1,y0,y1)=>{const me=new THREE.Mesh(new THREE.CylinderGeometry(R(r1)*Math.SQRT2,R(r0)*Math.SQRT2,Y(y1)-Y(y0),4,1),wood);me.rotation.y=Math.PI/4;me.position.y=(Y(y0)+Y(y1))/2;g.add(me)};
- sq(78,78,585,572);sq(70,63,572,486);sq(66,66,486,480);
- const pt=ctex(512,300,(x,W,H)=>{x.fillStyle='#f3f3f1';x.fillRect(0,0,W,H);x.fillStyle='#d5001c';x.fillRect(0,0,W,48);x.fillStyle='#fff';x.textAlign='center';x.font='800 34px Arial,sans-serif';x.fillText('PORSCHE',W/2,37);
-  x.fillStyle='#111';x.textAlign='left';x.font='800 40px Arial,sans-serif';x.fillText('CARRERA',30,112);x.fillText('CUP',30,156);x.font='600 24px Arial,sans-serif';x.fillText('FRANCE',30,190);
-  x.font='600 22px Arial,sans-serif';x.fillText('Le Castellet 2014',30,262);x.textAlign='right';x.fillText('Winner',W-30,262);x.fillRect(30,224,W-60,2)});
- const pl=new THREE.Mesh(new THREE.PlaneGeometry(R(110),R(64)),new THREE.MeshStandardMaterial({map:pt,roughness:.4}));pl.position.set(0,Y(522),R(70)+.0009);pl.rotation.x=-Math.atan2(10,86);g.add(pl);
- // foot dome, stem with knob and collar (widths re-checked on the 2014 podium photo: foot narrower, bowl fuller mid-height)
- g.add(lathe([[0,480],[50,480],[50,474],[45,470],[38,458],[33,448],[34.5,444],[30,440],[24,432],[17,424],[15,410],[22,402],[22,394],[15,388],[14,366],[22,360],[22,352],[17,348],[25,344]].map(([r,y])=>[R(r),Y(y)]),ag,96));
- // ribbed conical bowl: small grooves all the way up
- const out=[];for(let y=344;y>=70;y-=1.5){const t=(344-y)/274;let r=25+57*t;if(Math.round((344-y)/1.5)%3===0)r-=1;out.push([r,y])}
- out.push([84,66],[86,62],[86,54],[90,50],[92,44],[93,40]);
- const inn=out.slice(6).reverse().map(([r,y])=>[r-2.5,y]).concat([[0,330]]);
+ // all shapes from Tom's own trace (pcc14): plinth, upright block, stepped foot, ribbed cone bowl with flared lip
+ sq(85,80,585,566);sq(73.7,73.2,566,516.5);
+ const pt=ctex(800,300,(x,W,H)=>{x.fillStyle='#f3f3f1';x.fillRect(0,0,W,H);x.fillStyle='#d5001c';x.fillRect(0,0,W,64);x.fillStyle='#fff';x.textAlign='center';x.font='800 46px Arial,sans-serif';x.fillText('PORSCHE',W/2,49);
+  x.fillStyle='#111';x.textAlign='left';x.font='800 60px Arial,sans-serif';x.fillText('CARRERA CUP',40,136);x.font='600 40px Arial,sans-serif';x.fillText('FRANCE',40,186);
+  x.font='600 36px Arial,sans-serif';x.fillText('Le Castellet 2014',40,272);x.textAlign='right';x.fillText('Winner',W-40,272);x.fillRect(40,222,W-80,3)});
+ const pl=new THREE.Mesh(new THREE.PlaneGeometry(R(94),R(35.2)),new THREE.MeshStandardMaterial({map:pt,roughness:.4}));pl.position.set(0,Y(541),R(73.5)+.0009);g.add(pl);
+ g.add(lathe([[0,516.5],[59,516.5],[58.7,508.5],[53.5,489.6],[52.9,485.8],[49,480.6],[48.4,475.9],[43.6,472.1],[45.4,468.8],[44.4,465],[39.5,461.2],[42.3,459.3],[39.8,454.1],[33.5,447.1],[27.9,432.9],[25.2,418.7],[25.3,405.5],[25.6,396],[28.3,393.2],[27.7,387.5],[26.2,383.3],[28.9,379],[29.2,371]].map(([r,y])=>[R(r),Y(y)]),ag,96));
+ const out=[[28.83,369.9],[29.48,368.4],[30.12,366.9],[30.76,365.4],[31.4,363.9],[32.03,362.4],[31.65,360.9],[33.28,359.4],[33.9,357.9],[33.51,356.4],[35.12,354.9],[35.73,353.4],[35.33,351.9],[36.93,350.4],[37.53,348.9],[37.12,347.4],[38.71,345.9],[39.29,344.4],[38.87,342.9],[40.45,341.4],[41.02,339.9],[40.59,338.4],[42.15,336.9],[42.71,335.4],[42.27,333.9],[43.82,332.4],[44.37,330.9],[43.92,329.4],[45.46,327.9],[46.0,326.4],[45.54,324.9],[47.07,323.4],[47.6,321.9],[47.12,320.4],[48.64,318.9],[49.16,317.4],[48.68,315.9],[50.19,314.4],[50.69,312.9],[50.2,311.4],[51.7,309.9],[52.19,308.4],[51.69,306.9],[53.18,305.4],[53.66,303.9],[53.15,302.4],[54.63,300.9],[55.1,299.4],[54.58,297.9],[56.05,296.4],[56.51,294.9],[55.98,293.4],[57.44,291.9],[57.89,290.4],[57.35,288.9],[58.8,287.4],[59.24,285.9],[58.69,284.4],[60.13,282.9],[60.57,281.4],[60.0,279.9],[61.43,278.4],[61.86,276.9],[61.29,275.4],[62.71,273.9],[63.13,272.4],[62.55,270.9],[63.96,269.4],[64.37,267.9],[63.78,266.4],[65.18,264.9],[65.58,263.4],[64.98,261.9],[66.38,260.4],[66.77,258.9],[66.16,257.4],[67.55,255.9],[67.93,254.4],[67.31,252.9],[68.69,251.4],[69.07,249.9],[68.44,248.4],[69.81,246.9],[70.18,245.4],[69.55,243.9],[70.91,242.4],[71.27,240.9],[70.63,239.4],[71.98,237.9],[72.33,236.4],[71.68,234.9],[73.03,233.4],[73.37,231.9],[72.72,230.4],[74.06,228.9],[74.39,227.4],[73.73,225.9],[75.06,224.4],[75.39,222.9],[74.71,221.4],[76.04,219.9],[76.36,218.4],[75.68,216.9],[77.0,215.4],[77.31,213.9],[76.62,212.4],[77.93,210.9],[78.24,209.4],[77.55,207.9],[78.85,206.4],[79.15,204.9],[78.45,203.4],[79.75,201.9],[80.04,200.4],[79.33,198.9],[80.62,197.4],[80.91,195.9],[80.2,194.4],[81.48,192.9],[81.76,191.4],[81.04,189.9],[82.32,188.4],[82.6,186.9],[81.87,185.4],[83.14,183.9],[83.41,182.4],[82.68,180.9],[83.94,179.4],[84.21,177.9],[83.47,176.4],[84.73,174.9],[84.98,173.4],[84.24,171.9],[85.49,170.4],[85.75,168.9],[85.0,167.4],[86.24,165.9],[86.49,164.4],[85.74,162.9],[86.98,161.4],[87.22,159.9],[86.46,158.4],[87.7,156.9],[87.93,155.4],[87.17,153.9],[88.4,152.4],[88.63,150.9],[87.86,149.4],[89.09,147.9],[89.32,146.4],[88.54,144.9],[89.76,143.4],[89.99,141.9],[89.21,140.4],[90.42,138.9],[90.64,137.4],[89.86,135.9],[91.07,134.4],[91.28,132.9],[90.5,131.4],[91.71,129.9],[91.91,128.4],[91.12,126.9],[92.33,125.4],[92.53,123.9],[91.74,122.4],[92.94,120.9],[93.14,119.4],[92.34,117.9],[93.53,116.4],[93.73,114.9],[92.93,113.4],[94.12,111.9],[94.32,110.4],[93.51,108.9],[94.7,107.4],[94.89,105.9],[95.08,104.4],[95.26,102.9],[95.45,101.4],[95.64,99.9],[93.3,95.1],[90.4,90.4],[91.6,84.3],[96.5,72.9],[104.3,64.4],[105.6,59.7],[101.1,50.7],[85.3,39.9]],inn=[[82.6,41.5],[97,51],[101.5,59.5],[100.5,64],[93.5,72.5],[88,84.5],[87.5,90.5],[90.5,95.5],[93.05,99.8],[92.68,102.8],[92.3,105.8],[91.92,108.8],[91.53,111.8],[91.14,114.8],[90.75,117.8],[90.35,120.8],[89.95,123.8],[89.54,126.8],[89.12,129.8],[88.7,132.8],[88.27,135.8],[87.84,138.8],[87.4,141.8],[86.96,144.8],[86.5,147.8],[86.05,150.8],[85.58,153.8],[85.11,156.8],[84.64,159.8],[84.15,162.8],[83.66,165.8],[83.16,168.8],[82.66,171.8],[82.14,174.8],[81.62,177.8],[81.09,180.8],[80.56,183.8],[80.01,186.8],[79.46,189.8],[78.9,192.8],[78.33,195.8],[77.75,198.8],[77.17,201.8],[76.57,204.8],[75.97,207.8],[75.36,210.8],[74.73,213.8],[74.1,216.8],[73.46,219.8],[72.81,222.8],[72.15,225.8],[71.48,228.8],[70.8,231.8],[70.11,234.8],[69.41,237.8],[68.69,240.8],[67.97,243.8],[67.24,246.8],[66.5,249.8],[65.74,252.8],[64.97,255.8],[64.2,258.8],[63.41,261.8],[62.61,264.8],[61.8,267.8],[60.97,270.8],[60.14,273.8],[59.29,276.8],[58.43,279.8],[57.56,282.8],[56.67,285.8],[55.78,288.8],[54.87,291.8],[53.94,294.8],[53.01,297.8],[52.06,300.8],[51.1,303.8],[50.12,306.8],[49.13,309.8],[48.13,312.8],[47.11,315.8],[46.08,318.8],[45.03,321.8],[43.97,324.8],[42.9,327.8],[41.81,330.8],[40.71,333.8],[39.59,336.8],[38.46,339.8],[37.31,342.8],[36.15,345.8],[34.97,348.8],[33.77,351.8],[32.56,354.8],[31.34,357.8],[30.1,360.8],[0,362]];
  g.add(lathe(out.concat(inn).map(([r,y])=>[R(r),Y(y)]),ag,128));
- for(const [r,y,t] of[[86.5,64,2],[93.5,40,2.4]]){const tr=new THREE.Mesh(new THREE.TorusGeometry(R(r),R(t),10,128).rotateX(Math.PI/2),ag);tr.position.y=Y(y);g.add(tr)}
+ {const tr=new THREE.Mesh(new THREE.TorusGeometry(R(84),R(1.8),10,128).rotateX(Math.PI/2),ag);tr.position.y=Y(40.6);g.add(tr)}
  // flat cast scroll handles: an outer loop from the body to above the rim, with an inner curl
  const hs=new THREE.MeshStandardMaterial({color:0xdcdee2,metalness:1,roughness:.18,envMap:M.chrome.envMap});
+ const H=12;
  for(const s of[-1,1]){
-  const O=[[74,180],[96,168],[116,140],[128,104],[138,66],[146,34],[142,16],[128,12],[116,22],[114,40],[104,52],[90,56]].map(([r,y])=>new THREE.Vector3(s*R(r),Y(y),0));
+  const O=[[74,180],[96,168],[116,140],[128,104],[138,66],[146,34],[142,16],[128,12],[116,22],[114,40],[104,52],[90,56]].map(([r,y])=>new THREE.Vector3(s*R(r+H),Y(y),0));
   g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(O),120,R(5),8),hs));
-  const I=[[100,120],[112,96],[120,64],[124,40],[118,30],[110,34],[112,46],[118,46]].map(([r,y])=>new THREE.Vector3(s*R(r),Y(y),0));
+  const I=[[100,120],[112,96],[120,64],[124,40],[118,30],[110,34],[112,46],[118,46]].map(([r,y])=>new THREE.Vector3(s*R(r+H),Y(y),0));
   g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(I),80,R(3.6),8),hs));
-  const L=[[96,168],[108,150],[106,132],[100,120]].map(([r,y])=>new THREE.Vector3(s*R(r),Y(y),0));g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(L),24,R(3.6),8),hs))}
+  const L=[[96,168],[108,150],[106,132],[100,120]].map(([r,y])=>new THREE.Vector3(s*R(r+H),Y(y),0));g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(L),24,R(3.6),8),hs))}
  g.userData.h=Y(12);return g;
 }
 
@@ -1227,18 +1230,19 @@ function wingfoot(){
 function imsaChamp(){
  const g=new THREE.Group(),s=.0006,R=v=>v*s;
  // vertical proportions re-taken from Tom's shelf photo (piecewise remap of the original section heights)
- const YM=[[412,412],[450,447],[779,690],[957,902],[1168,1095],[1546,1455],[1600,1516],[1880,1840]],YF=v=>{for(let q=1;q<YM.length;q++)if(v<=YM[q][0]){const[a,b]=YM[q-1],[c,d]=YM[q];return b+(d-b)*(v-a)/(c-a)}return v-40},Y=v=>(1840-YF(v))*s;
+ const YM=[[412,415.5],[418,420],[450,452],[768,677],[790,706],[915,864],[1000,927],[1146,1081],[1190,1118],[1532,1414],[1555,1449],[1560,1460],[1640,1521],[1880,1708.2]],YF=v=>{for(let q=1;q<YM.length;q++)if(v<=YM[q][0]){const[a,b]=YM[q-1],[c,d]=YM[q];return b+(d-b)*(v-a)/(c-a)}return v-171.8},Y=v=>(1708.2-YF(v))*s,Yn=v=>(1708.2-v)*s;
  // black base: narrower and thicker, as in the shelf photo
- g.add(at(cyl(R(337),R(342),R(96),M.piano,96),0,R(48),0));
- const y0=R(96);
- const prof=[[0,1880],[340,1880],[338,1820],[320,1760],[300,1700],[292,1650],[292,1640],[290,1560],[296,1555],[296,1540],[272,1532],[270,1190],[292,1182],[292,1150],[275,1146],[262,1110],[240,1075],[222,1050],[222,1040],[205,1030],[198,1000],[198,915],[210,905],[226,880],[240,840],[246,800],[262,790],[262,768],[248,762],[246,450],[258,445],[258,418],[230,412],[0,412]].map(([r,y])=>[R(r),Y(y)+y0]);
+ g.add(at(cyl(R(326),R(331),R(49),M.piano,96),0,R(24.5),0));
+ const y0=R(49);
+ // body profile: Tom's own trace of the shelf photo
+ const prof=[[0,1708.2],[301.4,1708.2],[301.4,1708.2],[306.2,1545.8],[300.2,1533],[283.9,1524.7],[268.7,1521.2],[265.2,1497.9],[261.7,1460.6],[268.7,1450.1],[266.4,1415],[252.4,1411.5],[248.3,1117.1],[268.7,1118.1],[266.4,1082],[246.6,1078.5],[244.1,1065.5],[244.1,1038.7],[236.1,1025.9],[226.6,1007.2],[220.8,970.9],[211.5,951.1],[198.6,940.6],[196.3,930.1],[185.8,926.6],[184.5,864.7],[191.6,860],[192.8,849.4],[204.5,838.9],[217.3,816.7],[224.3,798.1],[227.8,777.1],[238.4,760.6],[247.5,756.4],[246.6,708],[258.2,705.7],[258.2,676.5],[246.6,675.4],[247.6,455.6],[258.5,454.4],[258.5,415.5],[0,415.5]].map(([r,y])=>[R(r),Yn(y)+y0]);
  const pm=new THREE.MeshStandardMaterial({color:0xcfd1d6,metalness:1,roughness:.13,envMap:M.chrome.envMap,envMapIntensity:.5});g.add(lathe(prof,pm,160));
- for(const [r,y] of[[297,1548],[293,1166],[263,779],[259,432]]){const t=new THREE.Mesh(new THREE.TorusGeometry(R(r),.0025,8,128),M.chrome);t.rotation.x=Math.PI/2;t.position.y=Y(y)+y0;g.add(t)}
+ for(const [r,y] of[[266,1548],[267,1166],[258,779],[258.5,432]]){const t=new THREE.Mesh(new THREE.TorusGeometry(R(r),.0025,8,128),M.chrome);t.rotation.x=Math.PI/2;t.position.y=Y(y)+y0;g.add(t)}
  const band=(txt,r,y1,y2,bg,ink,fs,rep=2)=>{const t=ctex(2048,128,(x,W,H)=>{if(bg){x.fillStyle=bg;x.fillRect(0,0,W,H)}else x.clearRect(0,0,W,H);x.fillStyle=ink;x.textAlign='center';x.textBaseline='middle';x.font=F(700,fs,'Georgia');if(rep===1){let fz=fs;x.font=F(700,fz,'"Times New Roman",Times,Georgia,serif');const w=x.measureText(txt).width;x.setTransform(W*.985/w,0,0,1,0,0);x.fillText(txt,w/2,H/2+4);x.setTransform(1,0,0,1,0,0)}else for(let i=0;i<rep;i++)x.fillText(txt,W*(i+.5)/rep,H/2+4)});
   const m=new THREE.Mesh(new THREE.CylinderGeometry(R(r)+.0015,R(r)+.0015,Y(y2)-Y(y1),128,1,true),new THREE.MeshStandardMaterial({map:t,transparent:!bg,metalness:.75,roughness:.3,polygonOffset:true,polygonOffsetFactor:-2}));m.position.y=(Y(y1)+Y(y2))/2+y0;m.rotation.y=Math.PI;g.add(m)};
- band('INTERNATIONAL MOTOR SPORTS ASSOCIATION   ',291,1640,1560,'#d3d5da','#121214',70,1);
+ band('INTERNATIONAL MOTOR SPORTS ASSOCIATION   ',263,1640,1560,'#d3d5da','#121214',70,1);
  // BISHOP ◆ FRANCE: raised satin serif letters standing proud of a brushed recessed band (Tom's photos), once round the neck
- {const by1=Y(1000)+y0,by2=Y(915)+y0,bh2=by2-by1,br=R(198);
+ {const by1=Y(1000)+y0,by2=Y(915)+y0,bh2=by2-by1,br=R(185);
   const bm=new THREE.MeshStandardMaterial({map:ctex(2048,128,(x,W,H)=>alBrush(x,W,H,'#85888d')),metalness:.85,roughness:.45,envMap:M.chrome.envMap,envMapIntensity:.5});
   const bd=new THREE.Mesh(new THREE.CylinderGeometry(br+.0003,br+.0003,bh2,128,1,true),bm);bd.position.y=(by1+by2)/2;g.add(bd);
   const lt=ctex(4096,256,(x,W,H)=>{x.fillStyle='#000';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.strokeStyle='#fff';x.lineJoin='round';x.textAlign='left';x.textBaseline='alphabetic';
@@ -1257,14 +1261,14 @@ function imsaChamp(){
  const logoT=(fill,edge)=>ctex(1024,256,(x,W,H)=>{x.clearRect(0,0,W,H);const w=960;
   if(edge)for(let t=0;t<16;t++){const a=t/16*Math.PI*2;lgDraw(x,'imsa',W/2+Math.cos(a)*7,H/2+Math.sin(a)*7,w,edge)}
   lgDraw(x,'imsa',W/2,H/2,w,fill)});
- const lr=R(271),lw=.105,lh=lw/4,lth=lw/lr;
+ const lr=R(251),lw=.105,lh=lw/4,lth=lw/lr;
  const shell=(r,map,mat)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,lh,48,1,true,-lth/2,lth),mat);m.position.y=Y(1490)+y0;g.add(m);return m};
  const lgTop=logoT('#d7d9de','#26272b'),lgA=logoT('#fff','#fff');lgA.colorSpace=THREE.NoColorSpace;
  for(let i=0;i<3;i++)shell(lr+.0006+i*.0007,null,new THREE.MeshStandardMaterial({color:0x3a3b40,metalness:.9,roughness:.35,alphaMap:lgA,alphaTest:.5,envMap:M.chrome.envMap,envMapIntensity:.5}));
  shell(lr+.0028,null,new THREE.MeshStandardMaterial({map:lgTop,alphaTest:.5,transparent:false,metalness:.95,roughness:.2,envMap:M.chrome.envMap,envMapIntensity:.7}));
  // engraved serif lettering directly on the lower body (no separate plate): rule line, 2024 / LE MANS PROTOTYPE 2 / DRIVER CHAMPION, two screws
  // the class label is a separate aluminium plate, curved and leaning with the body, two screws beside the year
- {const ry=314;
+ {const ry=289;
   const pl=alPlate(R(ry)*1.05,R(118),{t:.0012,screws:[[.08,.55],[.92,.45]],map:ctex(1024,Math.round(1024*118/(314*1.05)),(x,W,H)=>{const gr=x.createLinearGradient(0,0,W,0);[[0,'#8e9197'],[.3,'#e4e6e9'],[.55,'#f6f7f8'],[.8,'#c4c7cc'],[1,'#8a8d93']].forEach(([o,c])=>gr.addColorStop(o,c));x.fillStyle=gr;x.fillRect(0,0,W,H);const ink='rgba(28,29,33,.95)';x.fillStyle=ink;x.strokeStyle=ink;x.textAlign='center';const ser='"Times New Roman",Times,Georgia,serif';
    const line=(t,y,px,tw)=>{x.font=`700 ${px}px ${ser}`;const m=x.measureText(t).width,sx=tw?W*tw/m:1;x.save();x.translate(W/2,y);x.scale(sx,1);x.fillText(t,0,0);x.restore()};
    line('2024',H*.3,H*.2);line('LE MANS PROTOTYPE 2',H*.58,H*.19,.52);line('DRIVER CHAMPION',H*.85,H*.19,.47)})});
@@ -1278,14 +1282,14 @@ function imsaChamp(){
  // satin swirl on top with "2024"
  const sat=new THREE.MeshStandardMaterial({color:0xdcdde2,metalness:1,roughness:.32,side:THREE.DoubleSide,envMap:M.chrome.envMap,envMapIntensity:.6});
  const top=Y(412)+y0;
- g.add(at(cyl(R(205),R(205),R(30),pm,96),0,top+R(15),0));
- const tp=top+R(30),hs=R(250);
- const outer=new THREE.Mesh(new THREE.CylinderGeometry(R(185),R(185),hs,64,1,true,1.1,4.4),sat);outer.position.y=tp+hs/2;g.add(outer);
+ g.add(at(cyl(R(180),R(180),R(30),pm,96),0,top+R(15),0));
+ const tp=top+R(30),hs=R(333);
+ const outer=new THREE.Mesh(new THREE.CylinderGeometry(R(182),R(182),hs,64,1,true,1.1,4.4),sat);outer.position.y=tp+hs/2;g.add(outer);
  const curl=new THREE.Mesh(new THREE.CylinderGeometry(R(92),R(92),hs*.92,48,1,true,4.3,3.9),sat);curl.position.set(R(-70),tp+hs*.46,R(70));g.add(curl);
- const lip=new THREE.Mesh(new THREE.RingGeometry(R(150),R(185),64,1,1.1,4.4),sat);lip.rotation.x=-Math.PI/2;lip.position.y=tp+.001;g.add(lip);
+ const lip=new THREE.Mesh(new THREE.RingGeometry(R(150),R(182),64,1,1.1,4.4),sat);lip.rotation.x=-Math.PI/2;lip.position.y=tp+.001;g.add(lip);
  const smats=[sat];g.userData.onPlace=(grp)=>{grp.updateMatrixWorld(true);const pl=new THREE.Plane(new THREE.Vector3(.35,-1,.35).normalize(),0);pl.translate(new THREE.Vector3(0,tp+hs*.62,0));pl.applyMatrix4(grp.matrixWorld);smats.forEach(m=>m.clippingPlanes=[pl]);renderer.localClippingEnabled=true};
  const yp=goldText('2024',.082,.032,'800 160px "Times New Roman",Times,Georgia,serif',new THREE.MeshStandardMaterial({color:0xd8dade,metalness:1,roughness:.18,envMap:M.chrome.envMap,envMapIntensity:.8}),10,.0075);
- const ya=.75;yp.position.set(R(196)*Math.sin(ya),top+R(30)+.0115,R(196)*Math.cos(ya));yp.rotation.y=ya;g.add(yp);
+ const ya=.75;yp.position.set(R(190)*Math.sin(ya),top+R(30)+.0115,R(190)*Math.cos(ya));yp.rotation.y=ya;g.add(yp);
  g.userData.h=tp+hs;return g;
 }
 // ELMS Le Castellet 2024: chrome tulip cup on a faceted black/chrome pedestal, six folded blades (from Tom's photos)
