@@ -49,7 +49,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=c0c58afa" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=c0c58afa" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=c0c58afa) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=c0c58afa)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=c4fc2587" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=c4fc2587" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=c4fc2587) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=c4fc2587)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -554,7 +554,8 @@ function roadAmerica(){
  {const one=goldText('1',100*k2,100*k2,'900 600px "Arial Black",Arial,sans-serif',M.chrome,4,.0018);one.position.set(4*k2,bh+.004+(250-70)*k2,.013+.0002);g.add(one)}
  // circuit-shaped top: red acrylic edge, chequered faces
  const ra=[[0.122,0.567],[0.314,0.610],[0.451,0.666],[0.588,0.727],[0.715,0.764],[0.729,0.751],[0.729,0.555],[0.715,0.543],[0.597,0.549],[0.583,0.537],[0.446,0.310],[0.432,0.304],[0.369,0.365],[0.314,0.383],[0.273,0.334],[0.264,0.273],[0.286,0.218],[0.323,0.187],[0.505,0.150],[0.542,0.163],[0.606,0.224],[0.697,0.322],[0.807,0.408],[0.907,0.451],[0.925,0.482],[0.907,0.567],[0.861,0.641],[0.848,0.709],[0.866,0.801],[0.871,0.886],[0.843,0.917],[0.131,0.917],[0.108,0.886],[0.090,0.653],[0.095,0.592]].map(([u,v])=>[u*1008,v*750]);
- const kt=.000476,cx=520,by=688,top=new THREE.Group();top.position.y=bh+.004+250*k2-.03;top.position.z=.0215;g.add(top);
+ const kt=.000476,cx=520,by=688,top=new THREE.Group();top.position.y=bh+.004+250*k2-(by-Math.max(...ra.map(p=>p[1])))*kt;top.position.z=0;g.add(top);// track rests on the top of the shaft, no overlap (Tom)
+
  // track outline in mirror red chrome
  const inn=insetPoly(ra,28);
  {const V=([x,y])=>new THREE.Vector2((x-cx)*kt,(by-y)*kt),sh=new THREE.Shape(ra.map(V));sh.holes.push(new THREE.Path(inn.map(V)));
