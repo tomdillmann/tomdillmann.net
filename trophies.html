@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=d5153663" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=d5153663" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=d5153663) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=d5153663)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=4ab82cb6" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=4ab82cb6" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=4ab82cb6) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=4ab82cb6)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -668,7 +668,10 @@ function elmsSpa(){
  // five flat blades radiating from the axis (star in plan, from Tom's top-down photo), gold lower panels, one solid blade with ELMS cut through
  const g=new THREE.Group();
  const navy=new THREE.MeshPhysicalMaterial({color:0x232d6e,metalness:0,roughness:.38,clearcoat:1,clearcoatRoughness:.05}); // glossy blue paint
- const gold=new THREE.MeshPhysicalMaterial({color:0xd9a422,metalness:.7,roughness:.25,clearcoat:.8});
+ // brushed gold: fine streaks running along the legs
+ const brush=ctex(256,256,(x,W,H)=>{x.fillStyle='#d8d8d8';x.fillRect(0,0,W,H);for(let i=0;i<900;i++){const v=Math.random()*W,c=Math.random()<.5?255:150;x.strokeStyle=`rgba(${c},${c},${c},${.08+Math.random()*.18})`;x.lineWidth=.6+Math.random();x.beginPath();x.moveTo(v,0);x.lineTo(v+Math.random()*1.5-.75,H);x.stroke()}},false);
+ brush.wrapS=brush.wrapT=THREE.RepeatWrapping;brush.repeat.set(14,6);
+ const gold=new THREE.MeshPhysicalMaterial({color:0xf0c25a,metalness:.85,roughness:.34,roughnessMap:brush,bumpMap:brush,bumpScale:.15,envMapIntensity:1.1});
  // navy cone base: chrome foot ring, yellow/red ring on top, yellow plaque
  // navy cone base (photo): thin chrome foot, Belgian black/yellow/red bands under the top disc, big brushed-gold plate
  const ch=.1105;g.add(at(cyl(.062,.094,ch,navy,128),0,ch/2+.004,0));
@@ -701,10 +704,12 @@ function elmsSpa(){
   const [O,HH,GG,RR]=elms?[BL,HL,GD,RD]:[BL2,HL2,GD2,RD2];
   const sh=tri(O);HH.forEach(h=>sh.holes.push(new THREE.Path(h.map(([a,b])=>new THREE.Vector2(a,b)))));
   piv.add(ext(sh,.0049,navy));
-  piv.add(ext(tri(GG),.0074,gold));
+  // gold and flag colours sit inside the leg outline, so the leg's edge stays blue
+  const GI=insetPoly(GG,.0016);
+  piv.add(ext(tri(GI),.0074,gold));
   // the Belgian flag leg: red at the foot, then yellow, then black up to the petal
   if(red){const gt=Math.max(...GG.map(p=>p[1])),paint=c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.25,clearcoat:1});
-   [[-1,gt/3,0xc8202a],[gt/3,gt*2/3,0xf2c418],[gt*2/3,gt+1,0x0d0d0f]].forEach(([lo,hi,c])=>piv.add(ext(tri(clipY(GG,lo,hi)),.0081,paint(c))))}};
+   [[-1,gt/3,0xc8202a],[gt/3,gt*2/3,0xf2c418],[gt*2/3,gt+1,0x0d0d0f]].forEach(([lo,hi,c])=>piv.add(ext(tri(clipY(GI,lo,hi)),.0081,paint(c))))}};
   // (clipY keeps the part of a polygon between two heights)
  // ELMS only on the front-left petal (i=2), red leg on the front-right (i=3); the other four have Tom's traced triangle cuts
  for(let i=0;i<5;i++)blade(Math.PI/2+i*Math.PI*2/5,i===3,i===2);
