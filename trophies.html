@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=e2a4b99b" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=e2a4b99b" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=e2a4b99b) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=e2a4b99b)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=d97c3703" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=d97c3703" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=d97c3703) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=d97c3703)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -724,27 +724,23 @@ function gp2Bahrain(){
   const fit=(t,y,px,tw)=>{x.font=`900 ${px}px Arial,Helvetica,sans-serif`;const m=x.measureText(t).width;x.save();x.translate(W/2,y);x.scale(W*tw/m,1);x.fillText(t,0,0);x.restore()};
   fit('WINNING DRIVER',H*.64,H*.135,.74);x.fillStyle='#2b2738';fit('RACE 2 GP2 SERIES - SAKHIR, BAHRAIN',H*.765,H*.075,.7);fit('28TH OF APRIL 2012',H*.875,H*.062,.36)}});
  pl.position.set(0,P(139),P(138)+.0007);g.add(pl);
- // ribbed silver foot dome, neck with a knop
- g.add(lathe(L([[0,246],[121.7,246],[122.6,249.3],[122.6,296.8],[119.3,301.8],[113.3,303.4],[109.2,306.7],[100.8,310],[96.4,314.1],[88.3,318.2],[85,322.3],[77.8,326.4],[74.7,330.5],[67.7,334.6],[64.7,338.7],[57.9,342.8],[55.8,346.9],[50.1,351],[48.2,355.1],[42.5,359.2],[40.6,363.3],[35.1,367.4],[33.3,371.5],[27.9,375.6],[26.6,379.7],[21.8,383.8],[21,387.9],[16.6,392],[16.6,396.1],[13.2,400.2],[11.7,412.5],[12.4,424.8],[17.1,431.3],[23.4,433.8],[33.2,435],[34.2,445],[33.2,455],[36.1,458]]),ag,96));
- // tulip bowl: horizontally brushed / spun silver, polished band with a centre groove below the rim
- const out=[[38,458],[45,473],[60,493],[81,523],[109,573],[137.7,623],[155.4,673],[168.6,723],[177,763],[177.6,768],[178.6,771],[178.9,820],[180.1,823],[180.1,869],[182.5,873]];
- const inn=[[177.8,873],[175.3,865],[175.3,823],[174,771],[165.2,723],[152.1,673],[133.5,623],[105,573],[76,525],[50,497],[0,485]];
+ // ribbed silver foot dome, neck and collar (Tom's own trace of IMG_0344, perspective-corrected)
+ g.add(lathe(L([[0,246],[122,246],[110.8,294.3],[108.1,299.2],[103.7,304.1],[83.5,316.6],[78.6,321.5],[74.7,326.9],[68,330.5],[65.6,336.8],[64,342.1],[58.5,345.2],[56.7,350.6],[53.8,355.9],[49.1,359.9],[47.1,364.9],[45,370.7],[39.5,375.2],[36.3,385],[30.3,391.2],[22.4,406],[20.1,419.4],[19.2,433.7],[21.1,443.1],[24.1,450.2],[28.8,455.1],[34.4,457.8],[34.4,471.3],[39.7,473.7]]),ag,96));
+ // bowl (Tom's own trace of IMG_0345): brushed tulip, polished strip between two beads, brushed upper band
  const br=ctex(256,1024,(x,W,H)=>{x.fillStyle='#808080';x.fillRect(0,0,W,H);for(let i=0;i<2200;i++){const y=Math.random()*H,l=20+Math.random()*120,x0=Math.random()*W;x.fillStyle=`rgba(${Math.random()<.55?'20,20,20':'230,230,230'},${(.15+Math.random()*.4).toFixed(2)})`;x.fillRect(x0,y,l,1+Math.random()*1.6)}},false);
  br.wrapS=br.wrapT=THREE.RepeatWrapping;br.repeat.set(6,1);br.colorSpace=THREE.NoColorSpace;
  const bag=new THREE.MeshStandardMaterial({color:0xc9ccd1,metalness:.9,roughness:.9,roughnessMap:br,bumpMap:br,bumpScale:2,envMap:M.chrome.envMap,envMapIntensity:.75,side:THREE.DoubleSide});
- g.add(lathe(L(out.slice(0,10).concat([[178.6,771],[0,771]])),bag,128));
- // only one polished strip (between the two beads); the rest of the bowl, rim included, is brushed
- g.add(lathe(L([[178.6,771],[180.1,773],[180.1,820]]),ag,128));
- g.add(lathe(L([[180.1,820],[180.1,869],[182.5,873]].concat(inn)),bag,128));
- 
- for(const [r,y,t] of[[180.5,771,2.6],[181.1,822,2.2],[183,872,2.8]]){const tr=new THREE.Mesh(new THREE.TorusGeometry(P(r),P(t),10,128).rotateX(Math.PI/2),ag);tr.position.y=P(y);g.add(tr)}
+ g.add(lathe(L([[39.7,473.7],[50.1,483.3],[56.9,497.3],[66.3,522.8],[81.9,557.4],[94.9,577.1],[110.1,595.4],[153.3,660.8],[161.7,673.4],[165.8,685.4],[166.9,699.4],[178.9,770.1],[180.9,772.5],[184.1,776.3]]),bag,128));
+ g.add(lathe(L([[184.1,776.3],[182.5,781.1],[178.4,785],[180.9,817.7],[183.6,820.1]]),ag,128));
+ g.add(lathe(L([[183.6,820.1],[183.6,826.4],[180.9,831.1],[182.5,873],[178,873],[176.4,831.1],[179.1,826.4],[179.1,820.1],[176.4,817.7],[173.9,785],[178,781.1],[179.6,776.3],[176.4,772.5],[174.4,770.1],[162.4,699.4],[161.3,685.4],[157.2,673.4],[148.8,660.8],[105.6,595.4],[90.4,577.1],[77.4,557.4],[61.8,522.8],[52.4,497.3],[0,485]]),bag,128));
+ for(const [r,y,t] of[[183.1,776.3,2.6],[183.1,823.2,2.4],[182.5,872,2.8]]){const tr=new THREE.Mesh(new THREE.TorusGeometry(P(r),P(t),10,128).rotateX(Math.PI/2),ag);tr.position.y=P(y);g.add(tr)}
  // tall cast scroll handles: low on the bowl, out and up past the rim, scroll curl at the top tied back to the band
  for(const s of[-1,1]){const V=([r,y])=>new THREE.Vector3(s*P(r),P(y),0);
-  const arm=[[149.6,627],[159.1,643],[188.8,671],[230.8,717],[266.7,765],[279,807],[273,839],[254.2,860],[230.7,867],[213.1,861],[207.1,847],[215.4,835],[207.1,823],[195.4,815],[186,807]].map(V);
+  const arm=[[133,627],[159.1,643],[188.8,671],[230.8,717],[266.7,765],[279,807],[273,839],[254.2,860],[230.7,867],[213.1,861],[207.1,847],[215.4,835],[207.1,823],[195.4,815],[186,807]].map(V);
   g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arm),110,P(6.5),10),ag));
   const tie=[[188.3,809],[182.5,803],[181.3,795]].map(V);g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tie),24,P(5),8),ag));
   const sc=[[233.1,863],[241.3,869],[237.7,877],[228.4,875],[227.2,867]].map(V);g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sc),24,P(4),8),ag));
-  const lo=new THREE.Mesh(new THREE.SphereGeometry(P(8),12,10),ag);lo.position.copy(V([143,627]));g.add(lo)}
+  const lo=new THREE.Mesh(new THREE.SphereGeometry(P(8),12,10),ag);lo.position.copy(V([127,627]));g.add(lo)}
  g.userData.h=P(880);return g;
 }
 
