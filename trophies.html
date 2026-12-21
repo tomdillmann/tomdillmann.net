@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=f61e33cc" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=f61e33cc" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=f61e33cc) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=f61e33cc)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=eb3fb916" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=eb3fb916" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=eb3fb916) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=eb3fb916)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -328,14 +328,12 @@ function elmsVC(year){
  const curve=new THREE.SplineCurve(key.map(([r,h])=>new THREE.Vector2(r,h)));
  const prof=[];for(let i=0;i<=80;i++){const h=H0+(H1-H0)*i/80;let r=key[0][0];for(let j=0;j<=400;j++){const p=curve.getPoint(j/400);if(p.y>=h){r=p.x;break}}prof.push([P(r),P(h)])}
  // lathe phiStart 0: u=0 front, .25 right (+x), .5 back, .75 left
- // opening (from the photo): straight left edge just left of centre, right side cut away wide at the top, rounded tip low down
+ // opening: Tom's own trace
  const LB0=985,LB1=1087,rAt=h=>{for(let i=1;i<prof.length;i++)if(prof[i][1]>=P(h)){const[a,b]=prof[i-1],[c,d]=prof[i];return a+(c-a)*(P(h)-b)/(d-b)}return prof.at(-1)[0]},LTH=P(LB1-LB0)*LG.elms.w/LG.elms.h/rAt((LB0+LB1)/2);
  const am=ctex(1024,1024,(x,W,H)=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#000';
-  const hv=h=>H-(h-H0)/(H1-H0)*H,U=u=>W*u;const L=-.1,bot=330,R0=.0,R1=.34;
-  const path=()=>{x.beginPath();x.moveTo(U(L),0);for(let h=H1;h>=bot+50;h-=10)x.lineTo(U(L),hv(h));
-   x.bezierCurveTo(U(L),hv(bot-5),U(R0+.01),hv(bot-5),U(R0),hv(bot+50));
-   for(let h=bot+50;h<=H1;h+=10){const t=(h-bot-50)/(H1-bot-50);x.lineTo(U(R0+(R1-R0)*Math.pow(t,1.6)),hv(h))}
-   x.lineTo(U(R1),0);x.closePath()};
+  // the cut-out, traced by Tom on his photo (asymmetric): u round the body (0 = front, .25 = right side), h height
+  const hv=h=>H-(h-H0)/(H1-H0)*H,U=u=>W*u,CUT=[[-0.0799,1070.7],[-0.0487,1066.6],[-0.0265,1055.8],[-0.0163,1038.1],[-0.0122,1018.1],[-0.0148,989.9],[-0.016,948.1],[-0.0166,852.2],[-0.0213,678.4],[-0.0282,352.3],[-0.0263,313.9],[-0.0131,297.9],[0.0061,294.7],[0.0305,294.7],[0.0517,297.0],[0.0768,298.1],[0.0953,306.0],[0.115,322.9],[0.1202,343.2],[0.1477,459.5],[0.2292,675.0],[0.25,908.6],[0.25,1067.8],[0.2243,1111.8]];
+  const path=()=>{x.beginPath();x.moveTo(U(CUT[0][0]),0);CUT.forEach(([u,h])=>x.lineTo(U(u),hv(h)));x.lineTo(U(CUT.at(-1)[0]),0);x.closePath()};
   path();x.fill();x.save();x.translate(W,0);path();x.fill();x.restore()},false);
  // ELMS logo pierced through the back wall, mirrored so it reads correctly from the front through the opening
  {const im=new Image();im.onload=()=>{const c=am.image,x=c.getContext('2d'),t=document.createElement('canvas');t.width=im.width;t.height=im.height;const tx=t.getContext('2d');tx.drawImage(im,0,0);tx.globalCompositeOperation='source-in';tx.fillStyle='#000';tx.fillRect(0,0,t.width,t.height);
@@ -1332,14 +1330,17 @@ function elmsCup(){
   const e=new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(R0*Math.sin(a),y0,R0*Math.cos(a)),new THREE.Vector3(R1*Math.sin(a),y1,R1*Math.cos(a))),2,.003,6),black);g.add(e)}
  // chrome tulip bowl
  const prof=[[0,318.2],[33.1,318.2],[42.7,343.3],[67,376.1],[82.5,403.4],[99.3,437],[113.1,484.2],[122.3,539.7],[123.3,576],[125.6,612.2]].map(([r,y])=>[r*s,y*s]);
- g.add(lathe(prof,chrome,128));
- const inner=lathe(prof.slice(4).map(([r,h])=>[r-.003,h]).reverse(),new THREE.MeshStandardMaterial({color:0xaeb1b6,metalness:1,roughness:.25,envMap:M.chrome.envMap,side:THREE.BackSide}),128);g.add(inner);
+ // bowl: chrome both sides, plus a full chrome inner wall down to the bottom so it reads solid from above (Tom)
+ const chromeDS=chrome.clone();chromeDS.side=THREE.DoubleSide;
+ g.add(lathe(prof,chromeDS,128));
+ const inner=lathe(prof.slice(1).map(([r,h])=>[Math.max(0,r-.003),h+.002]).reverse().concat([[0,prof[1][1]+.002]]),chromeDS,128);g.add(inner);
  // black rim band with the ELMS lettering
  const band=ctex(2048,128,(x,W,H)=>{x.fillStyle='#0b0c0e';x.fillRect(0,0,W,H);x.fillStyle='#e8e9eb';x.textAlign='center';
-  for(let i=0;i<4;i++){const cx=W*(i+.5)/4;lgDraw(x,'elms',cx,H/2,240,'keepOrange:#e8e9eb')}});
- const rb=new THREE.Mesh(new THREE.CylinderGeometry(125.5*s,125.6*s,46*s,128,1,true),[new THREE.MeshPhysicalMaterial({map:band,roughness:.25,clearcoat:.8,side:THREE.DoubleSide})]);rb.position.y=635*s;g.add(rb);
+  for(let i=0;i<=6;i++){const cx=W*i/6;lgDraw(x,'elms',cx,H/2,195,'keepOrange:#e8e9eb')}});
+ const rb=new THREE.Mesh(new THREE.CylinderGeometry(125.5*s,125.6*s,46*s,128,1,true),[new THREE.MeshPhysicalMaterial({map:band,roughness:.25,clearcoat:.8})]);rb.position.y=635*s;g.add(rb);
+ {const iw=new THREE.Mesh(new THREE.CylinderGeometry(125*s,125*s,58*s,128,1,true),chromeDS);iw.position.y=641*s;g.add(iw)} // plain chrome inside the band
  // flared chrome lip on top of the black ELMS band
- g.add(lathe([[125.4,658],[126.4,658.4],[130.7,662.3],[131.2,667],[126.6,670],[124.4,670],[124.4,658]].map(([r,y])=>[r*s,y*s]),chrome,128));
+ g.add(lathe([[125.4,658],[126.4,658.4],[130.7,662.3],[131.2,667],[126.6,670],[124.4,670],[124.4,658]].map(([r,y])=>[r*s,y*s]),chromeDS,128));
  // six flat chevron blades hugging the bowl: out from the stem, then bending back up toward the rim
  const bandPts=(path,w)=>{const L=[],R=[];for(let i=0;i<path.length;i++){const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)];const t=[b[0]-a[0],b[1]-a[1]],l=Math.hypot(...t),n=[-t[1]/l,t[0]/l];
   let f=1;if(i>0&&i<path.length-1){const t1=[path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]],l1=Math.hypot(...t1);f=1/Math.max(.4,(n[0]*-t1[1]+n[1]*t1[0])/l1)}
