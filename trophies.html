@@ -49,7 +49,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=2740a3d5" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=2740a3d5" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=2740a3d5) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=2740a3d5)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=3856ebab" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=3856ebab" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=3856ebab) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=3856ebab)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -370,14 +370,14 @@ function petitLM(year){
  // plinth: low octagon with a bevelled top edge
  oct(86,22,16,0,wood);octF(86,22,78,18,12,16,wood);
  // main block: chamfered vertical edges, bevelled top (slimmer so the plate fills the front)
- oct(72,12,133,28,wood);octF(72,12,60,9,18,161,wood);
+ oct(72,12,108,28,wood);octF(72,12,60,9,18,136,wood);const DROP=E(25),nBase=g.children.length;
  const date=year==='2026'?'October 3, 2026':'October 11, 2025';
  const pt=ctex(580,405,(x,W,H)=>{const sg=x.createLinearGradient(0,0,W,H);sg.addColorStop(0,'#bfc2c7');sg.addColorStop(.5,'#eef0f2');sg.addColorStop(1,'#a9acb2');x.fillStyle=sg;x.fillRect(0,0,W,H);x.fillStyle='#0c0c0d';x.fillRect(20,20,W-40,H-40);x.strokeStyle='#d6d8dc';x.lineWidth=3;x.strokeRect(34,34,W-68,H-68);
   x.fillStyle='#f2f2f2';x.textAlign='center';x.font='italic 900 30px Arial,sans-serif';x.fillText('MOTUL',W/2,72);
   x.strokeStyle='#dcdee2';x.lineWidth=4;x.beginPath();x.ellipse(W/2,128,150,42,0,0,7);x.stroke();x.fillStyle='#e8eaee';x.font='italic 900 34px Arial,sans-serif';x.fillText('Petit LE MANS',W/2,140);
   x.font='700 14px Arial,sans-serif';x.fillText(year==='2026'?'29TH ANNUAL  ·  SEPT. 30 - OCT. 3, 2026':'28TH ANNUAL  ·  OCT. 8 - 11, 2025',W/2,188);lgDraw(x,'imsa',W/2,209,84,'#f2f2f2');
   x.font='800 38px Arial,sans-serif';x.fillText(date,W/2,262);x.fillText('LMP2',W/2,308);x.fillText('SECOND PLACE DRIVER',W/2,354)});
- const pq=new THREE.Mesh(new THREE.PlaneGeometry(E(128),E(90)),new THREE.MeshStandardMaterial({map:pt,metalness:.6,roughness:.35}));pq.position.set(0,E(94),E(72)+.0008);g.add(pq);
+ const pq=new THREE.Mesh(new THREE.PlaneGeometry(E(116),E(81)),new THREE.MeshStandardMaterial({map:pt,metalness:.6,roughness:.35}));pq.position.set(0,E(78),E(72)+.0008);pq.userData.keep=1;g.add(pq);
  {const im=new Image();im.onload=()=>{const c=pt.image,x=c.getContext('2d');x.fillStyle='#0c0c0d';x.fillRect(36,36,c.width-72,186);const h=180,w=h*im.width/im.height;x.drawImage(im,(c.width-w)/2,38,w,h);pt.needsUpdate=true;window.__wake&&window.__wake(300)};im.src=year==='2026'?PLM_MONO26:PLM_MONO25}
  // glass ball and the small knob under the flag
  const glassM=new THREE.MeshPhysicalMaterial({color:0xf2fbff,metalness:0,roughness:.03,transmission:1,thickness:.06,ior:1.5,envMapIntensity:1.1});
@@ -409,13 +409,15 @@ function petitLM(year){
  const sideArt=(inner)=>svgTex(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 405" width="580" height="405"><defs><linearGradient id="sf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfc2c7"/><stop offset=".5" stop-color="#eef0f2"/><stop offset="1" stop-color="#a9acb2"/></linearGradient></defs><rect width="580" height="405" fill="url(#sf)"/><rect x="20" y="20" width="540" height="365" fill="#0c0c0d"/>${inner}</svg>`,580,405,'#fff');
  const imsaIn=lgSVG('imsa',100,175,380,'#e8eaee');
  const wtIn=`<g transform="translate(70 80) scale(1.49) translate(-362 -482)"><image href="${WT_MONO_G}" x="362" y="482" width="294" height="172" preserveAspectRatio="xMidYMid meet"/></g>`;
- [[-1,imsaIn],[1,wtIn]].forEach(([sx,inner])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(E(116),E(81)),new THREE.MeshStandardMaterial({map:sideArt(inner),metalness:.6,roughness:.35}));m.position.set(sx*(E(82)+.0008),E(78),0);m.rotation.y=sx*Math.PI/2;g.add(m)});
+ [[-1,imsaIn],[1,wtIn]].forEach(([sx,inner])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(E(116),E(81)),new THREE.MeshStandardMaterial({map:sideArt(inner),metalness:.6,roughness:.35}));m.position.set(sx*(E(72)+.0008),E(78),0);m.rotation.y=sx*Math.PI/2;m.userData.keep=1;g.add(m)});
  // frosted continents and grid etched into the glass globe
  const gt=ctex(1024,512,(x,W,H)=>{x.clearRect(0,0,W,H);x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;for(let i=0;i<12;i++){x.beginPath();x.moveTo(i*W/12,0);x.lineTo(i*W/12,H);x.stroke()}for(let j=1;j<6;j++){x.beginPath();x.moveTo(0,j*H/6);x.lineTo(W,j*H/6);x.stroke()}
   x.fillStyle='rgba(255,255,255,.55)';const C=[[[120,90],[250,70],[300,130],[260,200],[210,215],[180,260],[140,200],[100,150]],[[230,270],[290,280],[300,340],[270,420],[245,440],[235,360]],[[470,90],[560,70],[600,120],[540,140],[500,130]],[[480,170],[560,160],[590,230],[560,330],[520,360],[500,280],[470,220]],[[580,80],[780,60],[900,110],[860,190],[780,220],[700,200],[620,160]],[[800,320],[900,310],[920,370],[840,390]]];
   C.forEach(p=>{x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fill()})},true);
  const gl=new THREE.Mesh(new THREE.SphereGeometry(E(52)*1.004,48,32),new THREE.MeshStandardMaterial({map:gt,transparent:true,roughness:.6,depthWrite:false}));gl.position.set(0,E(185+46),0);g.add(gl);
- g.userData.h=(oy-25)*k;return g;
+ // block is 25 px lower than before: everything above it drops with it
+ g.children.slice(nBase).forEach(c=>{if(!c.userData.keep)c.position.y-=DROP});
+ g.userData.h=(oy-25)*k-DROP;return g;
 }
 
 function trackCanvas(W,H,pts,fillChk=true,red='#d8262c',lw=26){return ctex(W,H,(x)=>{x.clearRect(0,0,W,H);const path=()=>{x.beginPath();pts.forEach(([u,v],i)=>i?x.lineTo(u*W,v*H):x.moveTo(u*W,v*H));x.closePath()};
@@ -543,7 +545,7 @@ function roadAmerica(){
  // base (Tom's photos): wide sand-textured black disc, thin red ring, sand-textured drum, glossy black top disc
  const sandT=ctex(512,512,(x,W,H)=>{const d=x.createImageData(W,H);for(let i=0;i<d.data.length;i+=4){const v=90+Math.random()*90;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0)},false);sandT.wrapS=sandT.wrapT=THREE.RepeatWrapping;sandT.repeat.set(8,2);sandT.colorSpace=THREE.NoColorSpace;
  const sand=new THREE.MeshStandardMaterial({color:0x1b1c1f,roughness:.85,metalness:.1,bumpMap:sandT,bumpScale:1.6});
- const redC=new THREE.MeshPhysicalMaterial({color:0xff1626,metalness:.35,roughness:.04,clearcoat:1,clearcoatRoughness:.02,emissive:0x5a0008,envMap:M.chrome.envMap,envMapIntensity:2.2});
+ const redC=new THREE.MeshPhysicalMaterial({color:0xc4001c,metalness:.6,roughness:.03,clearcoat:1,clearcoatRoughness:.01,emissive:0x3a0006,envMap:M.chrome.envMap,envMapIntensity:2.6});
  const bh=.09;g.add(at(cyl(.126,.126,.018,sand,96),0,.009,0));g.add(at(cyl(.1,.1,.004,redC,96),0,.02,0));g.add(at(cyl(.098,.098,.056,sand,96),0,.05,0));g.add(at(cyl(.108,.108,.012,blackB,96),0,.084,0));
  const pq=alPlate(.098*1.3,.038,{map:svgTex(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 100" width="780" height="300"><defs><pattern id="ab" width="260" height="3" patternUnits="userSpaceOnUse"><rect width="260" height="3" fill="#d4d6da"/><rect y="1" width="260" height="1" fill="#e6e8eb"/></pattern></defs><rect width="260" height="100" fill="url(#ab)"/><g font-family="Arial Black,Arial,sans-serif" font-weight="900" text-anchor="middle" fill="#151515"><text x="130" y="32" font-size="19">LE MANS PROTOTYPE 2</text><text x="130" y="60" font-size="19">ROAD AMERICA</text><text x="130" y="86" font-size="17">AUGUST 2, 2026</text></g></svg>`,780,300),curve:.098,t:.0012,screws:[[.04,.5],[.96,.5]],sr:.0017});
  pq.position.set(0,.05,.098+.0006);g.add(pq);
@@ -558,7 +560,7 @@ function roadAmerica(){
  const ra=[[0.122,0.567],[0.314,0.610],[0.451,0.666],[0.588,0.727],[0.715,0.764],[0.729,0.751],[0.729,0.555],[0.715,0.543],[0.597,0.549],[0.583,0.537],[0.446,0.310],[0.432,0.304],[0.369,0.365],[0.314,0.383],[0.273,0.334],[0.264,0.273],[0.286,0.218],[0.323,0.187],[0.505,0.150],[0.542,0.163],[0.606,0.224],[0.697,0.322],[0.807,0.408],[0.907,0.451],[0.925,0.482],[0.907,0.567],[0.861,0.641],[0.848,0.709],[0.866,0.801],[0.871,0.886],[0.843,0.917],[0.131,0.917],[0.108,0.886],[0.090,0.653],[0.095,0.592]].map(([u,v])=>[u*1008,v*750]);
  const kt=.000476,cx=520,by=688,top=new THREE.Group();top.position.y=bh+.004+250*k2-.004;g.add(top);
  // track outline in mirror red chrome
- const inn=insetPoly(ra,24);
+ const inn=insetPoly(ra,28);
  {const V=([x,y])=>new THREE.Vector2((x-cx)*kt,(by-y)*kt),sh=new THREE.Shape(ra.map(V));sh.holes.push(new THREE.Path(inn.map(V)));
   const rg=new THREE.ExtrudeGeometry(sh,{depth:.016,bevelEnabled:false,curveSegments:4});rg.translate(0,0,-.008);top.add(new THREE.Mesh(rg,redC));}
  // waving chequered flag as on the real trophy: big squares (about 7 across), frosted / clear, bent by the wave
@@ -567,7 +569,7 @@ function roadAmerica(){
    o+=`<polygon points="${p.join(' ')}" fill="#d4d8dc" fill-opacity=".3"/>`}return o})();
  const chkArt=`<defs><pattern id="rc" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><rect width="64" height="64" fill="#ffffff" fill-opacity="0"/><rect width="32" height="32" fill="#c9ced4" fill-opacity=".2"/><rect x="32" y="32" width="32" height="32" fill="#c9ced4" fill-opacity=".2"/></pattern><linearGradient id="rf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".02"/><stop offset=".6" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
   ${waveChk}<rect x="0" y="0" width="1008" height="750" fill="url(#rf)"/>
-  <image href="${RA26_LOGO}" x="96" y="566" width="230" height="116" preserveAspectRatio="xMidYMid meet"/>
+  <image href="${RA26_LOGO}" x="140" y="490" width="172" height="100" preserveAspectRatio="xMidYMid meet"/>
   <g transform="translate(300 570) scale(.62) translate(-362 -482)">${WT_ART}</g>`;
  // chequered flag in the middle of the track: frosted white squares on clear acrylic
  const face=new THREE.MeshStandardMaterial({roughness:.35,metalness:.1,transparent:true,depthWrite:false});
@@ -598,8 +600,8 @@ function monacoCup(){
  const st=[[0,330],[166,330],[166,340],[156,346],[150,362],[132,378],[112,392],[96,402],[96,410],[100,414],[100,424],[84,430],[68,436],[64,444],[70,452],[62,460],[68,468],[60,476],[66,484],[58,492],[64,498],[82,504],[84,510]];
  g.add(lathe(L(st),ag,96));
  // shallow round bowl with a flared lip
- const out=[[84,510],[140,518],[185,534],[215,556],[234,584],[244,620],[246,660],[243,695],[240,715],[246,732],[258,741],[268,745]];
- const inn=[[262,746],[250,740],[238,728],[236,700],[238,660],[236,622],[226,590],[206,563],[176,544],[130,530],[60,524],[0,523]];
+ const out=[[84,510],[140,518],[185,534],[215,556],[234,584],[244,620],[247,660],[248,700],[247,724],[251,734],[259,741],[268,745]];
+ const inn=[[262,746],[252,741],[243,733],[240,720],[240,700],[239,660],[236,622],[226,590],[206,563],[176,544],[130,530],[60,524],[0,523]];
  g.add(lathe(L(out.concat(inn)),ag,160));
  {const tr=new THREE.Mesh(new THREE.TorusGeometry(P(266),P(3.2),10,160),ag);tr.rotation.x=Math.PI/2;tr.position.y=P(745);g.add(tr)}
  // engraved Automobile Club de Monaco logo (official mark) on the front of the bowl
