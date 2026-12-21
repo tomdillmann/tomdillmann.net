@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=d468c0e8" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=d468c0e8" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=d468c0e8) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=d468c0e8)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=fbf99aa5" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=fbf99aa5" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=fbf99aa5) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=fbf99aa5)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -708,14 +708,14 @@ function elmsSpa(){
 // GP2 Bahrain 2012 race 2 win: silver cup with tall scroll handles on a tapered burgundy block (from Tom's podium photo)
 function gp2Bahrain(){
  // GP2 Series Sakhir 2012 race 2 winner (Tom's six photos): mahogany frustum block on a plinth, ribbed silver foot, brushed tulip bowl with a polished band, tall scroll handles
- const g=new THREE.Group(),k=.00085,P=v=>v*k,L=a=>a.map(([r,y])=>[P(r),P(y)]);
+ const g=new THREE.Group(),k=.00085*482/975,P=v=>v*k,L=a=>a.map(([r,y])=>[P(r),P(y)]);
  const ag=new THREE.MeshStandardMaterial({color:0xdcdee2,metalness:1,roughness:.08,envMap:M.chrome.envMap,side:THREE.DoubleSide});
  const wood=new THREE.MeshPhysicalMaterial({color:0x4e1418,roughness:.3,clearcoat:.9});
  // square frustum helper (half widths at bottom and top)
  const sq=(h0,h1,y0,y1)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(P(h1)*Math.SQRT2,P(h0)*Math.SQRT2,P(y1-y0),4,1),wood);m.rotation.y=Math.PI/4;m.position.y=P((y0+y1)/2);g.add(m)};
  // (Tom's front photo) thick plinth with a cove up to a straight-sided block; the plate covers almost the whole block front
- sq(96,96,0,12);sq(96,90,12,16);sq(88,80,16,22);sq(80,75,22,25);sq(74,74,25,131);
- const pl=alPlate(P(144),P(102),{t:.0011,draw:(x,W,H)=>{const nv='#2e2a4a';x.strokeStyle=nv;
+ sq(226,226,0,24);sq(226,214,24,34);sq(208,196,34,48);sq(196,186,48,56);sq(182,182,56,290);sq(182,174,290,300);
+ const pl=alPlate(P(352),P(190),{t:.0011,draw:(x,W,H)=>{const nv='#2e2a4a';x.strokeStyle=nv;
   const kr=(m,c,lw)=>{x.lineWidth=lw;x.beginPath();x.moveTo(m+c,m);x.lineTo(W-m-c,m);x.lineTo(W-m-c,m+c*.5);x.lineTo(W-m-c*.5,m+c*.5);x.lineTo(W-m-c*.5,m+c);x.lineTo(W-m,m+c);
    x.lineTo(W-m,H-m-c);x.lineTo(W-m-c*.5,H-m-c);x.lineTo(W-m-c*.5,H-m-c*.5);x.lineTo(W-m-c,H-m-c*.5);x.lineTo(W-m-c,H-m);x.lineTo(m+c,H-m);x.lineTo(m+c,H-m-c*.5);x.lineTo(m+c*.5,H-m-c*.5);x.lineTo(m+c*.5,H-m-c);x.lineTo(m,H-m-c);
    x.lineTo(m,m+c);x.lineTo(m+c*.5,m+c);x.lineTo(m+c*.5,m+c*.5);x.lineTo(m+c,m+c*.5);x.closePath();x.stroke()};
@@ -723,29 +723,29 @@ function gp2Bahrain(){
   lgDraw(x,'gp2',W/2,H*.3,W*.33,'#3d79c0');x.textAlign='center';x.fillStyle=nv;
   const fit=(t,y,px,tw)=>{x.font=`900 ${px}px Arial,Helvetica,sans-serif`;const m=x.measureText(t).width;x.save();x.translate(W/2,y);x.scale(W*tw/m,1);x.fillText(t,0,0);x.restore()};
   fit('WINNING DRIVER',H*.64,H*.135,.74);x.fillStyle='#2b2738';fit('RACE 2 GP2 SERIES - SAKHIR, BAHRAIN',H*.765,H*.075,.7);fit('28TH OF APRIL 2012',H*.875,H*.062,.36)}});
- pl.position.set(0,P(78),P(74)+.0007);g.add(pl);
+ pl.position.set(0,P(170),P(182)+.0007);g.add(pl);
  // ribbed silver foot dome, neck with a knop
- g.add(lathe(L([[0,131],[53,131],[53,134],[51,136],[51,160],[48,163],[44,163],[42,168],[38,168],[36,173],[32,173],[30,178],[26,178],[22,184],[16,190],[11,196],[9,204],[15,210],[16,218],[10,224],[9,230],[12,235]]),ag,96));
+ g.add(lathe(L([[0,300],[128,300],[129,304],[129,362],[126,368],[120,370],[116.2,374.0],[108,378],[104.2,383.0],[96,388],[93.2,393.0],[86,398],[83.2,403.0],[76,408],[73.2,413.0],[66,418],[64.2,423.0],[58,428],[56.2,433.0],[50,438],[48.2,443.0],[42,448],[40.2,453.0],[34,458],[32.7,463.0],[27,468],[26.2,473.0],[21,478],[21.2,483.0],[17,488],[15,503],[16,518],[22,526],[30,529],[35,530],[36,540],[35,550],[38,553]]),ag,96));
  // tulip bowl: horizontally brushed / spun silver, polished band with a centre groove below the rim
- const out=[[12,235],[30,249],[50,272],[67,305],[80,343],[89,380],[93,412],[93,416],[94,418],[94,470],[96,474],[96,478]];
- const inn=[[93,478],[91,470],[91,418],[90,412],[86,380],[77,345],[64,308],[46,277],[0,262]];
+ const out=[[38,553],[45,568],[60,588],[81,618],[109,668],[132,718],[143,768],[149,818],[151.5,858],[151.5,863],[152,866],[152,915],[153,918],[153,964],[155,968]];
+ const inn=[[151,968],[149,960],[149,918],[148,866],[146,818],[140,768],[128,718],[105,668],[76,620],[50,592],[0,580]];
  const br=ctex(256,1024,(x,W,H)=>{x.fillStyle='#808080';x.fillRect(0,0,W,H);for(let i=0;i<2200;i++){const y=Math.random()*H,l=20+Math.random()*120,x0=Math.random()*W;x.fillStyle=`rgba(${Math.random()<.55?'20,20,20':'230,230,230'},${(.15+Math.random()*.4).toFixed(2)})`;x.fillRect(x0,y,l,1+Math.random()*1.6)}},false);
  br.wrapS=br.wrapT=THREE.RepeatWrapping;br.repeat.set(6,1);br.colorSpace=THREE.NoColorSpace;
  const bag=new THREE.MeshStandardMaterial({color:0xd6d8dc,metalness:1,roughness:.3,roughnessMap:br,bumpMap:br,bumpScale:1.4,envMap:M.chrome.envMap,side:THREE.DoubleSide});
- g.add(lathe(L(out.slice(0,7).concat([[93.2,416],[0,416]])),bag,128));
+ g.add(lathe(L(out.slice(0,10).concat([[152,866],[0,866]])),bag,128));
  // only one polished strip (between the two beads); the rest of the bowl, rim included, is brushed
- g.add(lathe(L([[93,416],[94,418],[94,444]]),ag,128));
- g.add(lathe(L([[94,444],[94,470],[96,474],[96,478]].concat(inn)),bag,128));
- g.add(lathe(L(inn.slice(4).reverse().concat([[90,416]])).map(([r,y])=>[r,y]),bag,128));
- for(const [r,y,t] of[[94.6,418,1.6],[94.6,444,1.2],[96.5,477,1.8]]){const tr=new THREE.Mesh(new THREE.TorusGeometry(P(r),P(t),10,128).rotateX(Math.PI/2),ag);tr.position.y=P(y);g.add(tr)}
+ g.add(lathe(L([[152,866],[153,868],[153,915]]),ag,128));
+ g.add(lathe(L([[153,915],[153,964],[155,968]].concat(inn)),bag,128));
+ 
+ for(const [r,y,t] of[[153.6,866,2.6],[153.8,917,2.2],[155.5,967,2.8]]){const tr=new THREE.Mesh(new THREE.TorusGeometry(P(r),P(t),10,128).rotateX(Math.PI/2),ag);tr.position.y=P(y);g.add(tr)}
  // tall cast scroll handles: low on the bowl, out and up past the rim, scroll curl at the top tied back to the band
  for(const s of[-1,1]){const V=([r,y])=>new THREE.Vector3(s*P(r),P(y),0);
-  const arm=[[80,322],[100,331],[123,354],[139,393],[146,433],[145,462],[138,476],[127,481],[117,474],[117,463],[126,460],[130,467]].map(V);
-  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arm),110,P(4.6),10),ag));
-  const tie=[[122,471],[110,466],[100,460],[95,455]].map(V);g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tie),24,P(3.6),8),ag));
-  const sc=[[102,448],[110,452],[113,444],[107,440],[104,445]].map(V);g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sc),24,P(2.6),8),ag));
-  const lo=new THREE.Mesh(new THREE.SphereGeometry(P(6),12,10),ag);lo.position.copy(V([80,322]));g.add(lo)}
- g.userData.h=P(482);return g;
+  const arm=[[143,722],[150,738],[174,766],[205,812],[228,860],[237,902],[232,934],[216,955],[196,962],[181,956],[176,942],[183,930],[176,918],[166,910],[158,902]].map(V);
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arm),110,P(6.5),10),ag));
+  const tie=[[160,904],[155,898],[154,890]].map(V);g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tie),24,P(5),8),ag));
+  const sc=[[198,958],[205,964],[202,972],[194,970],[193,962]].map(V);g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sc),24,P(4),8),ag));
+  const lo=new THREE.Mesh(new THREE.SphereGeometry(P(8),12,10),ag);lo.position.copy(V([143,722]));g.add(lo)}
+ g.userData.h=P(975);return g;
 }
 
 // WEC 6 Hours of Shanghai LMP2 winner: silver bowl with small scroll handles, ornate stem, plain drum, black stepped base (from Tom's podium photo, px coords)
