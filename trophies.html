@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=6fcb5773" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=6fcb5773" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=6fcb5773) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=6fcb5773)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=8c3bf733" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=8c3bf733" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=8c3bf733) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=8c3bf733)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -1342,7 +1342,9 @@ function elmsCup(){
   let f=1;if(i>0&&i<path.length-1){const t1=[path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]],l1=Math.hypot(...t1);f=1/Math.max(.4,(n[0]*-t1[1]+n[1]*t1[0])/l1)}
   L.push([path[i][0]+n[0]*w/2*f,path[i][1]+n[1]*w/2*f]);R.push([path[i][0]-n[0]*w/2*f,path[i][1]-n[1]*w/2*f])}return L.concat(R.reverse())};
  const chev=bandPts([[.03,.3],[.158,.49],[.152,.672]],.036);
- const cs=new THREE.Shape(chev.map(([r,y])=>new THREE.Vector2(r,y)));
+ // blade outline: Tom's trace of the side-on blade (true profile), one blade centred on each of the six faces
+ const BL=[[298.7,607.3],[388.7,551.9],[396.7,438],[100.7,207.4],[80,240],[64.7,277.1],[292.7,447.3],[296.7,610.3]];
+ const cs=new THREE.Shape(BL.map(([r,y])=>new THREE.Vector2(r/1.9506*s,y*s)));
  const cg=new THREE.ExtrudeGeometry(cs,{depth:.004,bevelEnabled:true,bevelThickness:.0008,bevelSize:.0008,bevelSegments:1});cg.translate(0,0,-.002);
  for(let i=0;i<6;i++){const az=i*Math.PI/3;const m=new THREE.Mesh(cg,brushed);m.rotation.y=az-Math.PI/2;g.add(m)}
  g.userData.h=670*s;return g;
