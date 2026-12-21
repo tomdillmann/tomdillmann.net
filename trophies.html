@@ -49,7 +49,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=b9e67c11" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=b9e67c11" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=b9e67c11) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=b9e67c11)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=2b4b50cc" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=2b4b50cc" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=2b4b50cc) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=2b4b50cc)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -997,12 +997,11 @@ function daytona(){
   x.font='400 62px Futura,"Century Gothic","Trebuchet MS",Arial,sans-serif';x.fillText('LMP2',W/2,200);x.font='300 54px Futura,"Century Gothic","Trebuchet MS",Arial,sans-serif';x.fillText('IMSA WeatherTech',W/2,290);x.fillText('SportsCar Championship',W/2,370);x.fillText('January 24-25, 2026',W/2,450)});
  const dg=new THREE.Mesh(new THREE.CylinderGeometry(E(217.3),E(217.3),E(200),64,1,true,-.95,1.9),dr);dg.position.y=E(oy-1110);g.add(dg);
  // handles (Tom's front photo): round silver loop springing from a small scroll under the rim, arching out past the rim, then sweeping down and in to a curled tail on the lower bowl
- const hp=[[220.0,465.1],[245.4,463.3],[267.2,452.4],[285.4,432.4],[298.2,405.1],[307.2,377.8],[318.2,361.5],[336.3,354.2],[358.1,361.5],[376.3,385.1],[389.1,425.1],[390.9,466.9],[380.0,512.4],[358.1,554.2],[325.4,599.6],[285.4,643.3],[254.5,676.0],[236.3,697.8],[227.2,714.2],[220.0,723.2]];
- // both ends of the handle meet the bowl wall (Tom): snap them onto the lathe radius
- hp[0][0]=rB(hp[0][1])-4;hp[hp.length-1][0]=rB(hp[hp.length-1][1])-4;
+ const hp=[[220.0,741.4],[236.3,721.4],[258.2,694.2],[283.6,657.8],[312.7,603.3],[341.8,539.6],[363.6,476.0],[374.5,425.1],[370.9,385.1],[356.3,363.3],[334.5,356.0],[309.1,363.3],[287.2,381.5],[265.4,396.0],[247.2,401.5]];
 [1,-1].forEach(s=>{const V=([r,y])=>new THREE.Vector3(s*E(r),E(oy-y),0),c=new THREE.CatmullRomCurve3(hp.map(V));
-  const st=new THREE.Mesh(new THREE.TubeGeometry(c,200,E(5.2),12,false),sil);st.scale.z=1.4;g.add(st);
-  const tl=new THREE.CatmullRomCurve3([[229.1,717.8],[238.2,730.5],[240.0,741.4],[232.7,745.1]].map(V));g.add(new THREE.Mesh(new THREE.TubeGeometry(tl,24,E(4.2),8,false),sil));
+  const st=new THREE.Mesh(new THREE.TubeGeometry(c,140,E(8.5),12,false),sil);st.scale.z=1.6;g.add(st);
+  const sc=new THREE.CatmullRomCurve3([[247,401],[236,392],[232,382],[240,375],[248,382]].map(V));g.add(new THREE.Mesh(new THREE.TubeGeometry(sc,30,E(5),8,false),sil));
+  const tl=new THREE.CatmullRomCurve3([[220,741],[210,748],[214,756],[222,752]].map(([r,y])=>V([r,y])));g.add(new THREE.Mesh(new THREE.TubeGeometry(tl,24,E(5.5),8,false),sil));
   });
  g.userData.h=E(oy-76.0);return g;
 }
