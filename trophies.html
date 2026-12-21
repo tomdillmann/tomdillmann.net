@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=0ec98327" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=0ec98327" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=0ec98327) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=0ec98327)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=fd17ec12" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=fd17ec12" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=fd17ec12) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=fd17ec12)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -318,10 +318,10 @@ function elmsVC(year){
   const txt=(x,W,H,f)=>{x.textAlign='center';x.font=`600 ${H*.14}px Arial,Helvetica,sans-serif`;lines.forEach((l,i)=>f(l,W/2,H*(.33+i*.255)))};
   const bump=ctex(1024,Math.round(1024*ph/pw),(x,W,H)=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.filter='blur(1.2px)';x.fillStyle='#000';txt(x,W,H,(l,a,b)=>x.fillText(l,a,b))},false);bump.colorSpace=THREE.NoColorSpace;
   const pmap=ctex(1024,Math.round(1024*ph/pw),(x,W,H)=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);txt(x,W,H,(l,a,b)=>{x.fillStyle='rgba(112,116,124,.85)';x.fillText(l,a,b)})});
-  const pl=alPlate(pw,ph,{curve:rc(P(113))+.0012,t:.0012,bump,map:pmap});
-  pl.position.set(0,P(113),rc(P(113))+.0012+.0006);
+  const PT=.0034,PC=rc(P(113))+PT/2+.0004;const pl=alPlate(pw,ph,{curve:PC,t:PT,bump,map:pmap});
+  pl.position.set(0,P(113),PC);
   // same polished metal as the collar, caption stamped in
-  pl.traverse(o=>{if(o.isMesh&&Array.isArray(o.material)){const fm=outerC();fm.map=pmap;fm.bumpMap=bump;fm.bumpScale=.2;const sm=outerC();o.material=o.material.map((m,q)=>m.visible===false?m:(q===4?fm:sm))}});pl.rotation.x=-.22;g.add(pl)}
+  pl.traverse(o=>{if(o.isMesh&&Array.isArray(o.material)){const fm=outerC();fm.map=pmap;fm.bumpMap=bump;fm.bumpScale=.2;const sm=outerC();sm.color=new THREE.Color(0x8f9298);sm.roughness=.42;sm.envMapIntensity=.55;o.material=o.material.map((m,q)=>m.visible===false?m:(q===4?fm:sm))}});pl.rotation.x=-.22;g.add(pl)}
  // body: flared lathe, evenly sampled in height so the slot alpha map lines up
  const H0=232,H1=1180;
  const key=[[138,H0],[128,330],[121,450],[118,600],[121,720],[132,840],[150,950],[180,1060],[230,1180]];
