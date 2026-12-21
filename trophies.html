@@ -31,7 +31,7 @@ nav button b{color:var(--y);font-weight:700;margin-left:6px}nav button.on b{colo
 #cy::before,#ct::before,#cp::before{content:attr(data-t)}#card a,#card [x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;pointer-events:none}
 #card img{display:block;width:calc(100% + 44px);max-width:none;margin:-20px -22px 14px -22px;border-radius:6px 6px 0 0;aspect-ratio:3/2;object-fit:cover;background:#111}
 #card img[hidden]{display:none}
-@media(max-width:700px){#card img{aspect-ratio:16/9;max-height:26vh;width:calc(100% + 24px);margin:-8px -12px 8px -12px}}
+@media(max-width:700px){#card img{aspect-ratio:16/9;max-height:20vh;width:calc(100% + 24px);margin:-8px -12px 8px -12px}}
 #card h2{margin:0 0 2px;font:700 30px/1.05 "Barlow Condensed",sans-serif}
 #card .yr{font:800 46px/1 "Barlow Condensed",sans-serif;color:var(--y)}
 #card p{margin:8px 0 0;color:#cfcfca;font:600 20px/1.2 Barlow,sans-serif}
@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=22cd96f1" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=22cd96f1" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=22cd96f1) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=22cd96f1)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=6436ea19" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=6436ea19" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=6436ea19) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=6436ea19)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -1591,17 +1591,19 @@ function show(i){
  const port=innerWidth<innerHeight,T=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));let dist=Math.max(1.35,d.h*2.7);
  $('cy').dataset.t=d.year;$('ct').dataset.t=d.name;$('cp').dataset.t=d.pc||'';$('cp').hidden=!d.pc;$('card').classList.add('show');
  // on phones: frame the trophy in the free space between whatever covers the top (site menu, subtitle) and the caption
- const tg=d.c.clone();if(port){const cv=renderer.domElement,H=innerHeight;
+ const tg=d.c.clone();if(port){const cv=renderer.domElement,H=(window.visualViewport&&visualViewport.height)||innerHeight;
   // lowest bottom edge of any fixed/sticky overlay that starts in the top third (site menu, subtitle, Full view bar)
   let top=0;for(const e of document.querySelectorAll('body *')){if(e===wrap||e===cv||e.closest('#card,#nav,#load,#tip'))continue;const p=getComputedStyle(e);if(!/fixed|sticky/.test(p.position)||p.display==='none'||p.visibility==='hidden'||+p.opacity===0)continue;const r=e.getBoundingClientRect();if(r.height>0&&r.top<H/3&&r.height<H*.5&&r.bottom<H*.5)top=Math.max(top,r.bottom)}
   if(window.matchMedia('(pointer:coarse)').matches)$('tip').style.opacity=0;
-  const bot=Math.max(top+H*.3,$('card').getBoundingClientRect().top-8),band=(bot-top)/H,c=(top+bot)/2/H;
+  const ctop=$('card').getBoundingClientRect().top;show._b=ctop;const bot=Math.max(top+H*.22,ctop-8),band=(bot-top)/H,c=(top+bot)/2/H;
   const box=new THREE.Box3().setFromObject(d.g),sz=box.getSize(new THREE.Vector3()),cy=(box.min.y+box.max.y)/2;
   dist=Math.max(.55,sz.y/(.92*band)/(2*T),sz.x/.9/(2*T*camera.aspect));tg.y=cy-(.5-c)*2*dist*T}
  fly(tg.clone().add(new THREE.Vector3(d.c.x*.25,.12,dist)),tg);
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
  controls.minDistance=.5;
+ if(port){const im=$('cimg');im.onload=()=>reframe(i);clearTimeout(show._t);show._t=setTimeout(()=>reframe(i),700)}
 }
+function reframe(i){if(focus!==i)return;const t=$('card').getBoundingClientRect().top;if(Math.abs(t-show._b)>4)show(i)}
 function home(){focus=-1;fly(HOME.pos.clone(),HOME.tgt.clone());$('card').classList.remove('show');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));controls.minDistance=1.1}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 $('reset').onclick=home;$('back').onclick=home;
