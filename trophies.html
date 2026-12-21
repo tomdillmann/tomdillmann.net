@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=d15b26f6" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=d15b26f6" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=d15b26f6) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=d15b26f6)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=a3c0de4b" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=a3c0de4b" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=a3c0de4b) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=a3c0de4b)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -398,7 +398,7 @@ function petitLM(year){
  const flagGlass=new THREE.MeshPhysicalMaterial({color:0xeef8ff,roughness:.05,transmission:1,thickness:.012,ior:1.5,side:THREE.DoubleSide,transparent:true,opacity:.9});
  g.add(new THREE.Mesh(fg,flagGlass));
  // frosted chequers + lettering, drawn in photo coordinates
- let cells='';const C=3,R=8;for(let r=0;r<R;r++)for(let c=0;c<C;c++)if((r+c)%2===0){const q=[[c/C,r/R],[(c+1)/C,r/R],[(c+1)/C,(r+1)/R],[c/C,(r+1)/R]].map(([u,v])=>P(u,v).join(','));cells+=`<polygon points="${q.join(' ')}"/>`}
+ let cells='';const C=3,R=5;for(let r=0;r<R;r++)for(let c=0;c<C;c++)if((r+c)%2===0){const q=[[c/C,r/R],[(c+1)/C,r/R],[(c+1)/C,(r+1)/R],[c/C,(r+1)/R]].map(([u,v])=>P(u,v).join(','));cells+=`<polygon points="${q.join(' ')}"/>`}
  const frost=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${y0} ${wB} ${hB}" width="${wB*2}" height="${hB*2}"><g fill="#e8eef2" fill-opacity=".3">${cells}</g>
   <g transform="rotate(-4 315 400)">${lgSVG('mra',260,372,108,'rgba(255,255,255,.62)')}</g></svg>`;
  const fm=new THREE.MeshStandardMaterial({map:svgTex(frost,wB*2,hB*2),transparent:true,depthWrite:false,roughness:.6,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2});
@@ -694,13 +694,14 @@ function elmsSpa(){
  const BL=[[0.02576,0.50686],[0.13224,0.6],[0.14021,0.59729],[0.02235,0.18736],[0.02007,0.17437],[0.01779,0.16354],[0.02861,0.0],[0.01836,0.00596],[0.0,0.137],[0.0,0.27184],[0.02576,0.49874]],GD=[[0.02633,0.00704],[0.01552,0.16462],[0.00014,0.21498],[0.0,0.13592],[0.01836,0.01245]],RD=[[0.02633,0.00704],[0.02098,0.085],[0.00757,0.085],[0.01836,0.01245]];
  // the official ELMS letters (only ELMS) cut right through each blade, as large as the blade face allows
  const HL=[[[0.06576,0.53447],[0.06363,0.53329],[0.06178,0.53058],[0.05317,0.50038],[0.06148,0.48796],[0.06999,0.51783],[0.07042,0.51807],[0.0773,0.51073],[0.07124,0.48948],[0.07793,0.47896],[0.07955,0.47707],[0.07931,0.47749],[0.07974,0.47773],[0.07978,0.47915],[0.09123,0.51932],[0.09166,0.51955],[0.0918,0.52131],[0.09232,0.52188],[0.09166,0.52207],[0.08549,0.52059],[0.08483,0.52078],[0.07349,0.53263],[0.07136,0.53395],[0.06837,0.53481]],[[0.09731,0.50789],[0.09754,0.50747],[0.08307,0.45668],[0.08264,0.45644],[0.06077,0.47919],[0.05603,0.48269],[0.05228,0.4834],[0.04991,0.48264],[0.04783,0.48036],[0.04726,0.47837],[0.04683,0.47814],[0.03671,0.44262],[0.03685,0.43935],[0.03761,0.43698],[0.0396,0.4339],[0.06271,0.41044],[0.06024,0.40935],[0.04545,0.40531],[0.0522,0.37862],[0.05168,0.37805],[0.02583,0.40444],[0.01532,0.3676],[0.0148,0.362],[0.01509,0.35797],[0.0168,0.35138],[0.01861,0.34764],[0.02174,0.34352],[0.04375,0.32001],[0.04389,0.31926],[0.03528,0.28905],[0.03514,0.2873],[0.036,0.28274],[0.03861,0.27805],[0.04245,0.27265],[0.05438,0.31447],[0.05442,0.32092],[0.05323,0.32557],[0.05071,0.33059],[0.03226,0.35021],[0.0288,0.35443],[0.02652,0.35902],[0.0259,0.36315],[0.03082,0.38041],[0.03158,0.38055],[0.06351,0.34776],[0.06393,0.348],[0.06724,0.35962],[0.06724,0.36213],[0.05897,0.39356],[0.05916,0.39422],[0.06002,0.3947],[0.07556,0.39888],[0.07822,0.40064],[0.07954,0.40277],[0.08304,0.41505],[0.08281,0.41548],[0.08333,0.41605],[0.0765,0.41476],[0.07584,0.41495],[0.04861,0.44281],[0.05532,0.46638],[0.05575,0.46662],[0.08654,0.43487],[0.08834,0.43364],[0.10528,0.49306],[0.10523,0.49666],[0.10433,0.49979],[0.10186,0.50372],[0.09797,0.5077]]];
- const blade=(az,red)=>{const piv=new THREE.Group();piv.position.y=y0;piv.rotation.y=az;g.add(piv);
-  const sh=tri(BL);HL.forEach(h=>sh.holes.push(new THREE.Path(h.map(([a,b])=>new THREE.Vector2(a,b)))));
+ const blade=(az,red,cut)=>{const piv=new THREE.Group();piv.position.y=y0;piv.rotation.y=az;g.add(piv);
+  const sh=tri(BL);if(cut)HL.forEach(h=>sh.holes.push(new THREE.Path(h.map(([a,b])=>new THREE.Vector2(a,b)))));
   piv.add(ext(sh,.007,navy));
   piv.add(ext(tri(GD),.0105,gold));
   if(red)piv.add(ext(tri(RD),.0115,new THREE.MeshPhysicalMaterial({color:0xc8202a,roughness:.25,clearcoat:1})))};
  // five identical blades, exactly 72 degrees apart, one pointing straight at the viewer
- for(let i=0;i<5;i++)blade(-Math.PI/2+i*Math.PI*2/5,i===1);
+ // ELMS only on the first petal on the left (i=4); the others get triangle cuts once traced
+ for(let i=0;i<5;i++)blade(-Math.PI/2+i*Math.PI*2/5,i===1,i===4);
  g.userData.h=y0+.6;return g;
 }
 
