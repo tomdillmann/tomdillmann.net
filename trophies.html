@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=4bcab5db" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=4bcab5db" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=4bcab5db) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=4bcab5db)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=5fbe9928" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=5fbe9928" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=5fbe9928) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=5fbe9928)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -980,7 +980,7 @@ function daytona(){
  const blk=new THREE.MeshPhysicalMaterial({color:0x0c0c0d,roughness:.4,clearcoat:.8,clearcoatRoughness:.25});
  const sil=M.chrome.clone();sil.roughness=.06;sil.side=THREE.DoubleSide;
  // black plinth in two rounded steps
- g.add(lathe(L([[0,642.4],[149.6,642.4],[152.2,639.3],[152.2,632.2],[148.7,629.6],[141.7,628.7],[139.9,625.2],[139.9,620.8],[132,619],[0,619]]),blk,128));
+ g.add(lathe(L([[0,642.4],[142.2,642.4],[144.6,639.3],[144.6,632.2],[143.2,629.6],[141.2,628.7],[139.9,625.2],[139.9,620.8],[132,619],[0,619]]),blk,128));
  // silver drum
  g.add(lathe(L([[0,619.9],[105.4,619.9],[105.4,514.3],[0,514.3]]),blk,96));g.add(lathe(L([[0,619.9],[105.6,619.9],[106.32,619.5],[106.32,514.7],[105.6,514.3],[0,514.3]]),sil,128));
  // black ring between drum and foot
