@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=ad3ded04" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=ad3ded04" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=ad3ded04) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=ad3ded04)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=6fcb5773" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=6fcb5773" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=6fcb5773) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=6fcb5773)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -1245,7 +1245,13 @@ function imsaChamp(){
  for(const [r,y] of[[266,1548],[267,1166],[258,779],[258.5,432]]){const t=new THREE.Mesh(new THREE.TorusGeometry(R(r),.0025,8,128),M.chrome);t.rotation.x=Math.PI/2;t.position.y=Y(y)+y0;g.add(t)}
  const band=(txt,r,y1,y2,bg,ink,fs,rep=2)=>{const t=ctex(2048,128,(x,W,H)=>{if(bg){x.fillStyle=bg;x.fillRect(0,0,W,H)}else x.clearRect(0,0,W,H);x.fillStyle=ink;x.textAlign='center';x.textBaseline='middle';x.font=F(700,fs,'Georgia');if(rep===1){let fz=fs;x.font=F(700,fz,'"Times New Roman",Times,Georgia,serif');const w=x.measureText(txt).width;x.setTransform(W*.985/w,0,0,1,0,0);x.fillText(txt,w/2,H/2+4);x.setTransform(1,0,0,1,0,0)}else for(let i=0;i<rep;i++)x.fillText(txt,W*(i+.5)/rep,H/2+4)});
   const m=new THREE.Mesh(new THREE.CylinderGeometry(R(r)+.0015,R(r)+.0015,Y(y2)-Y(y1),128,1,true),new THREE.MeshStandardMaterial({map:t,transparent:!bg,metalness:.75,roughness:.3,polygonOffset:true,polygonOffsetFactor:-2}));m.position.y=(Y(y1)+Y(y2))/2+y0;m.rotation.y=Math.PI;g.add(m)};
- band('INTERNATIONAL MOTOR SPORTS ASSOCIATION   ',263,1640,1560,'#d3d5da','#121214',70,1);
+ // INTERNATIONAL MOTOR SPORTS ASSOCIATION once round the band: canvas has the band's true aspect, caps fill ~62% of its height, letters spaced out (not stretched) to close the ring
+ {const r=263,y1=1640,y2=1560,hh=Y(y2)-Y(y1),W=4096,H=Math.round(W*(hh/s)/(2*Math.PI*r));
+  const t=ctex(W,H,(x)=>{x.fillStyle='#d3d5da';x.fillRect(0,0,W,H);x.fillStyle='#121214';x.textBaseline='alphabetic';const ser='"Times New Roman",Times,Georgia,serif';
+   x.font=`700 100px ${ser}`;const cap=x.measureText('H').actualBoundingBoxAscent;const fs=Math.round(100*H*.5/cap);x.font=`700 ${fs}px ${ser}`;
+   const T='INTERNATIONAL MOTOR SPORTS ASSOCIATION',ws=[...T].map(c=>x.measureText(c).width),tot=ws.reduce((p,q)=>p+q,0),gap=(W*.97-tot)/(T.length);
+   let px=W*.015;const base=H/2+fs*.66*.62/.62*.5;for(let i=0;i<T.length;i++){x.fillText(T[i],px,H*.44+cap*fs/100/2);px+=ws[i]+gap}});
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(R(r)+.0015,R(r)+.0015,hh,128,1,true),new THREE.MeshStandardMaterial({map:t,metalness:.75,roughness:.3,polygonOffset:true,polygonOffsetFactor:-2}));m.position.y=(Y(y1)+Y(y2))/2+y0;m.rotation.y=Math.PI;g.add(m)}
  // BISHOP ◆ FRANCE: raised satin serif letters standing proud of a brushed recessed band (Tom's photos), once round the neck
  {const by1=Y(1000)+y0,by2=Y(915)+y0,bh2=by2-by1,br=R(185);
   const bm=new THREE.MeshStandardMaterial({map:ctex(2048,128,(x,W,H)=>alBrush(x,W,H,'#85888d')),metalness:.85,roughness:.45,envMap:M.chrome.envMap,envMapIntensity:.5});
@@ -1279,7 +1285,7 @@ function imsaChamp(){
    line('2024',H*.3,H*.2);line('LE MANS PROTOTYPE 2',H*.58,H*.19,.52);line('DRIVER CHAMPION',H*.85,H*.19,.47)})});
   // conform the plate to the flared body: every vertex wraps onto the lathe profile at its own height (Tom: label follows the base shape)
   const P0=prof.map(([r,y])=>[r/s,1880-(y-y0)/s]);const rAt=yy=>{for(let i=1;i<P0.length;i++){const[a,b]=[P0[i-1],P0[i]];if((yy-a[1])*(yy-b[1])<=0&&a[1]!==b[1]){const t=(yy-a[1])/(b[1]-a[1]);return a[0]+(b[0]-a[0])*t}}return P0[0][0]};
-  const yc=Y(1742)+y0;pl.updateMatrixWorld(true);
+  const yc=Y(1775.9)+y0; // centred on the flared lower part of the body (Tom)pl.updateMatrixWorld(true);
   pl.traverse(o=>{if(!o.isMesh)return;const q=o.geometry.parameters;const gg=(o.geometry.type==='BoxGeometry'&&q.width>.1)?new THREE.BoxGeometry(q.width,q.height,q.depth,96,32,1):o.geometry.clone();gg.applyMatrix4(o.matrixWorld);const p=gg.attributes.position;
    for(let i=0;i<p.count;i++){const x=p.getX(i),yy=yc+p.getY(i),z=p.getZ(i),src=1880-(yy-y0)/s,r=R(rAt(src))+.0006+.0006+z,ph=x/r;p.setXYZ(i,Math.sin(ph)*r,yy,Math.cos(ph)*r)}
    gg.computeVertexNormals();o.geometry=gg;o.matrixAutoUpdate=false;o.matrix.identity();o.matrixWorld.identity()});
