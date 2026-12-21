@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=b6ab9dd6" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=b6ab9dd6" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=b6ab9dd6) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=b6ab9dd6)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=ad3ded04" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=ad3ded04" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=ad3ded04) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=ad3ded04)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -1304,10 +1304,11 @@ function elmsCup(){
  const chrome=new THREE.MeshStandardMaterial({color:0xd9dbdf,metalness:1,roughness:.05,envMap:M.chrome.envMap});
  const brushed=new THREE.MeshStandardMaterial({color:0xc4c7cc,metalness:1,roughness:.3,envMap:M.chrome.envMap,side:THREE.DoubleSide});
  // hex slab
- const hb=new THREE.CylinderGeometry(124*s/Math.cos(Math.PI/6),124*s/Math.cos(Math.PI/6),50*s,6);hb.rotateY(Math.PI/6);
- g.add(at(new THREE.Mesh(hb,black),0,25*s,0));
+ // all body outlines from Tom's own trace on his podium photo (blades unchanged)
+ const hb=new THREE.CylinderGeometry(124*s/Math.cos(Math.PI/6),124*s/Math.cos(Math.PI/6),35.3*s,6);hb.rotateY(Math.PI/6);
+ g.add(at(new THREE.Mesh(hb,black),0,17.65*s,0));
  // faceted frustum: front black with lettering, alternating chrome faces
- const y0=50*s,y1=320*s,a0=104*s,a1=40*s;
+ const y0=35.3*s,y1=318.2*s,a0=99.3*s,a1=28.6*s;
  const txt=ctex(512,640,(x,W,H)=>{x.fillStyle='#0c0d0f';x.fillRect(0,0,W,H);x.fillStyle='#f2f2f2';x.textAlign='center';x.font='700 46px Arial,Helvetica,sans-serif';
   x.fillText('2024',W/2,300);x.fillText('LMP2',W/2,380);x.fillText('WINNING TEAM',W/2,430);x.font='800 48px Arial,Helvetica,sans-serif';x.fillText('LE CASTELLET',W/2,560)});
  const front=new THREE.MeshPhysicalMaterial({map:txt,roughness:.18,clearcoat:1});
@@ -1321,14 +1322,15 @@ function elmsCup(){
  for(let i=0;i<6;i++){const a=i*Math.PI/3+Math.PI/6,R0=a0/Math.cos(Math.PI/6),R1=a1/Math.cos(Math.PI/6);
   const e=new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(R0*Math.sin(a),y0,R0*Math.cos(a)),new THREE.Vector3(R1*Math.sin(a),y1,R1*Math.cos(a))),2,.003,6),black);g.add(e)}
  // chrome tulip bowl
- const prof=[[0,y1],[36,0],[44,14],[58,40],[76,80],[94,130],[108,180],[118,230],[124,270],[128,300]].map(([r,h],i)=>i?[r*s,y1+h*s]:[0,y1]);
+ const prof=[[0,318.2],[33.1,318.2],[42.7,343.3],[67,376.1],[82.5,403.4],[99.3,437],[113.1,484.2],[122.3,539.7],[123.3,576],[125.6,612.2]].map(([r,y])=>[r*s,y*s]);
  g.add(lathe(prof,chrome,128));
  const inner=lathe(prof.slice(4).map(([r,h])=>[r-.003,h]).reverse(),new THREE.MeshStandardMaterial({color:0xaeb1b6,metalness:1,roughness:.25,envMap:M.chrome.envMap,side:THREE.BackSide}),128);g.add(inner);
  // black rim band with the ELMS lettering
  const band=ctex(2048,128,(x,W,H)=>{x.fillStyle='#0b0c0e';x.fillRect(0,0,W,H);x.fillStyle='#e8e9eb';x.textAlign='center';
   for(let i=0;i<4;i++){const cx=W*(i+.5)/4;lgDraw(x,'elms',cx,H/2,290,'#e8e9eb')}});
- const rb=new THREE.Mesh(new THREE.CylinderGeometry(129*s,128*s,48*s,128,1,true),[new THREE.MeshPhysicalMaterial({map:band,roughness:.25,clearcoat:.8,side:THREE.DoubleSide})]);rb.position.y=y1+(300+24)*s;g.add(rb);
- g.add(at(new THREE.Mesh(new THREE.TorusGeometry(129*s,.0022,8,128).rotateX(Math.PI/2),black),0,y1+348*s,0));
+ const rb=new THREE.Mesh(new THREE.CylinderGeometry(125.5*s,125.6*s,46*s,128,1,true),[new THREE.MeshPhysicalMaterial({map:band,roughness:.25,clearcoat:.8,side:THREE.DoubleSide})]);rb.position.y=635*s;g.add(rb);
+ // flared black lip on top of the band
+ g.add(lathe([[125.4,658],[126.4,658.4],[130.7,662.3],[131.2,667],[126.6,670],[124.4,670],[124.4,658]].map(([r,y])=>[r*s,y*s]),black,128));
  // six flat chevron blades hugging the bowl: out from the stem, then bending back up toward the rim
  const bandPts=(path,w)=>{const L=[],R=[];for(let i=0;i<path.length;i++){const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)];const t=[b[0]-a[0],b[1]-a[1]],l=Math.hypot(...t),n=[-t[1]/l,t[0]/l];
   let f=1;if(i>0&&i<path.length-1){const t1=[path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]],l1=Math.hypot(...t1);f=1/Math.max(.4,(n[0]*-t1[1]+n[1]*t1[0])/l1)}
@@ -1337,7 +1339,7 @@ function elmsCup(){
  const cs=new THREE.Shape(chev.map(([r,y])=>new THREE.Vector2(r,y)));
  const cg=new THREE.ExtrudeGeometry(cs,{depth:.004,bevelEnabled:true,bevelThickness:.0008,bevelSize:.0008,bevelSegments:1});cg.translate(0,0,-.002);
  for(let i=0;i<6;i++){const az=i*Math.PI/3;const m=new THREE.Mesh(cg,brushed);m.rotation.y=az-Math.PI/2;g.add(m)}
- g.userData.h=y1+350*s;return g;
+ g.userData.h=670*s;return g;
 }
 
 // engraved/printed name plate drawn on canvas: rows of [text, font, sizeFrac]
