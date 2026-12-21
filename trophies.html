@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=320d55c6" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=320d55c6" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=320d55c6) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=320d55c6)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=9961997c" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=9961997c" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=9961997c) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=9961997c)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -786,15 +786,15 @@ function porscheCup(){
  const ag=new THREE.MeshStandardMaterial({color:0xe2e4e8,metalness:1,roughness:.07,envMap:M.chrome.envMap,side:THREE.DoubleSide});
  const wood=new THREE.MeshPhysicalMaterial({color:0x3e1014,roughness:.3,clearcoat:.8});
  const sq=(r0,r1,y0,y1)=>{const me=new THREE.Mesh(new THREE.CylinderGeometry(R(r1)*Math.SQRT2,R(r0)*Math.SQRT2,Y(y1)-Y(y0),4,1),wood);me.rotation.y=Math.PI/4;me.position.y=(Y(y0)+Y(y1))/2;g.add(me)};
- sq(78,78,585,572);sq(74,64,572,486);sq(66,66,486,480);
+ sq(78,78,585,572);sq(70,63,572,486);sq(66,66,486,480);
  const pt=ctex(512,300,(x,W,H)=>{x.fillStyle='#f3f3f1';x.fillRect(0,0,W,H);x.fillStyle='#d5001c';x.fillRect(0,0,W,48);x.fillStyle='#fff';x.textAlign='center';x.font='800 34px Arial,sans-serif';x.fillText('PORSCHE',W/2,37);
   x.fillStyle='#111';x.textAlign='left';x.font='800 40px Arial,sans-serif';x.fillText('CARRERA',30,112);x.fillText('CUP',30,156);x.font='600 24px Arial,sans-serif';x.fillText('FRANCE',30,190);
   x.font='600 22px Arial,sans-serif';x.fillText('Le Castellet 2014',30,262);x.textAlign='right';x.fillText('Winner',W-30,262);x.fillRect(30,224,W-60,2)});
  const pl=new THREE.Mesh(new THREE.PlaneGeometry(R(110),R(64)),new THREE.MeshStandardMaterial({map:pt,roughness:.4}));pl.position.set(0,Y(522),R(70)+.0009);pl.rotation.x=-Math.atan2(10,86);g.add(pl);
- // foot dome, stem with knob and collar
- g.add(lathe([[0,480],[58,480],[58,474],[52,470],[44,458],[38,448],[40,444],[34,440],[24,432],[17,424],[15,410],[22,402],[22,394],[15,388],[14,366],[22,360],[22,352],[17,348],[25,344]].map(([r,y])=>[R(r),Y(y)]),ag,96));
+ // foot dome, stem with knob and collar (widths re-checked on the 2014 podium photo: foot narrower, bowl fuller mid-height)
+ g.add(lathe([[0,480],[50,480],[50,474],[45,470],[38,458],[33,448],[34.5,444],[30,440],[24,432],[17,424],[15,410],[22,402],[22,394],[15,388],[14,366],[22,360],[22,352],[17,348],[25,344]].map(([r,y])=>[R(r),Y(y)]),ag,96));
  // ribbed conical bowl: small grooves all the way up
- const out=[];for(let y=344;y>=70;y-=1.5){const t=(344-y)/274;let r=25+57*Math.pow(t,1.15);if(Math.round((344-y)/1.5)%3===0)r-=1;out.push([r,y])}
+ const out=[];for(let y=344;y>=70;y-=1.5){const t=(344-y)/274;let r=25+57*t;if(Math.round((344-y)/1.5)%3===0)r-=1;out.push([r,y])}
  out.push([84,66],[86,62],[86,54],[90,50],[92,44],[93,40]);
  const inn=out.slice(6).reverse().map(([r,y])=>[r-2.5,y]).concat([[0,330]]);
  g.add(lathe(out.concat(inn).map(([r,y])=>[R(r),Y(y)]),ag,128));
@@ -1225,9 +1225,12 @@ function wingfoot(){
 }
 
 function imsaChamp(){
- const g=new THREE.Group(),s=.0006,Y=v=>(1880-v)*s,R=v=>v*s;
- g.add(at(cyl(R(375),R(380),R(55),M.piano,96),0,R(27),0));
- const y0=R(55);
+ const g=new THREE.Group(),s=.0006,R=v=>v*s;
+ // vertical proportions re-taken from Tom's shelf photo (piecewise remap of the original section heights)
+ const YM=[[412,412],[450,447],[779,690],[957,902],[1168,1095],[1546,1455],[1600,1516],[1880,1840]],YF=v=>{for(let q=1;q<YM.length;q++)if(v<=YM[q][0]){const[a,b]=YM[q-1],[c,d]=YM[q];return b+(d-b)*(v-a)/(c-a)}return v-40},Y=v=>(1840-YF(v))*s;
+ // black base: narrower and thicker, as in the shelf photo
+ g.add(at(cyl(R(337),R(342),R(96),M.piano,96),0,R(48),0));
+ const y0=R(96);
  const prof=[[0,1880],[340,1880],[338,1820],[320,1760],[300,1700],[292,1650],[292,1640],[290,1560],[296,1555],[296,1540],[272,1532],[270,1190],[292,1182],[292,1150],[275,1146],[262,1110],[240,1075],[222,1050],[222,1040],[205,1030],[198,1000],[198,915],[210,905],[226,880],[240,840],[246,800],[262,790],[262,768],[248,762],[246,450],[258,445],[258,418],[230,412],[0,412]].map(([r,y])=>[R(r),Y(y)+y0]);
  const pm=new THREE.MeshStandardMaterial({color:0xcfd1d6,metalness:1,roughness:.13,envMap:M.chrome.envMap,envMapIntensity:.5});g.add(lathe(prof,pm,160));
  for(const [r,y] of[[297,1548],[293,1166],[263,779],[259,432]]){const t=new THREE.Mesh(new THREE.TorusGeometry(R(r),.0025,8,128),M.chrome);t.rotation.x=Math.PI/2;t.position.y=Y(y)+y0;g.add(t)}
