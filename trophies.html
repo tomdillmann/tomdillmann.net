@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=c95fa98c" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=c95fa98c" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=c95fa98c) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=c95fa98c)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=a8d55e30" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=a8d55e30" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=a8d55e30) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=a8d55e30)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -1013,12 +1013,12 @@ function watkinsGlen(){
  const sh='M266 334 L362 334 L362 392 Q360 412 314 432 Q268 412 266 392 Z';
  let stars='';for(let i=0;i<9;i++)stars+=`<text x="${274+i*10}" y="${348+(i%2)}" font-size="7" text-anchor="middle">★</text>`;
  const etch=`<defs><clipPath id="cc"><polygon points="${pts}"/></clipPath><linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="mk"><rect x="150" y="465" width="400" height="230" fill="url(#fd)"/></mask></defs>
-  <g clip-path="url(#cc)" mask="url(#mk)" fill="#fff" fill-opacity=".3"><g transform="translate(318 560) rotate(-30) skewX(12)">${cells}</g></g>
+  <g clip-path="url(#cc)" mask="url(#mk)" fill="#e8eef2" fill-opacity=".3"><g transform="translate(318 560) rotate(-30) skewX(12)">${cells}</g></g>
   <g fill="#fff" font-family="Arial Black,Arial,sans-serif">
-   ${lgSVG('glen6',266,296,96,'frost','opacity=".45"')}
-   ${lgSVG('wgi',262,441,100,'rgba(255,255,255,.92)')}
-   <g transform="translate(260 504) scale(.357) translate(-362 -482)"><image href="${WT_MONO_W}" x="362" y="482" width="294" height="172" opacity=".9" preserveAspectRatio="xMidYMid meet"/></g>
-   ${lgSVG('imsa',254,600,118,'#fff')}</g>`;
+   ${lgSVG('glen6',266,296,96,'frost','opacity=".34"')}
+   ${lgSVG('wgi',262,441,100,'rgba(232,238,242,.34)')}
+   <g transform="translate(260 504) scale(.357) translate(-362 -482)"><image href="${WT_MONO_W}" x="362" y="482" width="294" height="172" opacity=".34" preserveAspectRatio="xMidYMid meet"/></g>
+   ${lgSVG('imsa',254,600,118,'rgba(232,238,242,.34)')}</g>`;
  const em=new THREE.MeshStandardMaterial({transparent:true,roughness:.7,depthWrite:false});
  artSlab(g,k,ox,oy,C,E(.6),E(27.9),etch,em,M.clear);
  // blue acrylic Watkins Glen circuit on top, white track etched near its edge (traced from the photo)
