@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=34ac9bed" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=34ac9bed" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=34ac9bed) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=34ac9bed)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=5ae3fecb" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=5ae3fecb" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=5ae3fecb) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=5ae3fecb)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -1090,6 +1090,7 @@ function f3Title(){
  // widths of the lower parts scaled to the marble (11 cm): the straight-on photo shrank them against the cup
  g.add(lathe(L([[0.0,BH],[207.4,BH],[209.8,BH+6],[209.8,BH+16],[202.5,BH+22],[195.2,BH+32],[192.8,BH+60],[189.1,BH+90],[181.8,BH+108],[170.8,BH+117],[161.0,BH+122],[161.0,BH+138],[154.9,BH+143],[158.6,BH+150],[158.6,BH+174],[144.0,BH+181],[136.6,BH+185],[0.0,BH+185]]),gold,128));
  // bronze stem, rebuilt from Tom's traces on the close-up (IMG_0387): a core with two spiral blades, cut as one surface r(angle, height).
+ // The back is the front mirrored, the two halves meeting on the sides (Tom).
  // Trace units: pixels of the close-up, y down, the stem's foot at y 1257 and its top at 416; the two tips rise above to y 330.
  {const cx=358,HS=.7925,VS=475/841,MY=ty=>432+(1257-ty)*VS,ASIN=v=>Math.asin(Math.max(-1,Math.min(1,v)));
   const lin=(a,y)=>{if(y<=a[0][0])return a[0][1];for(let i=1;i<a.length;i++)if(y<=a[i][0]){const[y0,v0]=a[i-1],[y1,v1]=a[i];return v0+(v1-v0)*(y-y0)/(y1-y0)}return a[a.length-1][1]};
@@ -1125,11 +1126,11 @@ function f3Title(){
     if(th<=te)return Rl+(Rt-Rl)*ss((th-tl)/(te-tl));if(y>=600)return 0;const u=(th-te)/.5;return u>1?0:base+(Rt-base)*(1-ss(u))}
    return Rl+(Rc-Rl)*(tl-th)/Math.max(1e-3,tl-tu)};
   // the left wing of blade B, left of the crease, that ends in the small tip on the left
-  const S=(th,y)=>{if(y<385.6||y>711)return 0;const top=y<416,Ro=lin(sOut,y),Rc=y>=486.4?c(y)+20:Ro-12-(Ro-c(Math.max(y,416))-32)*Math.max(0,(y-416)/70.4)*0;
+  const S=(th,y)=>{if(y<385.6||y>711)return 0;const top=y<416,Ro=lin(sOut,y),Rc=y>=486.4?c(y)+20:c(486.4)+20+(Ro-12-c(486.4)-20)*ss((486.4-y)/100.8);
    const tr=y>=486.4?ASIN((xs(bUp,y)-cx)/Rc):ASIN((xs(sTop,y)-cx)/Rc);
    if(th>tr||th<-1.95)return 0;if(th>=-Math.PI/2)return Rc+(Ro-Rc)*ss((tr-th)/Math.max(1e-3,tr+Math.PI/2));if(th>=-1.8)return Ro;return (top?100:c(y))+(Ro-(top?100:c(y)))*ss((th+1.95)/.15)};
   const NT=540,Y0=330,Y1=1257,NY=440,pos=[],idx=[],rr=new Float32Array((NY+1)*NT),tmp=new Float32Array((NY+1)*NT);
-  for(let i=0;i<=NY;i++){const y=Y0+(Y1-Y0)*i/NY;for(let j=0;j<NT;j++){const th=-Math.PI+2*Math.PI*j/NT;rr[i*NT+j]=Math.max(y<416?100:c(y),A(th,y),B(th,y),S(th,y))}}
+  for(let i=0;i<=NY;i++){const y=Y0+(Y1-Y0)*i/NY;for(let j=0;j<NT;j++){const t0=-Math.PI+2*Math.PI*j/NT,th=Math.abs(t0)<=Math.PI/2?t0:Math.sign(t0)*Math.PI-t0;rr[i*NT+j]=Math.max(y<416?100:c(y),A(th,y),B(th,y),S(th,y))}}
   // round every edge a little, as on the cast piece
   for(let pass=0;pass<2;pass++){for(let i=0;i<=NY;i++)for(let j=0;j<NT;j++){let t=0;for(let d=-2;d<=2;d++)t+=rr[i*NT+(j+d+NT)%NT];tmp[i*NT+j]=t/5}
    for(let i=0;i<=NY;i++)for(let j=0;j<NT;j++){let t=0,n=0;for(let d=-2;d<=2;d++){const ii=i+d;if(ii<0||ii>NY)continue;t+=tmp[ii*NT+j];n++}rr[i*NT+j]=t/n}}
