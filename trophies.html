@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=4ada52f9" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=4ada52f9" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=4ada52f9) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=4ada52f9)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=a9a88414" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=a9a88414" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=a9a88414) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=a9a88414)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -607,11 +607,15 @@ function monacoCup(){
  // turned mahogany base (Tom's own trace over the 3D render)
  g.add(lathe(L([[0,0],[264,0],[260,8],[255.6,10.5],[250,14.7],[249,24],[247,37.6],[245,47.5],[238,59],[233.8,69],[228,77],[218,85],[210,94],[191.8,100],[179.8,102.7],[181.6,289.9],[198.6,298],[203.9,310],[202.6,316.8],[193.5,329.7],[176,332.6],[0,332.6]]),wood,128));
  // aluminium plate with notched corners, a screw at each end
- const pt=ctex(1200,380,(x,W,H)=>{x.clearRect(0,0,W,H);alBrush(x,W,H,'#d7d9dd');x.globalCompositeOperation='destination-out';for(const [cx,cy] of[[0,0],[W,0],[0,H],[W,H]]){x.beginPath();x.arc(cx,cy,46,0,7);x.fill()}x.globalCompositeOperation='source-over'});
- const ptx=ctex(1200,380,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(40,42,46,.92)';x.textAlign='center';x.font='700 54px "Times New Roman",Times,serif';x.fillText('FORMULA RENAULT 3.5',W/2,92);x.font='italic 400 42px "Times New Roman",Times,serif';x.fillText('21 au 24 mai 2015',W/2,150);
-  x.font='700 46px "Times New Roman",Times,serif';x.fillText('COUPE DE L’AUTOMOBILE CLUB DE MONACO',W/2,232);x.fillText('AU PILOTE CLASSE TROISIÈME',W/2,310)});
+ const pt=ctex(1200,380,(x,W,H)=>{x.clearRect(0,0,W,H);alBrush(x,W,H,'#d7d9dd');x.globalCompositeOperation='destination-out';
+  // plaque ends as on Tom's photo: a large round scoop in the middle of each end, leaving a small square tab at each corner
+  x.fillStyle='#000';const k=(W/H)/(180*1.62/118),rs=H*.36,cx0=-H*.16*k;
+  for(const e of[0,1]){x.beginPath();x.ellipse(e?W-cx0:cx0,H/2,rs*k,rs,0,0,7);x.fill()}
+  x.globalCompositeOperation='source-over'});
+ const ptx=ctex(1200,380,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(40,42,46,.92)';x.textAlign='center';x.font='700 43px "Times New Roman",Times,serif';x.fillText('FORMULA RENAULT 3.5',W/2,92);x.font='italic 400 34px "Times New Roman",Times,serif';x.fillText('21 au 24 mai 2015',W/2,150);
+  x.font='700 37px "Times New Roman",Times,serif';x.fillText('COUPE DE L’AUTOMOBILE CLUB DE MONACO',W/2,232);x.fillText('AU PILOTE CLASSE TROISIÈME',W/2,310)});
  const pr=P(180),pa=1.62;
- const pq=alPlate(pr*pa,P(118),{map:pt,curve:pr,t:.0011,cut:true,screws:[[.035,.5],[.965,.5]],sr:.0018});pq.position.set(0,P(210),pr+.0006);g.add(pq);
+ const pq=alPlate(pr*pa,P(118),{map:pt,curve:pr,t:.0011,cut:true,screws:[[.11,.5],[.89,.5]],sr:.0018});pq.position.set(0,P(210),pr+.0006);g.add(pq);
  const pqt=new THREE.Mesh(new THREE.CylinderGeometry(pr+.0013,pr+.0013,P(118),64,1,true,-pa/2,pa),new THREE.MeshStandardMaterial({map:ptx,transparent:true,metalness:.2,roughness:.6,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));pqt.position.y=P(210);g.add(pqt);
  // silver foot: stepped dome, ring band, ribbed spool stem, collar into the bowl
  const st=[[0,332.6],[147,332.6],[146.9,335.6],[137,355],[126.6,375.7],[119.5,395.7],[112,407.5],[101.6,418],[94.5,423],[84.6,425],[84.6,428.5],[84,436],[78.5,441],[69.7,452],[66.9,465],[68,473.8],[70.5,479.7],[74,487],[79,492.6],[84,496],[82.8,503],[81.7,507]];
@@ -741,15 +745,17 @@ function gp2Bahrain(){
  const sq=(h0,h1,y0,y1)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(P(h1)*Math.SQRT2,P(h0)*Math.SQRT2,P(y1-y0),4,1),wood);m.rotation.y=Math.PI/4;m.position.y=P((y0+y1)/2);g.add(m)};
  // (Tom's front photo) thick plinth with a cove up to a straight-sided block; the plate covers almost the whole block front
  sq(150,150,0,17);sq(150,145,17,23.8);sq(143,140,23.8,34);sq(140,138,34,39.1);sq(138,138,39.1,202.3);sq(138,132,202.3,209.1);
- const pl=alPlate(P(266),P(156*.85),{t:.0011,draw:(x,W,H)=>{const nv='#2e2a4a';x.strokeStyle=nv;
+ const plD=(x,W,H)=>{const nv='#2e2a4a';x.strokeStyle=nv;
   const kr=(m,c,lw)=>{x.lineWidth=lw;x.beginPath();x.moveTo(m+c,m);x.lineTo(W-m-c,m);x.lineTo(W-m-c,m+c*.5);x.lineTo(W-m-c*.5,m+c*.5);x.lineTo(W-m-c*.5,m+c);x.lineTo(W-m,m+c);
    x.lineTo(W-m,H-m-c);x.lineTo(W-m-c*.5,H-m-c);x.lineTo(W-m-c*.5,H-m-c*.5);x.lineTo(W-m-c,H-m-c*.5);x.lineTo(W-m-c,H-m);x.lineTo(m+c,H-m);x.lineTo(m+c,H-m-c*.5);x.lineTo(m+c*.5,H-m-c*.5);x.lineTo(m+c*.5,H-m-c);x.lineTo(m,H-m-c);
    x.lineTo(m,m+c);x.lineTo(m+c*.5,m+c);x.lineTo(m+c*.5,m+c*.5);x.lineTo(m+c,m+c*.5);x.closePath();x.stroke()};
   kr(14,34,4);kr(26,22,2);
   const H0=W*156/266,s=H/H0,Y=f=>H/2+(H0*f-H0/2)*s;lgDraw(x,'gp2',W/2,Y(.3),W*.33*s,'#3d79c0');x.textAlign='center';x.fillStyle=nv;
   const fit=(t,y,px,tw)=>{x.font=`900 ${px*s}px Arial,Helvetica,sans-serif`;const m=x.measureText(t).width;x.save();x.translate(W/2,Y(y));x.scale(W*tw*s/m,1);x.fillText(t,0,0);x.restore()};
-  fit('WINNING DRIVER',.64,H0*.135,.74);x.fillStyle='#2b2738';fit('RACE 2 GP2 SERIES - SAKHIR, BAHRAIN',.765,H0*.075,.7);fit('28TH OF APRIL 2012',.875,H0*.062,.36)}});
- pl.position.set(0,P(139*.85),P(138)+.0007);g.add(pl);const nB=g.children.length,dB=P(246*.15);
+  fit('WINNING DRIVER',.64,H0*.135,.74);x.fillStyle='#2b2738';fit('RACE 2 GP2 SERIES - SAKHIR, BAHRAIN',.765,H0*.075,.7);fit('28TH OF APRIL 2012',.875,H0*.062,.36)};
+ // the grey plate covers the whole front of the block (Tom); on a resize it stretches with the block and the artwork is redrawn at its own proportions
+ const pl=alPlate(P(274),P(161),{t:.0011,draw:plD});{const pm=pl.children[0];pm.userData.relabel=(w,h)=>{pm.material[4].map=ctex(1024,Math.max(64,Math.round(1024*h/w)),(x,W,H)=>{alBrush(x,W,H);plD(x,W,H)});pm.material[4].needsUpdate=true}}
+ pl.position.set(0,P(120.7),P(138)+.0007);g.add(pl);const nB=g.children.length,dB=P(246*.15);
  // ribbed silver foot dome, neck and collar (Tom's own trace of IMG_0344, perspective-corrected)
  g.add(lathe(L([[0,246],[122,246],[110.8,294.3],[108.1,299.2],[103.7,304.1],[83.5,316.6],[78.6,321.5],[74.7,326.9],[68,330.5],[65.6,336.8],[64,342.1],[58.5,345.2],[56.7,350.6],[53.8,355.9],[49.1,359.9],[47.1,364.9],[45,370.7],[39.5,375.2],[36.3,385],[30.3,391.2],[22.4,406],[20.1,419.4],[19.2,433.7],[21.1,443.1],[24.1,450.2],[28.8,455.1],[34.4,457.8],[34.4,471.3],[39.7,473.7]]),ag,96));
  // bowl (Tom's own trace of IMG_0345): brushed tulip, polished strip between two beads, brushed upper band
@@ -852,18 +858,20 @@ function indy(year){
  // red acrylic plate, black base with sloped front and back, narrower step on top
  g.add(at(box(E(345),E(14),E(205),red),0,E(7),0));
  const b1=frustBox(E(314),E(176),E(312),E(146),E(82),blk);b1.position.y=E(14);g.add(b1);
- const b2=frustBox(E(262),E(118),E(258),E(110),E(26),blk);b2.position.y=E(96);g.add(b2);
+ const b2=frustBox(E(262),E(118),E(258),E(110),E(26),blk);b2.position.y=E(96);g.add(b2);b2.userData.fitPanel=1;
  // brick plaque on the sloped front face
  const date=year==='2025'?'SEPTEMBER 21, 2025':'SEPTEMBER 22, 2024';
- const bt=ctex(1024,168,(x,W,H)=>{x.fillStyle='#b7aca2';x.fillRect(0,0,W,H);const bw=64,bh=26;
+ // brick label covering the whole sloped front of the lower block; when the trophy is resized the label stretches with the block but the lettering is redrawn at its own proportions
+ const brick=(asp,fs)=>ctex(1024,Math.max(48,Math.round(1024/asp)),(x,W,H)=>{x.fillStyle='#b7aca2';x.fillRect(0,0,W,H);const bw=64,bh=26;
   for(let r=0;r*bh<H;r++)for(let c=-1;c*bw<W;c++){const sx=c*bw+(r%2?bw/2:0);const l=38+Math.random()*14;x.fillStyle=`hsl(${8+Math.random()*8},${45+Math.random()*15}%,${l}%)`;x.fillRect(sx+2,r*bh+2,bw-4,bh-4);x.fillStyle=`rgba(0,0,0,${Math.random()*.15})`;x.fillRect(sx+2,r*bh+bh*.6,bw-4,bh*.4-2)}
-  x.textAlign='center';x.textBaseline='middle';x.font='italic 900 50px "Arial Black",Arial,sans-serif';
-  [['INDIANAPOLIS MOTOR SPEEDWAY',H*.31],[date,H*.72]].forEach(([t,y])=>{x.fillStyle='rgba(0,0,0,.9)';x.fillText(t,W/2+4,y+4);x.strokeStyle='#0b0b0b';x.lineWidth=6;x.strokeText(t,W/2,y);x.fillStyle='#fff';x.fillText(t,W/2,y)})});
- const tilt=Math.atan(15/82),pq=new THREE.Mesh(new THREE.PlaneGeometry(E(304),E(50)),new THREE.MeshStandardMaterial({map:bt,roughness:.55}));
- pq.position.set(0,E(55),E(81.5)+.0006);pq.rotation.x=-tilt;g.add(pq);
+  const px=Math.min(fs,H/2.7);x.textAlign='center';x.textBaseline='middle';x.font=`italic 900 ${px}px "Arial Black",Arial,sans-serif`;
+  [['INDIANAPOLIS MOTOR SPEEDWAY',H/2-px*.66],[date,H/2+px*.72]].forEach(([t,y])=>{x.fillStyle='rgba(0,0,0,.9)';x.fillText(t,W/2+px*.08,y+px*.08);x.strokeStyle='#0b0b0b';x.lineWidth=px*.12;x.strokeText(t,W/2,y);x.fillStyle='#fff';x.fillText(t,W/2,y)})});
+ const tilt=Math.atan(15/82),LW=E(313),LH=Math.hypot(E(82),E(15)),pq=new THREE.Mesh(new THREE.PlaneGeometry(LW,LH),new THREE.MeshStandardMaterial({map:brick(LW/LH,50),roughness:.55}));
+ pq.position.set(0,E(55),E(80.5)+.0006);pq.rotation.x=-tilt;g.add(pq);
+ pq.userData.relabel=(w,h)=>{pq.material.map=brick(w/h,50*Math.min(1,w/LW));pq.material.needsUpdate=true};
  // swept tower: black wood back, brushed aluminium front panel (outline from the photo)
  const P=[[253,680],[254,600],[257,500],[264,420],[276,330],[289,260],[391,260],[388,320],[389,400],[398,470],[414,530],[436,585],[455,635],[474,680]];
- artSlab(g,k,ox,oy,insetPoly(P,-4),E(25),0,null,wood,wood);
+ {const n0=g.children.length;artSlab(g,k,ox,oy,insetPoly(P,-4),E(25),0,null,wood,wood);g.children.slice(n0).forEach(o=>o.traverse(q=>q.userData.panel=1))}
  let st='';for(let i=0;i<150;i++){const y=250+Math.random()*440;st+=`<line x1="240" x2="480" y1="${y.toFixed(1)}" y2="${(y+Math.random()*2-1).toFixed(1)}" stroke="${Math.random()<.5?'#fff':'#7d8085'}" stroke-opacity="${(.08+Math.random()*.18).toFixed(2)}" stroke-width="${(.3+Math.random()*.9).toFixed(2)}"/>`}
  const ser='Arial,Helvetica,sans-serif',dates=year==='2025'?'SEPT. 19-21, 2025':'SEPT. 20-22, 2024';
  const art=`<defs><linearGradient id="al" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcdee1"/><stop offset=".55" stop-color="#b6b9bd"/><stop offset="1" stop-color="#d2d4d7"/></linearGradient></defs>
@@ -891,11 +899,11 @@ function indy(year){
  [[300,417],[336,417],[300,558],[336,558]].forEach(([x,y])=>{const s=cyl(E(5),E(5),E(16),M.chrome,24);s.rotation.x=Math.PI/2;s.position.set(X(x),Y(y),E(22));g.add(s);
   const c=cyl(E(7),E(7),E(3),M.chrome,24);c.rotation.x=Math.PI/2;c.position.set(X(x),Y(y),E(34.5));g.add(c)});
  // black cap block, ring and wings on top
- g.add(at(box(E(124),E(24),E(50),blk),X(350),Y(248),0));
+ g.add(at(box(E(124),E(24),E(50),blk),X(340),Y(248),0));
  // thick brushed-aluminium washer (axis left-right) with a small centre hole, from Tom's photos
  const ringM=M.silver.clone();ringM.roughness=.3;
  const RO=E(19),RI=E(5.5),RW=E(16),rp=[[RI,-RW/2],[RO-E(1.2),-RW/2],[RO,-RW/2+E(1.2)],[RO,RW/2-E(1.2)],[RO-E(1.2),RW/2],[RI,RW/2],[RI,-RW/2]].map(([r,y])=>new THREE.Vector2(r,y));
- const ring=new THREE.Mesh(new THREE.LatheGeometry(rp,64),ringM);ring.rotation.z=Math.PI/2;ring.position.set(X(350),Y(217),0);g.add(ring);
+ const ring=new THREE.Mesh(new THREE.LatheGeometry(rp,64),ringM);ring.rotation.z=Math.PI/2;ring.position.set(X(340),Y(217),0);g.add(ring);
  // cast wings: horizontal, smooth leading edge at the front, two rows of rounded feathers sweeping back, tips raised
  const hamT=ctex(256,256,(x,W,H)=>{const d=x.createImageData(W,H);for(let q=0;q<d.data.length;q+=4){const v=110+Math.random()*60;d.data[q]=d.data[q+1]=d.data[q+2]=v;d.data[q+3]=255}x.putImageData(d,0,0)},false);hamT.colorSpace=THREE.NoColorSpace;hamT.wrapS=hamT.wrapT=THREE.RepeatWrapping;hamT.repeat.set(3,3);
  const wm=M.silver.clone();wm.side=THREE.DoubleSide;wm.roughness=.42;wm.bumpMap=hamT;wm.bumpScale=.6;
@@ -911,7 +919,7 @@ function indy(year){
   const p=geo.attributes.position;for(let q=0;q<p.count;q++){const u=p.getX(q)/E(66);p.setY(q,p.getY(q)+E(9)*Math.pow(Math.max(u,0),2.2))}geo.computeVertexNormals();return geo};
  const wMain=mk(wingShape(-16,-13,7,7),2.6),wCov=mk(wingShape(-1,-4,5,5),1.8);
  [-1,1].forEach(s=>{const w=new THREE.Group();w.add(new THREE.Mesh(wMain,wm));const c=new THREE.Mesh(wCov,wm);c.position.y=E(2.6);w.add(c);
-  w.scale.x=s;w.rotation.z=s*.06;w.position.set(X(350)+s*RW/2*.9,Y(219),E(2));g.add(w)});
+  w.scale.x=s;w.rotation.z=s*.06;w.position.set(X(340)+s*RW/2*.9,Y(219),E(2));g.add(w)});
  g.userData.h=Y(196);return g;
 }
 // Asian Le Mans Series 2025/26, 3rd in the LMP2 championship: four upright panels (brushed gold, blue anodised, clear acrylic with a 3D "3", brushed graphite) on a bevelled black acrylic base (Tom's photos, front one 600x800 px)
@@ -921,8 +929,9 @@ function almsTrophy(){
  const blk=new THREE.MeshPhysicalMaterial({color:0x050507,roughness:.05,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:.5});
  // base: thin vertical slab, then a bevel up to the top face
  g.add(at(box(E(490),E(14),E(250),blk),0,E(7),0));
- const fb=frustBox(E(476),E(236),E(345),E(140),E(26),blk);fb.position.y=E(14);g.add(fb);
- const y0=E(40),top=new THREE.Group();top.position.y=y0;g.add(top);
+ // top of the sloped base 15% larger (Tom), bottom footprint and height unchanged
+ const fb=frustBox(E(476),E(236),E(345*1.15),E(140*1.15),E(26),blk);fb.position.y=E(14);g.add(fb);
+ const y0=E(40),top=new THREE.Group();top.position.y=y0;g.add(top);top.userData.seat=1;
  const brT=ctex(1024,1024,(x,W,H)=>{x.fillStyle='#808080';x.fillRect(0,0,W,H);for(let q=0;q<5000;q++){const y=Math.random()*H;x.fillStyle=`rgba(${Math.random()<.5?'30,30,30':'225,225,225'},${(.12+Math.random()*.3).toFixed(2)})`;x.fillRect(Math.random()*W,y,30+Math.random()*260,1)}},false);brT.colorSpace=THREE.NoColorSpace;brT.wrapS=brT.wrapT=THREE.RepeatWrapping;brT.rotation=-.42;
  const metal=c=>new THREE.MeshStandardMaterial({color:c,metalness:.85,roughness:.36,envMap:M.chrome.envMap,envMapIntensity:.9});
  const brush=(id,c0,c1,c2,ang)=>`<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c0}"/><stop offset=".55" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><pattern id="${id}p" width="600" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(${ang})"><rect width="600" height="1" fill="#fff" opacity=".1"/><rect y="2" width="600" height="1" fill="#000" opacity=".09"/></pattern></defs><rect x="0" y="0" width="800" height="800" fill="url(#${id}g)"/><rect x="0" y="0" width="800" height="800" fill="url(#${id}p)"/>`;
@@ -1567,33 +1576,44 @@ const topY=o=>{o.updateMatrixWorld(true);let m=0;o.traverse(c=>{if(c.isMesh&&c.v
 const HLM=topY(leMans('2025'))*S;
 // real widths and base sizes in cm (sizes dashboard): the traced shape is warped so the body, the ears and the base reach them, the height stays CM
 // ref = where each traced model has them now, in its own units: base top yb, base half width rb, body radius rB, ear reach rE
-const SZ={dt26:{w:18,we:27,bh:10,bw:19},gp2:{w:16,we:26,bh:7,bw:12},alms26:{bh:2,bw:28},elms24:{w:23,we:35,bh:3.5,bw:19},fr35:{w:18,bh:3.1,bw:19.3},ind24:{w:21,bh:5,bw:24.5},ind25:{w:21,bh:5,bw:24.5},mos:{w:21.7},mos26:{bh:14,bw:23},pcc14:{w:25,we:37.3,bh:9.5,bw:20},rda26:{w:33.5,bh:9,bw:18},wg24:{w:18,bh:8,bw:19},vc24:{w:14.5,bh:7,bw:14.5},vc25:{w:14.5,bh:7,bw:14.5}};
+const SZ={dt26:{w:18,we:27,bh:10,bw:19},gp2:{w:16,we:26,bh:7,bw:12},alms26:{bh:2,bw:28},elms24:{w:23,we:35,bh:3.5,bw:19},ind24:{w:21,bh:5,bw:24.5},ind25:{w:21,bh:5,bw:24.5},mos:{w:21.7},pcc14:{w:25,we:37.3,bh:9.5,bw:20},rda26:{w:33.5,bh:9,bw:18},wg24:{w:18,bh:8,bw:19},vc24:{w:14.5,bh:7,bw:14.5},vc25:{w:14.5,bh:7,bw:14.5}};
 const SZREF=(()=>{const E=v=>v*.000473*1309/644,G=v=>v*.00085*482/975,V=v=>v*.000695,vc={yb:V(232),rb:V(197),rB:V(230)};
  return {dt26:{yb:E(140.4),rb:E(130.1),rB:E(137.5),rE:E(189.1)},gp2:{yb:G(209.1),rb:G(150),rB:G(184.1),rE:G(285.5)},
   // measured on the current models, in cm (cm:1)
-  alms26:{cm:1,yb:2.7,rb:16.4,rB:13},elms24:{cm:1,yb:3.8,rb:10.4,rB:11.15,rE:17.35},fr35:{cm:1,yb:2.9,rb:9.65,rB:9.65},ind24:{cm:1,yb:9.5,rb:13.4,rB:10.85},ind25:{cm:1,yb:9.5,rb:13.4,rB:10.85},mos:{cm:1,yb:7.1,rb:8.6,rB:12.15},mos26:{cm:1,yb:5.2,rb:10.9,rB:10.35},pcc14:{cm:1,yb:10.5,rb:10.85,rB:13.45,rE:20.8},rda26:{cm:1,yb:7.7,rb:10.8,rB:17.15},wg24:{cm:1,yb:8.9,rb:9.95,rB:8.15}}})();
+  alms26:{cm:1,yb:2.7,rb:16.4,rB:13},elms24:{cm:1,yb:3.8,rb:10.4,rB:11.15,rE:17.35,blend:23.2},fr35:{cm:1,yb:2.9,rb:9.65,rB:9.65},ind24:{cm:1,yb:9.5,rb:13.4,rB:10.85},ind25:{cm:1,yb:9.5,rb:13.4,rB:10.85},mos:{cm:1,yb:7.1,rb:8.6,rB:12.15},mos26:{cm:1,yb:5.2,rb:10.9,rB:10.35},pcc14:{cm:1,yb:10.5,rb:10.85,rB:13.45,rE:20.8},rda26:{cm:1,yb:7.7,rb:10.8,rB:17.15},wg24:{cm:1,yb:8.9,rb:9.95,rB:8.15}}})();
 function warpTo(g,ref,tg,cm){g.updateMatrixWorld(true);const H=topY(g),c=cm/H;
- if(ref.cm)ref={yb:ref.yb/c,rb:ref.rb/c,rB:ref.rB/c,rE:ref.rE?ref.rE/c:0};
+ if(ref.cm)ref={yb:ref.yb/c,rb:ref.rb/c,rB:ref.rB/c,rE:ref.rE?ref.rE/c:0,blend:ref.blend?ref.blend/c:0};
  tg=Object.assign({bh:ref.yb*c,bw:2*ref.rb*c,w:2*ref.rB*c},ref.rE?{we:2*ref.rE*c}:{},tg);
  const yb1=tg.bh/c,ky0=yb1/ref.yb,ky1=(H-yb1)/(H-ref.yb),kb=tg.bw/2/c/ref.rb,kB=tg.w/2/c/ref.rB,rE1=tg.we?tg.we/2/c:0;
- const R=(r,base)=>base?r*kb:(r<=ref.rB||!ref.rE)?r*kB:ref.rB*kB+(r-ref.rB)*(rE1-ref.rB*kB)/(ref.rE-ref.rB);
+ // body width factor: kB, or (ref.blend) easing from the base factor at the foot up to kB, so the lower body still sits inside the base
+ const kBy=y=>{if(!ref.blend)return kB;const t=Math.min(1,Math.max(0,(y-ref.yb)/ref.blend)),q=t*t*(3-2*t);return kb+(kB-kb)*q};
+ const R=(r,base,y)=>{if(base)return r*kb;const k=kBy(y);return (r<=ref.rB||!ref.rE)?r*k:ref.rB*k+(r-ref.rB)*(rE1-ref.rB*k)/(ref.rE-ref.rB)};
  const Yw=y=>y<=ref.yb?y*ky0:yb1+(y-ref.yb)*ky1;
  const gi=g.matrixWorld.clone().invert(),loc=o=>gi.clone().multiply(o.matrixWorld);
  // logos, captions and plates (anything carrying a picture that is not the turned body) move with the shape but keep their own proportions: one uniform scale round their centre
- const isDecal=o=>o.isMesh&&o.geometry.type!=='LatheGeometry'&&(Array.isArray(o.material)?o.material:[o.material]).some(m=>m&&(m.map||m.alphaMap));
+ const isDecal=o=>o.isMesh&&!o.userData.relabel&&o.geometry.type!=='LatheGeometry'&&(Array.isArray(o.material)?o.material:[o.material]).some(m=>m&&(m.map||m.alphaMap));
  const units=new Map();g.traverse(o=>{if(!isDecal(o))return;let u=o;while(u.parent&&u.parent!==g)u=u.parent;units.set(u,1)});
  const rigid=new Set();for(const u of units.keys())u.traverse(o=>{if(o.isMesh)rigid.add(o)});
  const uc=new Map();for(const u of units.keys()){const bb=new THREE.Box3();u.traverse(o=>{if(o.isMesh){const q=o.geometry.clone();q.applyMatrix4(loc(o));q.computeBoundingBox();bb.union(q.boundingBox)}});
-  const ce=bb.getCenter(new THREE.Vector3()),base=bb.max.y<=ref.yb*1.02,r=Math.hypot(ce.x,ce.z),big=!base&&(bb.max.y-bb.min.y)>.4*(H-ref.yb),f=base?Math.min(kb,ky0):big?ky1:Math.min(kB,ky1),fr=r>1e-6?R(r,base)/r:f;uc.set(u,{ce,ne:new THREE.Vector3(ce.x*fr,Yw(ce.y),ce.z*fr),f})}
+  const ce=bb.getCenter(new THREE.Vector3()),base=bb.max.y<=ref.yb*1.02,r=Math.hypot(ce.x,ce.z),big=!base&&(bb.max.y-bb.min.y)>.4*(H-ref.yb),f=base?Math.min(kb,ky0):big?ky1:Math.min(kB,ky1),fr=r>1e-6?R(r,base,ce.y)/r:(base?kb:kBy(ce.y)),rmax=Math.max(Math.hypot(bb.min.x,bb.min.z),Math.hypot(bb.max.x,bb.max.z),Math.hypot(bb.min.x,bb.max.z),Math.hypot(bb.max.x,bb.min.z));
+  uc.set(u,{ce,ne:new THREE.Vector3(ce.x*fr,Yw(ce.y),ce.z*fr),f,big,base,fr,ring:r<.3*rmax,thc:Math.atan2(ce.x,ce.z),s:Math.min(fr,base?ky0:1e9)})}
  const unitOf=o=>{let u=o;while(u.parent&&u.parent!==g)u=u.parent;return units.has(u)?u:null};
  const ms=[];g.traverse(o=>{if(o.isMesh)ms.push(o)});
  for(const m of ms){const geo=m.geometry.clone();geo.applyMatrix4(loc(m));geo.computeBoundingBox();const base=geo.boundingBox.max.y<=ref.yb*1.02;
   const p=geo.attributes.position,n=geo.attributes.normal,U=rigid.has(m)?uc.get(unitOf(m)):null;
-  if(U){for(let i=0;i<p.count;i++)p.setXYZ(i,U.ne.x+(p.getX(i)-U.ce.x)*U.f,U.ne.y+(p.getY(i)-U.ce.y)*U.f,U.ne.z+(p.getZ(i)-U.ce.z)*U.f)}
-  else for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),r=Math.hypot(x,z),f=r>1e-9?R(r,base)/r:(base?kb:kB),ky=y<=ref.yb?ky0:ky1;
+  // big printed panels: one uniform scale following the height; logos and captions: stay on the surface, keep their proportions (same scale across and up)
+  if(U&&U.big){for(let i=0;i<p.count;i++)p.setXYZ(i,U.ne.x+(p.getX(i)-U.ce.x)*U.f,U.ne.y+(p.getY(i)-U.ce.y)*U.f,U.ne.z+(p.getZ(i)-U.ce.z)*U.f)}
+  else if(U){const sc=U.ring?U.fr:U.s;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),r=Math.hypot(x,z);if(r<1e-9){p.setXYZ(i,x,U.ne.y+(y-U.ce.y)*sc,z);continue}
+   const r2=R(r,U.base,U.ce.y),th=Math.atan2(x,z);let d=th-U.thc;d=Math.atan2(Math.sin(d),Math.cos(d));const th2=U.ring?th:U.thc+d*sc*r/r2;p.setXYZ(i,r2*Math.sin(th2),U.ne.y+(y-U.ce.y)*sc,r2*Math.cos(th2))}}
+  else for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),r=Math.hypot(x,z),f=r>1e-9?R(r,base,y)/r:(base?kb:kBy(y)),ky=y<=ref.yb?ky0:ky1;
    p.setXYZ(i,x*f,Yw(y),z*f);if(n){const nx=n.getX(i)/f,ny=n.getY(i)/ky,nz=n.getZ(i)/f,l=Math.hypot(nx,ny,nz)||1;n.setXYZ(i,nx/l,ny/l,nz/l)}}
   p.needsUpdate=true;geo.computeBoundingBox();geo.computeBoundingSphere();m.geometry=geo}
+ // parts that stand on the base (userData.seat) are set back down onto its top after the resize
+ for(const u of units.keys())if(u.userData.seat){let mn=1e9;const um=[];u.traverse(o=>{if(o.isMesh){um.push(o);mn=Math.min(mn,o.geometry.boundingBox.min.y)}});const dy=yb1-mn;um.forEach(o=>{o.geometry.translate(0,dy,0);o.geometry.computeBoundingBox();o.geometry.computeBoundingSphere()})}
  for(const m of ms){m.removeFromParent();m.position.set(0,0,0);m.rotation.set(0,0,0);m.scale.set(1,1,1);m.children.length=0;g.add(m)}
+ for(const m of ms)if(m.userData.relabel){const b=m.geometry.boundingBox;m.userData.relabel(b.max.x-b.min.x,Math.hypot(b.max.y-b.min.y,b.max.z-b.min.z))}
+ const pb=new THREE.Box3();ms.forEach(m=>{if(m.userData.panel)pb.union(m.geometry.boundingBox)});
+ if(!pb.isEmpty())for(const m of ms)if(m.userData.fitPanel){const b=m.geometry.boundingBox,sx=(pb.max.x-pb.min.x)/(b.max.x-b.min.x),cx=(b.max.x+b.min.x)/2,nx=(pb.max.x+pb.min.x)/2;m.geometry.translate(-cx,0,0);m.geometry.scale(sx,1,1);m.geometry.translate(nx,0,0);m.geometry.computeBoundingBox()}
  }
 DATA.forEach((d,i)=>{
  const [b,x]=layout[d.id];const g=build[d.id]();if(SZ[d.id]&&SZREF[d.id]&&CM[d.id])warpTo(g,SZREF[d.id],SZ[d.id],CM[d.id]);const sc=CM[d.id]?HLM*CM[d.id]/CM_BASE/(g.userData.hRef||topY(g)):S*(BIG[d.id]||1);g.scale.setScalar(sc);
