@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=25173cde" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=25173cde" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=25173cde) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=25173cde)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=90ab7a94" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=90ab7a94" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=90ab7a94) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=90ab7a94)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -1541,7 +1541,7 @@ function fr20Cup(){
  const u=.841,B1=15/u,B2=50/u,dy=B1+B2-71,up=new THREE.Group();up.position.y=P(dy);
  const bl=new THREE.MeshPhysicalMaterial({color:0x0b0b0c,roughness:.3,clearcoat:.6,clearcoatRoughness:.2});
  const d1=new THREE.Mesh(new THREE.CylinderGeometry(P(82),P(82),P(B1),128),bl);d1.position.y=P(B1/2);g.add(d1);
- const R2=66.7,FZ=44,FX=Math.sqrt(R2*R2-FZ*FZ),cs=new THREE.Shape();cs.moveTo(-P(FX),P(FZ));
+ const R2=66.7,FX=65/u/2,FZ=Math.sqrt(R2*R2-FX*FX),cs=new THREE.Shape();cs.moveTo(-P(FX),P(FZ));
  cs.absarc(0,0,P(R2),Math.atan2(FZ,-FX),Math.atan2(FZ,FX)+2*Math.PI,false);cs.lineTo(-P(FX),P(FZ));
  const cg=new THREE.ExtrudeGeometry(cs,{depth:P(B2),bevelEnabled:false,curveSegments:96});cg.rotateX(Math.PI/2);cg.translate(0,P(B1+B2),0);g.add(new THREE.Mesh(cg,bl));
  // plaque copied from the Magny-Cours one in Tom's photo, with the Le Mans date (Sunday 1 October 2006)
@@ -1557,11 +1557,11 @@ function fr20Cup(){
  up.add(lathe([[0,71]].concat(ST,[[0,ST[ST.length-1][1]]]).map(([r,y])=>[P(r),P(y)]),sil,128));
  const BW=[[44.1,241.5],[45.8,243.1],[48.2,245.3],[51.0,248.0],[54.0,250.8],[56.8,253.6],[59.1,256.1],[60.9,258.3],[62.5,260.5],[63.9,262.6],[65.3,264.7],[66.6,266.8],[68.2,269.0],[69.9,271.2],[71.7,273.5],[73.5,275.8],[75.4,278.1],[77.3,280.5],[79.1,283.0],[80.9,285.6],[82.8,288.3],[84.7,291.1],[86.5,293.9],[88.3,296.8],[90.1,299.6],[91.8,302.3],[93.4,305.0],[94.9,307.6],[96.5,310.4],[98.1,313.4],[99.9,316.6],[101.8,320.2],[103.9,324.1],[106.1,328.2],[108.2,332.4],[110.3,336.5],[112.3,340.5],[114.2,344.2],[116.0,347.8],[117.7,351.3],[119.4,354.8],[121.2,358.6],[122.9,362.6],[124.7,367.0],[126.5,371.6],[128.3,376.4],[130.1,381.3],[131.7,386.3],[133.3,391.2],[134.7,396.2],[136.0,401.5],[137.3,406.8],[138.5,411.9],[139.6,416.8],[140.7,421.3],[141.8,425.3],[142.8,428.8],[143.7,432.1],[144.7,435.2],[145.6,438.3],[146.5,441.6],[147.4,445.0],[148.3,448.5],[149.2,452.0],[150.1,455.4],[150.9,458.7],[151.7,461.9],[152.5,464.9],[153.2,467.7],[154.0,470.4],[154.7,473.0],[155.4,475.7],[156.0,478.4],[156.6,481.2],[157.1,484.0],[157.6,486.8],[158.1,489.6],[158.6,492.4],[159.1,495.1],[159.7,497.7],[160.3,500.4],[161.0,502.9],[161.7,505.4],[162.3,507.9],[162.8,510.2],[163.3,512.5],[163.7,514.9],[164.1,517.2],[164.4,519.3],[164.7,521.1],[164.9,522.4]],bR=y=>{for(let i=0;i<BW.length-1;i++)if(y>=BW[i][1]&&y<=BW[i+1][1])return BW[i][0]+(BW[i+1][0]-BW[i][0])*(y-BW[i][1])/(BW[i+1][1]-BW[i][1]);return y<BW[0][1]?BW[0][0]:BW[BW.length-1][0]};
  const top=BW[BW.length-1][1],inn=BW.slice(1).reverse().filter(([r,y])=>y>262).map(([r,y])=>[r-2.5,y]);
- const geo=new THREE.LatheGeometry(BW.concat([[BW[BW.length-1][0]-1.2,top+.6]],inn,[[0,258]]).map(([r,y])=>new THREE.Vector2(P(r),P(y))),200);
- // twenty flat panels on the upper bowl, fading out above the engraved rings
- const pos=geo.attributes.position,N=20,a=Math.PI/N;
+ const geo=new THREE.LatheGeometry(BW.concat([[BW[BW.length-1][0]-1.2,top+.6]],inn,[[0,258]]).map(([r,y])=>new THREE.Vector2(P(r),P(y))),480);
+ // ten cuts from the rim down to 80% of the way to the first ring; the bowl stays round between them (Tom)
+ const pos=geo.attributes.position,N=10,a=Math.PI/N,cE=top-.8*(top-324);
  for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i)/k,z=pos.getZ(i),r=Math.hypot(x,z);if(r<1e-7)continue;
-  const th=Math.atan2(z,x),d=((th%(2*a))+2*a)%(2*a)-a,t=Math.max(0,Math.min(1,(y-330)/40)),f=1-t*(1-Math.cos(a)/Math.cos(d));pos.setX(i,x*f);pos.setZ(i,z*f)}
+  const th=Math.atan2(z,x),d=((th%(2*a))+2*a)%(2*a)-a,t=Math.max(0,Math.min(1,(y-cE)/18)),f=1-.035*t*Math.exp(-(a-Math.abs(d))/.028);pos.setX(i,x*f);pos.setZ(i,z*f)}
  geo.computeVertexNormals();up.add(new THREE.Mesh(geo,sil));
  const gr=new THREE.MeshStandardMaterial({color:0x55585e,metalness:1,roughness:.4,envMap:M.chrome.envMap});
  for(const y of[300,312,324]){const t=new THREE.Mesh(new THREE.TorusGeometry(P(bR(y)+.15),P(.7),6,160),gr);t.rotation.x=Math.PI/2;t.position.y=P(y);up.add(t)}
