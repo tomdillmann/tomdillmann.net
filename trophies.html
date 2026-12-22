@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=5ae3fecb" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=5ae3fecb" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=5ae3fecb) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=5ae3fecb)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=aa93c1c2" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=aa93c1c2" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=aa93c1c2) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=aa93c1c2)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -1086,6 +1086,14 @@ function f3Title(){
  const BW=542,BH=247,BD=542,side=tl(ATS_SIDE);
  const mS=new THREE.MeshPhysicalMaterial({map:side,roughness:.2,clearcoat:.8,clearcoatRoughness:.12}),mF=new THREE.MeshPhysicalMaterial({map:tl(ATS_FRONT),roughness:.22,clearcoat:.7,clearcoatRoughness:.15});
  const blk=new THREE.Mesh(new THREE.BoxGeometry(E(BW),E(BH),E(BD)),[mS,mS,mS,mS,mF,mS]);blk.position.y=E(BH/2);g.add(blk);
+ // the plate on the marble is plain brushed aluminium with engraved lettering (Tom): the photo's plate was only shadow. Size and lettering from IMG_0378.
+ {const pw=BW*847/1024,ph=BH*296/466,py=BH*(1-220/466)-BH/2,CW=1716,CH=Math.round(CW*ph/pw);
+  const fit=(x,t,font,w,maxPx)=>{let p=maxPx;x.font=font(p);while(x.measureText(t).width>w&&p>8){p-=1;x.font=font(p)}return p};
+  const face=ctex(CW,CH,(x,W,H)=>{alBrush(x,W,H,'#c9ccd0');x.textAlign='center';x.textBaseline='alphabetic';
+   const L=(t,font,w,by)=>{fit(x,t,font,w,400);x.fillStyle='rgba(255,255,255,.55)';x.fillText(t,W/2+1,by+2);x.fillStyle='#2b2c30';x.fillText(t,W/2,by)};
+   L('Gesamtsieger',p=>`italic bold ${p}px "Times New Roman",Times,serif`,W*.626,H*.432);L('ATS-Formel 3-Cup 2010',p=>`italic ${p}px "Times New Roman",Times,serif`,W*.915,H*.77)});
+  const al=new THREE.MeshStandardMaterial({map:face,metalness:.6,roughness:.42,envMap:env,envMapIntensity:.55}),als=new THREE.MeshStandardMaterial({color:0xc9ccd0,metalness:.7,roughness:.4,envMap:env,envMapIntensity:.55});
+  const pl=new THREE.Mesh(new THREE.BoxGeometry(E(pw),E(ph),E(3)),[als,als,als,als,al,als]);pl.position.set(0,py+0*E(1),E(BD/2+1.5));pl.position.y=E(py);blk.add(pl)}
  // gold collar on the marble: flat foot ring, dome, bead and top ring that takes the stem
  // widths of the lower parts scaled to the marble (11 cm): the straight-on photo shrank them against the cup
  g.add(lathe(L([[0.0,BH],[207.4,BH],[209.8,BH+6],[209.8,BH+16],[202.5,BH+22],[195.2,BH+32],[192.8,BH+60],[189.1,BH+90],[181.8,BH+108],[170.8,BH+117],[161.0,BH+122],[161.0,BH+138],[154.9,BH+143],[158.6,BH+150],[158.6,BH+174],[144.0,BH+181],[136.6,BH+185],[0.0,BH+185]]),gold,128));
@@ -1114,16 +1122,16 @@ function f3Title(){
    let tu=y>=1087.4?-1.75:y<590?tl-.35:ASIN((xs(aUp,y)-cx)/Ru);if(y>1087.4-25&&y<1087.4)tu=Math.min(tu,-1.75+(1087.4-y)/25*(tu+1.75));
    if(th>tl+.07||th<tu-.6)return 0;if(th>=tl)return Rl-(Rl-c(y))*(th-tl)/.07;if(th>=tu)return Rl+(Ru-Rl)*(tl-th)/Math.max(1e-3,tl-tu);return c(y)+(Ru-c(y))*ss(1-(tu-th)/.6)};
   // blade B, the upper one: starts on the left, sweeps up across the front and ends in the big tip on the right
-  const B=(th,y)=>{if(y<330||y>827)return 0;const top=y<416,P=lin(PB,y),base=top?100:c(y),Rl=(top?120:c(y))+P;
-   const xl=xs(bLo,Math.max(y,341.7));if(xl===null)return 0;const tl=ASIN((xl-cx)/Rl);let tu;
-   if(y<421.5){const xt=xs(bTop,y);if(xt===null)return 0;tu=ASIN((xt-cx)/Rl)}
-   else if(y<=711)tu=ASIN((xs(bUp,y)-cx)/(c(y)+20));else if(y<=771)tu=-1.7;else tu=-1.7+(tl+1.7)*(y-771)/(827-771);
-   const Rc=top?Rl-4:y>711?lin(bSt,y):c(y)+20;
+  const B=(th,y)=>{if(y<330||y>827)return 0;const top=y<416,P=lin(PB,y),base=top?100:c(y),Rl=c(Math.max(y,416))+P;
+   const xl=xs(bLo,Math.max(y,341.7));if(xl===null)return 0;const tl=ASIN((xl-cx)/Rl);
+   // the crease runs smoothly up into the big tip (Tom: one piece with the blade)
+   const Rc=y>711?lin(bSt,y):y>=470?c(y)+20:c(470)+20+(Rl-4-c(470)-20)*ss((470-y)/100);let tu;
+   if(y<421.5){const xt=xs(bTop,y);if(xt===null)return 0;tu=ASIN((xt-cx)/Rc)}
+   else if(y<=711)tu=ASIN((xs(bUp,y)-cx)/Rc);else if(y<=771)tu=-1.7;else tu=-1.7+(tl+1.7)*(y-771)/(827-771);
    if(th<tu)return 0;
-   if(th>=tl){if(top){const du=.1;return th>tl+du?0:base+(Rl-base)*(1-(th-tl)/du)}
-    // underside: down to the core near the foot of the blade, round to Tom's right outline towards the top
-    const te=Math.max(tl+.45,tl+.45+(Math.PI/2-tl-.45)*ss((700-y)/100)),Rt=y<600?lin(bR,y):c(y);
-    if(th<=te)return Rl+(Rt-Rl)*ss((th-tl)/(te-tl));if(y>=600)return 0;const u=(th-te)/.5;return u>1?0:base+(Rt-base)*(1-ss(u))}
+   if(th>=tl){// underside: down to the core near the foot of the blade, round to Tom's right outline towards the top and on the tip
+    const te=Math.max(tl+.45,tl+.45+(Math.PI/2-tl-.45)*ss((700-y)/100)),Rt=y<600?Math.min(lin(bR,y),Rl):c(y);
+    if(th<=te)return Rl+(Rt-Rl)*ss((th-tl)/Math.max(1e-3,te-tl));if(y>=600)return 0;const u=(th-te)/.5;return u>1?0:base+(Rt-base)*(1-ss(u))}
    return Rl+(Rc-Rl)*(tl-th)/Math.max(1e-3,tl-tu)};
   // the left wing of blade B, left of the crease, that ends in the small tip on the left
   const S=(th,y)=>{if(y<385.6||y>711)return 0;const top=y<416,Ro=lin(sOut,y),Rc=y>=486.4?c(y)+20:c(486.4)+20+(Ro-12-c(486.4)-20)*ss((486.4-y)/100.8);
@@ -1171,7 +1179,10 @@ function f3Title(){
   for(const sd of[-1,1]){const m=new THREE.Mesh(lg,lm);m.scale.set(W1*.9,L1*1.05,W1);m.position.set(sd*E(18),E(mc-MR-8),E(6));m.rotation.set(-.2,0,-sd*1.25);wr.add(m)}}
  // the laurel with its medallion is 8 cm tall and 8 cm across (Tom): fit it uniformly and stand it on the neck
  {const bb=new THREE.Box3().setFromObject(wr),sz=bb.getSize(new THREE.Vector3()),sc=Math.min(E(395)/sz.y,E(395)/sz.x);wr.scale.setScalar(sc);
-  const bb2=new THREE.Box3().setFromObject(wr);wr.position.y+=E(lt+10)-bb2.min.y;}
+  const bb2=new THREE.Box3().setFromObject(wr);wr.position.y+=E(lt+10)-bb2.min.y;
+  // the polished cone that carries the medallion, from the neck on the lid up to the disc (IMG_0385)
+  wr.updateMatrixWorld(true);const db=new THREE.Box3().setFromObject(wr.children[0]).min.y/k,Rs=MR*sc,y0=lt+10;
+  g.add(lathe(L([[0,y0],[.27*Rs,y0],[.25*Rs,y0+(db-y0)*.12],[.1*Rs,db+2],[0,db+2]]),chrome,64));}
  // Tom's measurements (cm): marble 5, gold collar 4.5, bronze stem 13.5 (without the tips), top gold ring 1.7, cup 16 across, rim 41 from the floor (that leaves 16.3 for the cup against the 17 measured, the cup foot sits inside the ring).
  // At 16 cm for the rim (790 units) 1 cm is 49.4 units: each section is mapped upright onto its measured height, the stem tips follow the stem's own scale
  {const C=790/16,src=[0,BH,BH+185,IY(1245),IY(1168),IY(332)],dst=[0,5*C,9.5*C,23*C,24.7*C,41*C];
