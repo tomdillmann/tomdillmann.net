@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=9c72a4f3" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=9c72a4f3" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=9c72a4f3) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=9c72a4f3)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=c68c4801" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=c68c4801" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=c68c4801) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=c68c4801)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -101,7 +101,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 const PHOTOS=['dt26','elms24','plm26','rda26','spa26','lm26','mos26','mos','wg24','mon15','f3','fr20lm','fr16','vc25','ind25','lm25','plm25','wing','vc24','lmc','fr35','pcc14','gp2','alms26','seb','sha15','ind24','bish'];
 const DATA=[
  {id:'lm25',pc:'Winner LMP2',name:'24 Hours of Le Mans',year:'2025',d:'Winner’s trophy, 1st in the LMP2 category. Gold columns, black base and the clear “24h” disc.'},
- {id:'seb',pc:'Winner LMP2',name:'Sebring 12 Hours',year:'2025',d:'Rolex first place driver plate from the 73rd running of the Mobil 1 Twelve Hours of Sebring.'},
+ {id:'seb',pc:'Winner LMP2',name:'IMSA - Sebring 12 Hours',year:'2025',d:'Rolex first place driver plate from the 73rd running of the Mobil 1 Twelve Hours of Sebring.'},
  {id:'lm26',pc:'Winner LMP2',name:'24 Hours of Le Mans',year:'2026',d:'A second Le Mans winner’s trophy, one year on.'},
  {id:'wing',pc:'Fastest driver averages of the season',name:'ELMS Goodyear Wingfoot Award',year:'2025',d:'European Le Mans Series season award: the gold Goodyear winged foot.'},
  {id:'bish',pc:'Driver Champion LMP2',name:'IMSA',year:'2024',d:'The IMSA championship trophy, for the 2024 LMP2 title.'},
@@ -112,10 +112,10 @@ const DATA=[
  {id:'ind24',pc:'2nd · LMP2',name:'IMSA - Indianapolis',year:'2024',d:''},
  {id:'ind25',pc:'2nd · LMP2',name:'IMSA - Indianapolis',year:'2025',d:''},
  {id:'wg24',pc:'3rd · LMP2',name:'IMSA - Watkins Glen',year:'2024',d:''},
- {id:'plm25',pc:'2nd · LMP2',name:'Petit Le Mans',year:'2025',d:'Second place at Michelin Raceway Road Atlanta. Glass chequered flag on a glass sphere.'},
+ {id:'plm25',pc:'2nd · LMP2',name:'IMSA - Petit Le Mans',year:'2025',d:'Second place at Michelin Raceway Road Atlanta. Glass chequered flag on a glass sphere.'},
  {id:'rda26',pc:'Winner LMP2',name:'IMSA - Road America',year:'2026',d:''},
  {id:'mos26',pc:'Winner Overall',name:'IMSA - Mosport',year:'2026',d:''},
- {id:'dt26',pc:'2nd · LMP2',name:'Rolex 24 At Daytona',year:'2026',d:''},
+ {id:'dt26',pc:'2nd · LMP2',name:'IMSA - Rolex 24 At Daytona',year:'2026',d:''},
  {id:'gp2',pc:'First GP2 Victory',name:'GP2 - Bahrain',year:'2012',d:''},
  {id:'fr16',pc:'First Car Victory',name:'Formula Renault 1.6 - Spa',year:'2004',d:''},
  {id:'fr20lm',pc:'First FR2.0 Victory',name:'Formula Renault 2.0 - Le Mans',year:'2006',d:''},
@@ -127,7 +127,7 @@ const DATA=[
  {id:'vc24',pc:'Vice Champion LMP2',name:'European Le Mans Series',year:'2024',d:''},
  {id:'vc25',pc:'Vice Champion LMP2',name:'European Le Mans Series',year:'2025',d:''},
  {id:'alms26',pc:'3rd LMP2',name:'Asian Le Mans Series',year:'2025/2026',d:''},
- {id:'plm26',pc:'2nd · LMP2',name:'Petit Le Mans',year:'2026',d:'Second place at Michelin Raceway Road Atlanta, for the second year running.'}
+ {id:'plm26',pc:'2nd · LMP2',name:'IMSA - Petit Le Mans',year:'2026',d:'Second place at Michelin Raceway Road Atlanta, for the second year running.'}
 ];
 
 await document.fonts.load('800 40px "Barlow Condensed"').catch(()=>{});
