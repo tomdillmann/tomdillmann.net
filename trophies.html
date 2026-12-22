@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=35621a8b" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=35621a8b" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=35621a8b) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=35621a8b)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=4ada52f9" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=4ada52f9" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=4ada52f9) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=4ada52f9)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -344,7 +344,7 @@ function elmsVC(year){
  const LB0=985,LB1=1087,rAt=h=>{for(let i=1;i<prof.length;i++)if(prof[i][1]>=P(h)){const[a,b]=prof[i-1],[c,d]=prof[i];return a+(c-a)*(P(h)-b)/(d-b)}return prof.at(-1)[0]},LTH=P(LB1-LB0)*LG.elms.w/LG.elms.h/rAt((LB0+LB1)/2);
  const am=ctex(1024,1024,(x,W,H)=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#000';
   // the cut-out, traced by Tom on his photo (asymmetric): u round the body (0 = front, .25 = right side), h height
-  const hv=h=>H-(h-H0)/(H1-H0)*H,U=u=>W*u,CUT=[[-0.1,1130],[-0.1,1030.0],[-0.0852,1028.0],[-0.0708,1022.2],[-0.0573,1012.6],[-0.0452,999.6],[-0.0347,983.6],[-0.0261,965.0],[-0.0198,944.5],[-0.016,922.6],[-0.0147,900.0],[-0.0268,344.4],[-0.0265,324.0],[-0.0209,306.0],[-0.0092,295.8],[0.0112,290.2],[0.0264,289.7],[0.0698,292.7],[0.084,295.2],[0.1044,301.5],[0.1137,311.4],[0.1198,323.1],[0.1213,333.1],[0.1211,384.0],[0.1214,466.3],[0.1293,545.8],[0.1313,599.9],[0.14,989.5],[0.1397,1025.0],[0.1436,1048.0],[0.1487,1065.6],[0.1612,1079.4],[0.1801,1090.1],[0.19,1130]];
+  const hv=h=>H-(h-H0)/(H1-H0)*H,U=u=>W*u,CUT=[[-0.1326,1130],[-0.1326,1025.7],[-0.1147,1020.7],[-0.0971,1017.5],[-0.0823,1014.2],[-0.0704,1010.1],[-0.06,1004.4],[-0.0505,997.0],[-0.0422,988.0],[-0.0359,977.3],[-0.0285,965.0],[-0.0239,951.1],[-0.0268,344.4],[-0.0265,324.0],[-0.0209,306.0],[-0.0092,295.8],[0.0112,290.2],[0.0264,289.7],[0.0698,292.7],[0.084,295.2],[0.1044,301.5],[0.1137,311.4],[0.1198,323.1],[0.1213,333.1],[0.1211,384.0],[0.1214,466.3],[0.1293,545.8],[0.1313,599.9],[0.14,989.5],[0.1397,1025.0],[0.1436,1048.0],[0.1487,1065.6],[0.1612,1079.4],[0.1801,1090.1],[0.19,1130]];
   const path=()=>{x.beginPath();x.moveTo(U(CUT[0][0]),0);CUT.forEach(([u,h])=>x.lineTo(U(u),hv(h)));x.lineTo(U(CUT.at(-1)[0]),0);x.closePath()};
   path();x.fill();x.save();x.translate(W,0);path();x.fill();x.restore()},false);
  // ELMS logo pierced through the back wall, mirrored so it reads correctly from the front through the opening
@@ -411,8 +411,11 @@ function petitLM(year){
  g.add(new THREE.Mesh(fg,flagGlass));
  // frosted chequers + lettering, drawn in photo coordinates
  let cells='';const C=4,R=5;for(let r=0;r<R;r++)for(let c=0;c<C;c++)if((r+c)%2===1){const q=[[c/C,r/R],[(c+1)/C,r/R],[(c+1)/C,(r+1)/R],[c/C,(r+1)/R]].map(([u,v])=>P(u,v).join(','));cells+=`<polygon points="${q.join(' ')}"/>`}
- const frost=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${y0} ${wB} ${hB}" width="${wB*2}" height="${hB*2}"><g fill="#e8eef2" fill-opacity=".3">${cells}</g>
-  <g transform="rotate(-4 315 400)">${lgSVG('mra',260,372,108,'rgba(255,255,255,.62)')}</g></svg>`;
+ const frost=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${y0} ${wB} ${hB}" width="${wB*2}" height="${hB*2}"><defs><filter id="dl" x="-20%" y="-20%" width="140%" height="140%"><feMorphology operator="dilate" radius="11"/></filter>
+  <mask id="lm" maskUnits="userSpaceOnUse" x="${x0}" y="${y0}" width="${wB}" height="${hB}"><rect x="${x0}" y="${y0}" width="${wB}" height="${hB}" fill="#fff"/><g filter="url(#dl)"><g transform="rotate(-4 315 400)">${lgSVG('mra',260,372,108,'#000')}</g></g></mask></defs>
+  <g fill="#e8eef2" fill-opacity=".3" mask="url(#lm)">${cells}</g>
+  <g transform="rotate(-4 315 400)">${lgSVG('mra',260,372,108,'rgba(232,238,242,.34)')}</g></svg>`;
+ // Tom's photo: the chequers stop short all round the Michelin Raceway logo (clear glass gap), and the logo is the same faded frosted white as the squares
  const fm=new THREE.MeshStandardMaterial({map:svgTex(frost,wB*2,hB*2),transparent:true,depthWrite:false,roughness:.6,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2});
  g.add(new THREE.Mesh(fg,fm));
  // bright polished edge
@@ -1564,10 +1567,14 @@ const topY=o=>{o.updateMatrixWorld(true);let m=0;o.traverse(c=>{if(c.isMesh&&c.v
 const HLM=topY(leMans('2025'))*S;
 // real widths and base sizes in cm (sizes dashboard): the traced shape is warped so the body, the ears and the base reach them, the height stays CM
 // ref = where each traced model has them now, in its own units: base top yb, base half width rb, body radius rB, ear reach rE
-const SZ={dt26:{w:18,we:27,bh:10,bw:19},gp2:{w:16,we:26,bh:7,bw:12},vc24:{w:14.5,bh:7,bw:14.5},vc25:{w:14.5,bh:7,bw:14.5}};
+const SZ={dt26:{w:18,we:27,bh:10,bw:19},gp2:{w:16,we:26,bh:7,bw:12},alms26:{bh:2,bw:28},elms24:{w:23,we:35,bh:3.5,bw:19},fr35:{w:18,bh:3.1,bw:19.3},ind24:{w:21,bh:5,bw:24.5},ind25:{w:21,bh:5,bw:24.5},mos:{w:21.7},mos26:{bh:14,bw:23},pcc14:{w:25,we:37.3,bh:9.5,bw:20},rda26:{w:33.5,bh:9,bw:18},wg24:{w:18,bh:8,bw:19},vc24:{w:14.5,bh:7,bw:14.5},vc25:{w:14.5,bh:7,bw:14.5}};
 const SZREF=(()=>{const E=v=>v*.000473*1309/644,G=v=>v*.00085*482/975,V=v=>v*.000695,vc={yb:V(232),rb:V(197),rB:V(230)};
- return {dt26:{yb:E(140.4),rb:E(130.1),rB:E(137.5),rE:E(189.1)},gp2:{yb:G(209.1),rb:G(150),rB:G(184.1),rE:G(285.5)}}})();
+ return {dt26:{yb:E(140.4),rb:E(130.1),rB:E(137.5),rE:E(189.1)},gp2:{yb:G(209.1),rb:G(150),rB:G(184.1),rE:G(285.5)},
+  // measured on the current models, in cm (cm:1)
+  alms26:{cm:1,yb:2.7,rb:16.4,rB:13},elms24:{cm:1,yb:3.8,rb:10.4,rB:11.15,rE:17.35},fr35:{cm:1,yb:2.9,rb:9.65,rB:9.65},ind24:{cm:1,yb:9.5,rb:13.4,rB:10.85},ind25:{cm:1,yb:9.5,rb:13.4,rB:10.85},mos:{cm:1,yb:7.1,rb:8.6,rB:12.15},mos26:{cm:1,yb:5.2,rb:10.9,rB:10.35},pcc14:{cm:1,yb:10.5,rb:10.85,rB:13.45,rE:20.8},rda26:{cm:1,yb:7.7,rb:10.8,rB:17.15},wg24:{cm:1,yb:8.9,rb:9.95,rB:8.15}}})();
 function warpTo(g,ref,tg,cm){g.updateMatrixWorld(true);const H=topY(g),c=cm/H;
+ if(ref.cm)ref={yb:ref.yb/c,rb:ref.rb/c,rB:ref.rB/c,rE:ref.rE?ref.rE/c:0};
+ tg=Object.assign({bh:ref.yb*c,bw:2*ref.rb*c,w:2*ref.rB*c},ref.rE?{we:2*ref.rE*c}:{},tg);
  const yb1=tg.bh/c,ky0=yb1/ref.yb,ky1=(H-yb1)/(H-ref.yb),kb=tg.bw/2/c/ref.rb,kB=tg.w/2/c/ref.rB,rE1=tg.we?tg.we/2/c:0;
  const R=(r,base)=>base?r*kb:(r<=ref.rB||!ref.rE)?r*kB:ref.rB*kB+(r-ref.rB)*(rE1-ref.rB*kB)/(ref.rE-ref.rB);
  const Yw=y=>y<=ref.yb?y*ky0:yb1+(y-ref.yb)*ky1;
@@ -1577,7 +1584,7 @@ function warpTo(g,ref,tg,cm){g.updateMatrixWorld(true);const H=topY(g),c=cm/H;
  const units=new Map();g.traverse(o=>{if(!isDecal(o))return;let u=o;while(u.parent&&u.parent!==g)u=u.parent;units.set(u,1)});
  const rigid=new Set();for(const u of units.keys())u.traverse(o=>{if(o.isMesh)rigid.add(o)});
  const uc=new Map();for(const u of units.keys()){const bb=new THREE.Box3();u.traverse(o=>{if(o.isMesh){const q=o.geometry.clone();q.applyMatrix4(loc(o));q.computeBoundingBox();bb.union(q.boundingBox)}});
-  const ce=bb.getCenter(new THREE.Vector3()),base=bb.max.y<=ref.yb*1.02,r=Math.hypot(ce.x,ce.z),f=base?kb:kB,fr=r>1e-6?R(r,base)/r:f;uc.set(u,{ce,ne:new THREE.Vector3(ce.x*fr,Yw(ce.y),ce.z*fr),f})}
+  const ce=bb.getCenter(new THREE.Vector3()),base=bb.max.y<=ref.yb*1.02,r=Math.hypot(ce.x,ce.z),big=!base&&(bb.max.y-bb.min.y)>.4*(H-ref.yb),f=base?Math.min(kb,ky0):big?ky1:Math.min(kB,ky1),fr=r>1e-6?R(r,base)/r:f;uc.set(u,{ce,ne:new THREE.Vector3(ce.x*fr,Yw(ce.y),ce.z*fr),f})}
  const unitOf=o=>{let u=o;while(u.parent&&u.parent!==g)u=u.parent;return units.has(u)?u:null};
  const ms=[];g.traverse(o=>{if(o.isMesh)ms.push(o)});
  for(const m of ms){const geo=m.geometry.clone();geo.applyMatrix4(loc(m));geo.computeBoundingBox();const base=geo.boundingBox.max.y<=ref.yb*1.02;
