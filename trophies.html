@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=cf60b070" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=cf60b070" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=cf60b070) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=cf60b070)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=f75b3d7b" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=f75b3d7b" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=f75b3d7b) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=f75b3d7b)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -104,7 +104,7 @@ const DATA=[
  {id:'seb',pc:'Winner LMP2',name:'Sebring 12 Hours',year:'2025',d:'Rolex first place driver plate from the 73rd running of the Mobil 1 Twelve Hours of Sebring.'},
  {id:'lm26',pc:'Winner LMP2',name:'24 Hours of Le Mans',year:'2026',d:'A second Le Mans winner’s trophy, one year on.'},
  {id:'wing',pc:'Fastest driver averages of the season',name:'ELMS Goodyear Wingfoot Award',year:'2025',d:'European Le Mans Series season award: the gold Goodyear winged foot.'},
- {id:'bish',pc:'Driver\u2019s Champion LMP2',name:'IMSA Championship',year:'2024',d:'The IMSA championship trophy, for the 2024 LMP2 title.'},
+ {id:'bish',pc:'Driver Champion LMP2',name:'IMSA',year:'2024',d:'The IMSA championship trophy, for the 2024 LMP2 title.'},
  {id:'lmc',pc:'Driver Champion LMP3',name:'Michelin Le Mans Cup',year:'2022',d:'Polished cup with the open vertical slot.'},
  {id:'f3',pc:'Driver Champion',name:'German Formula 3',year:'2010',d:'German Formula 3 championship cup.'},
  {id:'fr35',pc:'Driver Champion',name:'Formula Renault 3.5',year:'2016',d:''},
@@ -116,17 +116,17 @@ const DATA=[
  {id:'rda26',pc:'Winner LMP2',name:'IMSA Road America',year:'2026',d:''},
  {id:'mos26',pc:'Winner Overall',name:'IMSA Mosport',year:'2026',d:''},
  {id:'dt26',pc:'2nd · LMP2',name:'Rolex 24 At Daytona',year:'2026',d:''},
- {id:'gp2',pc:'First GP2 Win, Bahrain',name:'GP2 Series',year:'2012',d:''},
- {id:'fr16',pc:'First Car Win, Spa',name:'Formula Renault 1.6',year:'2004',d:''},
- {id:'fr20lm',pc:'First FR2.0 Win, Le Mans',name:'Formula Renault 2.0',year:'2006',d:''},
+ {id:'gp2',pc:'First GP2 Victory',name:'GP2 Bahrain',year:'2012',d:''},
+ {id:'fr16',pc:'First Car Victory',name:'Formula Renault 1.6 Spa',year:'2004',d:''},
+ {id:'fr20lm',pc:'First FR2.0 Victory',name:'Formula Renault 2.0 Le Mans',year:'2006',d:''},
  {id:'elms24',pc:'Winner LMP2',name:'ELMS 4h of Le Castellet',year:'2024',d:''},
  {id:'mon15',pc:'3rd Place',name:'Formula Renault 3.5 Monaco',year:'2015',d:''},
  {id:'spa26',pc:'Winner LMP2',name:'ELMS 4h of Spa',year:'2026',d:''},
  {id:'sha15',pc:'Winner LMP2',name:'WEC 6h of Shanghai',year:'2015',d:''},
- {id:'pcc14',pc:'Le Castellet Winner',name:'Porsche Carrera Cup France',year:'2014',d:''},
+ {id:'pcc14',pc:'Winner',name:'Porsche Carrera Cup France Le Castellet',year:'2014',d:''},
  {id:'vc24',pc:'Vice Champion LMP2',name:'European Le Mans Series',year:'2024',d:''},
  {id:'vc25',pc:'Vice Champion LMP2',name:'European Le Mans Series',year:'2025',d:''},
- {id:'alms26',pc:'3rd in Championship · LMP2',name:'Asian Le Mans Series',year:'2025/2026',d:''},
+ {id:'alms26',pc:'3rd LMP2',name:'Asian Le Mans Series',year:'2025/2026',d:''},
  {id:'plm26',pc:'2nd · LMP2',name:'Petit Le Mans',year:'2026',d:'Second place at Michelin Raceway Road Atlanta, for the second year running.'}
 ];
 
@@ -1076,51 +1076,58 @@ const ATS_FRONT='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUE
 function f3Title(){
  // ATS Formel 3 Cup 2010, Gesamtsieger: rebuilt from Tom's seven photos. Units are pixels of the straight-on photo (IMG_0386), y up from the bottom of the marble.
  // The marble front with its plate, the marble sides and the medallion are the photos themselves (rectified); everything else is modelled.
- const g=new THREE.Group(),k=.0002,E=v=>v*k,L=a=>a.map(([r,y])=>[E(r),E(y)]),IY=y=>2107-y; // IY: photo y (px from top) to model y
+ const g=new THREE.Group(),k=.0002,E=v=>v*k,L=a=>a.map(([r,y])=>[E(r),E(y)]),IY=y=>2152-y; // IY: photo y (px from top) to model y
  const tl=u=>{const t=new THREE.TextureLoader().load(u);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;return t};
  const env=M.chrome.envMap;
  const chrome=new THREE.MeshStandardMaterial({color:0xeef0f3,metalness:1,roughness:.07,envMap:env,envMapIntensity:1,side:THREE.DoubleSide});
  const gold=new THREE.MeshStandardMaterial({color:0xe9c66c,metalness:1,roughness:.13,envMap:env,envMapIntensity:.95,side:THREE.DoubleSide});
- const bronze=new THREE.MeshStandardMaterial({color:0x5a4834,metalness:.9,roughness:.26,envMap:env,envMapIntensity:.85,side:THREE.DoubleSide});
- // black marble block: front from IMG_0378 (with the plate), sides and top from IMG_0382
- const BW=445,BH=202,BD=400,side=tl(ATS_SIDE);
+ const bronze=new THREE.MeshStandardMaterial({color:0x76603f,metalness:.9,roughness:.2,envMap:env,envMapIntensity:.85,side:THREE.DoubleSide});
+ // black marble block, 11 cm wide and 5 cm tall (Tom's measurements): front from IMG_0378 (with the plate), sides and top from IMG_0382
+ const BW=542,BH=247,BD=542,side=tl(ATS_SIDE);
  const mS=new THREE.MeshPhysicalMaterial({map:side,roughness:.2,clearcoat:.8,clearcoatRoughness:.12}),mF=new THREE.MeshPhysicalMaterial({map:tl(ATS_FRONT),roughness:.22,clearcoat:.7,clearcoatRoughness:.15});
  const blk=new THREE.Mesh(new THREE.BoxGeometry(E(BW),E(BH),E(BD)),[mS,mS,mS,mS,mF,mS]);blk.position.y=E(BH/2);g.add(blk);
  // gold collar on the marble: flat foot ring, dome, bead and top ring that takes the stem
- g.add(lathe(L([[0,BH],[170,BH],[172,BH+6],[172,BH+16],[166,BH+22],[160,BH+32],[158,BH+60],[155,BH+90],[149,BH+108],[140,BH+117],[132,BH+122],[132,BH+138],[127,BH+143],[130,BH+150],[130,BH+174],[118,BH+181],[112,BH+185],[0,BH+185]]),gold,128));
- // bronze stem core (photo IMG_0386 widths)
- const core=[[112,1720],[100,1690],[80,1600],[70,1500],[65,1400],[60,1320],[55,1245]].map(([r,y])=>[r,IY(y)]);
+ // widths of the lower parts scaled to the marble (11 cm): the straight-on photo shrank them against the cup
+ g.add(lathe(L([[0.0,BH],[207.4,BH],[209.8,BH+6],[209.8,BH+16],[202.5,BH+22],[195.2,BH+32],[192.8,BH+60],[189.1,BH+90],[181.8,BH+108],[170.8,BH+117],[161.0,BH+122],[161.0,BH+138],[154.9,BH+143],[158.6,BH+150],[158.6,BH+174],[144.0,BH+181],[136.6,BH+185],[0.0,BH+185]]),gold,128));
+ // bronze stem core
+ const core=[[136,432],[131,500],[129,600],[127,700],[118,790],[100,860],[86,907]]; // close-up IMG_0387, model units
  g.add(lathe(L([[0,core[0][1]],...core,[0,core[core.length-1][1]]]),bronze,96));
  const rC=y=>{for(let i=1;i<core.length;i++){const[a,b]=core[i-1],[c,d]=core[i];if(y>=b&&y<=d)return a+(c-a)*(y-b)/(d-b)}return y<core[0][1]?core[0][0]:core[core.length-1][0]};
- // the stem is one twisted bronze casting: three sharp-edged lobes spiral up the core and break free at the top as pointed tips beside the cup (IMG_0378, 0383, 0386)
- {const y0=IY(1712),y1=IY(1245),y2=IY(1140),NY=140,NA=240,TW=Math.PI*1.1,pos=[],idx=[];
-  const wrap=a=>{const P=Math.PI*2/3;a=((a%P)+P)%P;return a>P/2?a-P:a};
-  for(let i=0;i<=NY;i++){const y=y0+(y2-y0)*i/NY,u=(y-y0)/(y1-y0),top=y>y1?(y-y1)/(y2-y1):0;
-   const base=y<=y1?rC(y)+1:rC(y1)*(1-top)*(1-top),amp=(y<=y1?10+48*Math.min(1,u*1.3):58+150*Math.pow(top,.8))*Math.min(1,u*5)*(i===NY?0:1),tw=TW*u;
-   const sharp=1+top*5;
-   for(let j=0;j<=NA;j++){const a=j/NA*Math.PI*2,p=wrap(a-tw-.35),w=p<0?.16:.62,gg=Math.exp(-(p*p)/(w*w*.5)*sharp),r=base+amp*gg;
-    pos.push(E(r)*Math.cos(a),E(y+top*45*gg),E(r)*Math.sin(a))}}
-  for(let i=0;i<NY;i++)for(let j=0;j<NA;j++){const a=i*(NA+1)+j,b2=a+NA+1;idx.push(a,b2,a+1,a+1,b2,b2+1)}
-  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();g.add(new THREE.Mesh(geo,bronze))}
+ // the bronze stem from Tom's close-up (IMG_0387): a near-straight core, and two broad bands spiralling up it (lower edge standing proud, upper edge running into the core)
+ // that peel off at the top into pointed tips around the cup foot
+ {const NT=160,NS=20,T=-Math.PI*1.35,yb=485,yt=895,W=100;
+  // only two ends, seen from the front: a big tip on the right and a small one on the left (Tom)
+  for(const [thE,LIFT,TOP,RISE] of[[.55,135,1,90],[2.75,60,.95,55]]){const th0=thE-T,pos=[],idx=[];
+   const P=(t,s,inner)=>{const tp=t>.8?(t-.8)/.2:0,yc=yb+(yt*TOP-yb)*t+tp*tp*RISE,w=W*(t<.06?t/.06:1)*(1-Math.pow(tp,2.2)),y=yc+s*w/2,
+     lift=LIFT*Math.pow(tp,1.5),prot=(10+34*Math.min(1,t/.6))*Math.pow(Math.min(1,(1-s)/.9),.6),rc=rC(Math.min(y,IY(1245))),
+     r=inner?rc-2+lift:rc+lift+prot+(lift>0?6:0),th=th0+T*t-s*.12;return[E(r)*Math.cos(th),E(y),E(r)*Math.sin(th)]};
+   for(const inner of[0,1])for(let i=0;i<=NT;i++)for(let j=0;j<=NS;j++)pos.push(...P(i/NT,-1+2*j/NS,inner));
+   const n=(NT+1)*(NS+1),id=(k,i,j)=>k*n+i*(NS+1)+j;
+   for(const k of[0,1])for(let i=0;i<NT;i++)for(let j=0;j<NS;j++){const a=id(k,i,j),b2=id(k,i+1,j),c=id(k,i+1,j+1),d=id(k,i,j+1);k?idx.push(a,b2,c,a,c,d):idx.push(a,c,b2,a,d,c)}
+   for(const j of[0,NS])for(let i=0;i<NT;i++){const a=id(0,i,j),b2=id(0,i+1,j),c=id(1,i+1,j),d=id(1,i,j);idx.push(a,b2,c,a,c,d)} // the two long edges
+   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();const rm=new THREE.Mesh(geo,bronze);rm.userData.stem=1;g.add(rm)}}
  // gold ring under the cup
- g.add(lathe(L([[0,IY(1245)],[70,IY(1245)],[88,IY(1238)],[92,IY(1228)],[92,IY(1200)],[94,IY(1192)],[90,IY(1185)],[70,IY(1180)],[62,IY(1170)],[0,IY(1170)]]),gold,96));
+ g.add(lathe(L([[0,IY(1245)],[78.4,IY(1245)],[98.6,IY(1238)],[103.0,IY(1228)],[103.0,IY(1200)],[105.3,IY(1192)],[100.8,IY(1185)],[78.4,IY(1180)],[69.4,IY(1170)],[0,IY(1170)]]),gold,96));
  // polished cup, thin wall with a rolled rim (photo IMG_0386 widths)
  const cup=[[60,1168],[90,1150],[125,1120],[182,1050],[247,950],[297,850],[333,750],[358,650],[375,550],[385,450],[392,360],[395,340]].map(([r,y])=>[r,IY(y)]);
  const inn=cup.slice(2).reverse().map(([r,y])=>[r-5,y]);
  g.add(lathe(L([[0,IY(1168)],...cup,[397,IY(336)],[396,IY(332)],[391,IY(332)],...inn,[0,IY(1110)]]),chrome,160));
  // lid (IMG_0385, scaled to the cup rim): overhanging lip, concave cone, flat top
  const ly=IY(332);
- g.add(lathe(L([[0,ly],[392,ly],[399,ly+3],[400,ly+14],[396,ly+19],[370,ly+22],[320,ly+45],[262,ly+93],[185,ly+152],[130,ly+210],[108,ly+240],[103,ly+248],[96,ly+252],[0,ly+253]]),chrome,160));
- const lt=ly+253;
+ const LK=247/253; // lid 5 cm tall (Tom)
+ g.add(lathe(L([[0,ly],[392,ly],[399,ly+3*LK],[400,ly+14*LK],[396,ly+19*LK],[370,ly+22*LK],[320,ly+45*LK],[262,ly+93*LK],[185,ly+152*LK],[130,ly+210*LK],[108,ly+240*LK],[103,ly+248*LK],[96,ly+252*LK],[0,ly+253*LK]]),chrome,160));
+ const lt=ly+247;
  // finial: boss, slim neck and a small cup holding the wreath
- g.add(lathe(L([[0,lt],[30,lt],[30,lt+6],[24,lt+10],[11,lt+14],[9,lt+40],[10,lt+52],[22,lt+62],[24,lt+68],[0,lt+68]]),chrome,64));
+ const FK=10/68; // 0.2 cm neck: 41 + 5 + 0.2 + 8 = 54.2 cm overall (Tom)
+ g.add(lathe(L([[0,lt],[30,lt],[30,lt+6*FK],[24,lt+10*FK],[11,lt+14*FK],[9,lt+40*FK],[10,lt+52*FK],[22,lt+62*FK],[24,lt+68*FK],[0,lt+68*FK]]),chrome,64));
+ const wr=new THREE.Group();g.add(wr);
  // ATS Formel 3 Cup medallion (the disc from the photo) in a laurel wreath
  const mc=lt+216,MR=131;
  {const disc=new THREE.Mesh(new THREE.CylinderGeometry(E(MR),E(MR),E(12),96),[chrome,new THREE.MeshStandardMaterial({color:0x5c5e62,metalness:.6,roughness:.4}),new THREE.MeshStandardMaterial({color:0x5c5e62,metalness:.6,roughness:.4})]);
-  disc.rotation.x=Math.PI/2;disc.position.set(0,E(mc),0);g.add(disc);
+  disc.rotation.x=Math.PI/2;disc.position.set(0,E(mc),0);wr.add(disc);
   // the medallion art from the photo sits on its own front face
-  const face=new THREE.Mesh(new THREE.CircleGeometry(E(MR-1),96),new THREE.MeshStandardMaterial({color:0xdfe3ea,map:tl(ATS_MED),metalness:.15,roughness:.55,envMap:env,envMapIntensity:.3}));face.position.set(0,E(mc),E(6.2));g.add(face);
-  const rim=new THREE.Mesh(new THREE.TorusGeometry(E(MR+2),E(6),10,96),chrome);rim.position.set(0,E(mc),0);g.add(rim)}
+  const face=new THREE.Mesh(new THREE.CircleGeometry(E(MR-1),96),new THREE.MeshStandardMaterial({color:0xdfe3ea,map:tl(ATS_MED),metalness:.15,roughness:.55,envMap:env,envMapIntensity:.3}));face.position.set(0,E(mc),E(6.2));wr.add(face);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(E(MR+2),E(6),10,96),chrome);rim.position.set(0,E(mc),0);wr.add(rim)}
  // laurel leaves: pointed, curled, a raised rib, hammered finish; six up each side from the base, open at the top
  {const lf=new THREE.Shape();lf.moveTo(0,0);lf.bezierCurveTo(.32,.18,.34,.62,0,1);lf.bezierCurveTo(-.3,.62,-.3,.18,0,0);
   const lg=new THREE.ShapeGeometry(lf,12);{const p=lg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,.18*x*x*4+.12*Math.sin(y*Math.PI))}lg.computeVertexNormals()}
@@ -1128,9 +1135,24 @@ function f3Title(){
   const L1=E(132),W1=E(135);
   for(const sd of[-1,1])for(let i=0;i<6;i++){const a=-Math.PI/2+.32+i*.43,rr=E(MR+28),m=new THREE.Mesh(lg,lm);
    m.scale.set(W1*(i>3?.85:1),L1*(i>3?.9:1),W1);m.position.set(sd*Math.cos(a)*rr,E(mc)+Math.sin(a)*rr,E(-4+i*.5));
-   m.rotation.set(0,sd*.25,sd>0?a:-a);m.rotateZ(sd>0?-.15:.15);g.add(m)}
-  for(const sd of[-1,1]){const m=new THREE.Mesh(lg,lm);m.scale.set(W1*.9,L1*1.05,W1);m.position.set(sd*E(18),E(mc-MR-8),E(6));m.rotation.set(-.2,0,-sd*1.25);g.add(m)}}
- g.userData.h=E(lt+438);return g;
+   m.rotation.set(0,sd*.25,sd>0?a:-a);m.rotateZ(sd>0?-.15:.15);wr.add(m)}
+  for(const sd of[-1,1]){const m=new THREE.Mesh(lg,lm);m.scale.set(W1*.9,L1*1.05,W1);m.position.set(sd*E(18),E(mc-MR-8),E(6));m.rotation.set(-.2,0,-sd*1.25);wr.add(m)}}
+ // the laurel with its medallion is 8 cm tall and 8 cm across (Tom): fit it uniformly and stand it on the neck
+ {const bb=new THREE.Box3().setFromObject(wr),sz=bb.getSize(new THREE.Vector3()),sc=Math.min(E(395)/sz.y,E(395)/sz.x);wr.scale.setScalar(sc);
+  const bb2=new THREE.Box3().setFromObject(wr);wr.position.y+=E(lt+10)-bb2.min.y;}
+ // Tom's measurements (cm): marble 5, gold collar 4.5, bronze stem 13.5 (without the tips), top gold ring 1.7, cup 16 across, rim 41 from the floor (that leaves 16.3 for the cup against the 17 measured, the cup foot sits inside the ring).
+ // At 16 cm for the rim (790 units) 1 cm is 49.4 units: each section is mapped upright onto its measured height, the stem tips follow the stem's own scale
+ {const C=790/16,src=[0,BH,BH+185,IY(1245),IY(1168),IY(332)],dst=[0,5*C,9.5*C,23*C,24.7*C,41*C];
+  const map=(y,stem)=>{const u=y/k;let q=1;if(stem){const s0=src[2],s1=src[3],d0=dst[2],d1=dst[3];return E(d0+(u-s0)*(d1-d0)/(s1-s0))}
+   while(q<src.length-1&&u>src[q])q++;if(u>src[src.length-1])return E(u+dst[dst.length-1]-src[src.length-1]);const s0=src[q-1],s1=src[q],d0=dst[q-1],d1=dst[q];return E(d0+(u-s0)*(d1-d0)/(s1-s0))};
+  g.updateMatrixWorld(true);const ms=[];g.traverse(o=>{if(o.isMesh&&o!==blk)ms.push(o)});
+  for(const o of ms){const gg=o.geometry.clone();gg.applyMatrix4(o.matrixWorld);const p=gg.attributes.position;let st=false;
+   // stretch the normals with the same local vertical scale (recomputing them would show the lathe seams)
+   const nn=gg.attributes.normal,h=1e-5;
+   for(let i=0;i<p.count;i++){const y=p.getY(i),sy=(map(y+h,o.userData.stem)-map(y-h,o.userData.stem))/(2*h);p.setY(i,map(y,o.userData.stem));
+    if(nn){const v=new THREE.Vector3(nn.getX(i),nn.getY(i)/sy,nn.getZ(i)).normalize();nn.setXYZ(i,v.x,v.y,v.z)}}o.geometry=gg;o.position.set(0,0,0);o.rotation.set(0,0,0);o.scale.set(1,1,1);if(o.parent!==g)g.add(o)}
+  g.userData.h=map(E(lt+10+395))}
+ return g;
 }
 
 function f3TitleOld(){
@@ -1495,7 +1517,8 @@ function namePlate(w,h,bg,ink,rows,metal=.6,rough=.35,bevel=true){
 // chrome knopped stem, black block base with the burgundy/gold plate (from Tom's photo of the crate, px units, y up)
 function fr16Cup(){
  const g=new THREE.Group(),up=new THREE.Group(),k=.001245,P=v=>v*k;
- const blk=new THREE.MeshPhysicalMaterial({color:0x101012,roughness:.3,clearcoat:.6});
+ // black marble block (Tom), the real marble from his F3 Cup photos
+ const blk=new THREE.MeshPhysicalMaterial({map:(()=>{const q=new THREE.TextureLoader().load(ATS_SIDE);q.colorSpace=THREE.SRGBColorSpace;q.anisotropy=aniso;return q})(),roughness:.2,clearcoat:.8,clearcoatRoughness:.12});
  g.add(at(box(P(172.5),P(115),P(172.5),blk),0,P(57.5),0));
  g.add(at(namePlate(P(145),P(80),'#5a1a1c','#d9b866',[['Super  Meeting  2004','italic 600 92px "Times New Roman",Times,serif',.27,.86],['RACING FESTIVAL','600 104px "Times New Roman",Times,serif',.5,.9],['Formula Renault 1600','600 94px "Times New Roman",Times,serif',.72,.9],['Winner','italic 600 92px "Times New Roman",Times,serif',.93,.4]],.25,.5,false),0,P(57.5),P(86.25)+.0007));
  const sil=new THREE.MeshStandardMaterial({color:0xdfe1e5,metalness:1,roughness:.12,envMap:M.chrome.envMap,side:THREE.DoubleSide});
@@ -1648,7 +1671,7 @@ if(PH){const MP={'3,0':[5,0],'3,1':[5,1],'3,2':[4,0],'2,0':[4,1],'2,1':[3,0],'2,
  for(const k in layout){const [b,x]=layout[k],c=Math.round(x/SEC)+1,o=x-(c-1)*SEC,[nb,nc]=MP[b+','+c];layout[k]=[nb,(nc-.5)*SEC+o]}}
 const S=1.06;const pick=[];
 // real heights in cm (dashboard), measured to the highest point of each trophy, ears included; the 2025 Le Mans trophy (46 cm) sets the scale
-const CM={alms26:33.5,bish:43,dt26:40,elms24:57,f3:50,fr16:45,fr20lm:45,fr20mc:40,fr35:39,gp2:37,ind24:46.8,ind25:46.8,lmc:50,mon15:33,mos:54,mos26:54,pcc14:75.5,plm25:49,plm26:49,rda26:53.5,seb:35.5,sha15:60,spa26:50,vc24:42,vc25:42,wg24:40,wing:33},CM_BASE=46;
+const CM={alms26:33.5,bish:43,dt26:40,elms24:57,f3:54.2,fr16:45,fr20lm:45,fr20mc:40,fr35:39,gp2:37,ind24:46.8,ind25:46.8,lmc:50,mon15:33,mos:54,mos26:54,pcc14:75.5,plm25:49,plm26:49,rda26:53.5,seb:35.5,sha15:60,spa26:50,vc24:42,vc25:42,wg24:40,wing:33},CM_BASE=46;
 const topY=o=>{o.updateMatrixWorld(true);let m=0;o.traverse(c=>{if(c.isMesh&&c.visible&&c.geometry){c.geometry.computeBoundingBox();const b=c.geometry.boundingBox.clone().applyMatrix4(c.matrixWorld);if(b.max.y>m)m=b.max.y}});return m};
 const HLM=topY(leMans('2025'))*S;
 // real widths and base sizes in cm (sizes dashboard): the traced shape is warped so the body, the ears and the base reach them, the height stays CM
@@ -1756,7 +1779,7 @@ function hit(e){const r=renderer.domElement.getBoundingClientRect();mp.set((e.cl
 renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];touched=true;anim=null;$('hint').style.opacity=0});
 renderer.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const t=hit(e);if(t>=0)show(t)}down=null});
 const tip=$('tip');
-renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||down){tip.style.opacity=0;return}const t=hit(e);renderer.domElement.style.cursor=t>=0?'pointer':'grab';if(t>=0){tip.textContent=DATA[t].name+' · '+DATA[t].year;tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.style.opacity=1}else tip.style.opacity=0});
+renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||down){tip.style.opacity=0;return}const t=hit(e);renderer.domElement.style.cursor=t>=0?'pointer':'grab';if(t>=0){tip.textContent=DATA[t].name+' - '+DATA[t].year;tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.style.opacity=1}else tip.style.opacity=0});
 controls.addEventListener('start',()=>{idle=0});
 
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);wake(500)});
