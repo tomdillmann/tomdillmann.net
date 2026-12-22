@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=8a219d97" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=8a219d97" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=8a219d97) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=8a219d97)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=be2e41a3" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=be2e41a3" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=be2e41a3) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=be2e41a3)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -1307,9 +1307,11 @@ function imsaChamp(){
  // engraved serif lettering directly on the lower body (no separate plate): rule line, 2024 / LE MANS PROTOTYPE 2 / DRIVER CHAMPION, two screws
  // the class label is a separate aluminium plate, curved and leaning with the body, two screws beside the year
  {const ry=289;
-  const pl=alPlate(R(ry)*1.05,R(118),{t:.0012,screws:[[.08,.55],[.92,.45]],map:ctex(1024,Math.round(1024*118/(314*1.05)),(x,W,H)=>{const gr=x.createLinearGradient(0,0,W,0);[[0,'#8e9197'],[.3,'#e4e6e9'],[.55,'#f6f7f8'],[.8,'#c4c7cc'],[1,'#8a8d93']].forEach(([o,c])=>gr.addColorStop(o,c));x.fillStyle=gr;x.fillRect(0,0,W,H);const ink='rgba(28,29,33,.95)';x.fillStyle=ink;x.strokeStyle=ink;x.textAlign='center';const ser='"Times New Roman",Times,Georgia,serif';
+  const pl=alPlate(R(ry)*1.05,R(118),{t:.0012,screws:[[.08,.55],[.92,.45]],map:ctex(1024,Math.round(1024*118/(314*1.05)),(x,W,H)=>{const gr=x.createLinearGradient(0,0,W,0);[[0,'#6f7278'],[.18,'#c9ccd1'],[.42,'#f2f3f5'],[.6,'#b5b8be'],[.82,'#e4e6e9'],[1,'#6c6f75']].forEach(([o,c])=>gr.addColorStop(o,c));x.fillStyle=gr;x.fillRect(0,0,W,H);const ink='rgba(28,29,33,.95)';x.fillStyle=ink;x.strokeStyle=ink;x.textAlign='center';const ser='"Times New Roman",Times,Georgia,serif';
    const line=(t,y,px,tw)=>{x.font=`700 ${px}px ${ser}`;const m=x.measureText(t).width,sx=tw?W*tw/m:1;x.save();x.translate(W/2,y);x.scale(sx,1);x.fillText(t,0,0);x.restore()};
    line('2024',H*.3,H*.2);line('LE MANS PROTOTYPE 2',H*.58,H*.19,.52);line('DRIVER CHAMPION',H*.85,H*.19,.47)})});
+  // the label plate is chrome too (Tom): mirror-polished face and edges, the black lettering stays
+  pl.traverse(o=>{if(!o.isMesh||o.parent!==pl)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.isMeshStandardMaterial&&m!==scrM&&m!==slotM){m.metalness=1;m.roughness=.06;m.envMapIntensity=1;if(!m.map)m.color.set(0xf4f4f6)}})});
   // conform the plate to the flared body: every vertex wraps onto the lathe profile at its own height (Tom: label follows the base shape)
   const P0=prof.map(([r,y])=>[r/s,1880-(y-y0)/s]);const rAt=yy=>{for(let i=1;i<P0.length;i++){const[a,b]=[P0[i-1],P0[i]];if((yy-a[1])*(yy-b[1])<=0&&a[1]!==b[1]){const t=(yy-a[1])/(b[1]-a[1]);return a[0]+(b[0]-a[0])*t}}return P0[0][0]};
   const yc=Y(1775.9)+y0; // centred on the flared lower part of the body (Tom)pl.updateMatrixWorld(true);
@@ -1318,7 +1320,7 @@ function imsaChamp(){
    gg.computeVertexNormals();o.geometry=gg;o.matrixAutoUpdate=false;o.matrix.identity();o.matrixWorld.identity()});
   const flat=[];pl.traverse(o=>{if(o.isMesh)flat.push(o)});flat.forEach(o=>{o.matrixAutoUpdate=true;o.position.set(0,0,0);o.rotation.set(0,0,0);o.scale.set(1,1,1);g.add(o)})}
  // satin swirl on top with "2024"
- const sat=new THREE.MeshStandardMaterial({color:0xdcdde2,metalness:1,roughness:.32,side:THREE.DoubleSide,envMap:M.chrome.envMap,envMapIntensity:.6});
+ const sat=new THREE.MeshStandardMaterial({color:0xf4f4f6,metalness:1,roughness:.06,side:THREE.DoubleSide,envMap:M.chrome.envMap,envMapIntensity:1}); // top swirl is polished chrome (Tom)
  const top=Y(412)+y0;
  g.add(at(cyl(R(180),R(180),R(30),pm,96),0,top+R(15),0));
  const tp=top+R(30),hs=R(333);
