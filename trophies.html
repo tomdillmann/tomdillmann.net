@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=fbdd649e" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=fbdd649e" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=fbdd649e) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=fbdd649e)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=b8a5423f" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=b8a5423f" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=b8a5423f) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=b8a5423f)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -302,7 +302,8 @@ function lmCup(mat=M.blueMetal,l1='LE MANS CUP',l2='2022',pl='LE MANS CUP · 202
 // ELMS vice-champion vase: traced from Tom's photo (px, bottom = 0)
 const ELMS_LOGO=null;
 function elmsVC(year){
- const outerC=()=>{const m=M.chrome.clone();m.color=new THREE.Color(0xb4b7bc);m.envMapIntensity=.8;return m};
+ // same polished-silver finish as the Monaco cup (Tom): a touch softer than mirror chrome
+ const outerC=()=>{const m=M.chrome.clone();m.color=new THREE.Color(0xdcdee2);m.roughness=.1;m.envMapIntensity=1;return m};
  const g=new THREE.Group(),k=.000695,P=v=>v*k;
  // real sizes (dashboard): collar height and width, body width at the top; the body flares out at the bottom to meet the collar top. Heights stay in the traced px of the body, so the cut and the logo keep their proportions
  const Z=SZ['vc'+year.slice(2)]||SZ.vc24,HT=CM['vc'+year.slice(2)]||42,hc=Z.bh*948/(HT-Z.bh),cpx=HT/(hc+948),hs=hc/232,kc=Z.bw/2/cpx/197,kB=Z.w/2/cpx/230,rJ=150*kc,off=P(hc-232);
@@ -352,7 +353,7 @@ function elmsVC(year){
   // back radius ~P(165) at that height: logo aspect 652/240 -> arc width in u
   const wu=LTH/(2*Math.PI);
   x.save();x.translate(W*(.5+wu/2),y0);x.scale(-1,1);x.drawImage(t,0,0,t.width,t.height*.54,0,0,W*wu,hgt*.54);x.restore();am.needsUpdate=true};im.src=LG.elms.uri}
- const outer=M.chrome.clone();outer.color=new THREE.Color(0xb4b7bc);outer.envMapIntensity=.8;outer.alphaMap=am;outer.alphaTest=.5;outer.side=THREE.FrontSide;
+ const outer=outerC();outer.alphaMap=am;outer.alphaTest=.5;outer.side=THREE.FrontSide;
  const inner=new THREE.MeshStandardMaterial({color:0x5c5f64,metalness:1,roughness:.32,alphaMap:am,alphaTest:.5,side:THREE.BackSide,envMap:M.chrome.envMap});
  bg.add(lathe(prof,outer,256,0));
  bg.add(lathe(prof.map(([r,h])=>[r-.0022,h]),inner,256,0));
