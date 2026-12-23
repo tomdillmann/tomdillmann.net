@@ -7,6 +7,12 @@ const CHROME_LITE = /[?&]chromelite=1/.test(location.search) ||
   (/Chrome\//.test(ua) && !/HeadlessChrome|Edg\/|OPR\//.test(ua) && !matchMedia('(pointer:coarse)').matches);
 if (CHROME_LITE) {
   document.documentElement.classList.add('chrome-lite');
+  // draw the procedural 2D textures on the CPU: a GPU canvas replays every drawing step on the
+  // graphics chip when it is uploaded, and on Apple chips that long replay makes Chrome drop the 3D
+  if (!/gpucanvas/.test(location.search)) {
+    const g2 = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, o) { return g2.call(this, type, type === '2d' ? Object.assign({ willReadFrequently: true }, o) : o); };
+  }
   // keep a small log of the 3D start-up in localStorage ('twlog'), so a crash can be traced afterwards
   (() => {
     const L = [], t0 = performance.now();
@@ -115,12 +121,19 @@ if (CHROME_LITE && !/nowarm/.test(DBG)) {
     const warm = async (scene, camera) => {
       const meshes = [];
       scene.traverse(o => { if ((o.isMesh || o.isLine || o.isPoints || o.isSprite) && o.visible) meshes.push(o); });
-      const texs = new Set();
-      meshes.forEach(m => (Array.isArray(m.material) ? m.material : [m.material]).forEach(mt => { for (const k in mt) { const v = mt[k]; if (v && v.isTexture && v.image) texs.add(v); } }));
+      const texs = new Set(), who = new Map();
+      meshes.forEach(m => (Array.isArray(m.material) ? m.material : [m.material]).forEach(mt => { for (const k in mt) { const v = mt[k]; if (v && v.isTexture && v.image) { texs.add(v); if (!who.has(v)) { let p = m, n = ''; for (let q = 0; p && q < 3; q++, p = p.parent) n = (p.name || p.type) + (n ? '>' + n : ''); who.set(v, k + '@' + mt.type + '@' + n); } } } }));
       if (scene.environment && scene.environment.isTexture) texs.delete(scene.environment);
       lg('warm meshes ' + meshes.length + ' textures ' + texs.size);
       let i = 0;
-      for (const t of texs) { r.initTexture(t); if (++i % 4 === 0) { r.getContext().flush(); await raf(); } }
+      for (const t of texs) {
+        const im = t.image || {}, w = im.width || im.videoWidth || 0, h = im.height || im.videoHeight || 0;
+        lg('tex#' + (++i) + ' ' + (t.isDataTexture ? 'data' : (im.constructor && im.constructor.name)) + ' ' + w + 'x' + h + ' "' + (t.name || '') + '" mip=' + t.generateMipmaps + ' aniso=' + t.anisotropy + ' cs=' + t.colorSpace + ' fmt=' + t.format + ' type=' + t.type + ' ' + who.get(t));
+        const t0 = performance.now();
+        (window.__twTexs = window.__twTexs || []).push(t);
+        r.initTexture(t); const t1 = performance.now(); r.getContext().flush(); await raf();
+        const dt = performance.now() - t0; if (dt > 300) lg('  slow ' + Math.round(dt) + 'ms (upload ' + Math.round(t1 - t0) + 'ms)');
+      }
       await raf(); lg('warm textures done');
       meshes.forEach(m => m.visible = false);
       const rt = new T.WebGLRenderTarget(128, 128);

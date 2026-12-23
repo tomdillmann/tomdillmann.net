@@ -86,7 +86,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <div id="load"><div>Polishing the silverware…<b></b></div></div>
 
 <script type="importmap">
-{"imports":{"three":"/assets/three/three-site.js?v=10","three/addons/":"/assets/three/jsm/"}}
+{"imports":{"three":"/assets/three/three-site.js?v=12","three/addons/":"/assets/three/jsm/"}}
 </script>
 <script type="module">
 import * as THREE from 'three';
@@ -1366,7 +1366,7 @@ function sebring(){
    sbX.globalCompositeOperation='source-over';
    // bump: flat outside, fine horizontal grooves inside the engraving
    bmX.fillStyle='#808080';bmX.fillRect(0,0,W,W);const m=document.createElement('canvas');m.width=m.height=W;const mx=m.getContext('2d');mx.drawImage(im,0,0,W,W);mx.globalCompositeOperation='source-in';
-   for(let y=0;y<W;y++){const v=90+Math.random()*90|0;mx.fillStyle=`rgb(${v},${v},${v})`;mx.fillRect(0,y,W,1)}bmX.drawImage(m,0,0);
+   {const v=90+Math.random()*90|0;mx.fillStyle=`rgb(${v},${v},${v})`;mx.fillRect(0,W-1,W,1)}bmX.drawImage(m,0,0);
    sbT.needsUpdate=bmT.needsUpdate=true;window.__wake&&window.__wake(300)};
   im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(SVGD.seb.replace('ROLEXIMG',ROLEX_G).replace('WTIMG',WT_MONO_G).replace(/data:[^"]*|INK/g,m=>m==='INK'?ENGRAVE:m))}
  const sbM=engM(sbT);sbM.bumpMap=bmT;sbM.bumpScale=.35;
