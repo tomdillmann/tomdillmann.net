@@ -1707,7 +1707,7 @@ function norisring(){
  const gc=L.load(NOR_GLOBE_COL,wk),gr=L.load(NOR_GLOBE_ROUGH,wk);gc.colorSpace=THREE.SRGBColorSpace;gc.anisotropy=8;
  const gm=new THREE.MeshPhysicalMaterial({color:0xffffff,map:gc,metalness:1,roughness:1,roughnessMap:gr,envMap:M.chrome.envMap,envMapIntensity:.75});
  const gs=new THREE.Mesh(new THREE.SphereGeometry(C(4),96,64),gm);gs.position.y=C(31.8+4);gs.rotation.y=-Math.PI/2-.19;gs.rotation.x=.12;g.add(gs);
- g.userData.hRef=C(39.8);
+ g.userData.hRef=C(39.8);g.userData.h=C(39.8);
  return g;
 }
 function f3cup(mark='F3',l1='GERMAN F3 CHAMPIONSHIP',l2='2010',plate=null){
