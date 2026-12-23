@@ -7,6 +7,28 @@ const CHROME_LITE = /[?&]chromelite=1/.test(location.search) ||
   (/Chrome\//.test(ua) && !/HeadlessChrome|Edg\/|OPR\//.test(ua) && !matchMedia('(pointer:coarse)').matches);
 if (CHROME_LITE) {
   document.documentElement.classList.add('chrome-lite');
+  // keep a small log of the 3D start-up in localStorage ('twlog'), so a crash can be traced afterwards
+  (() => {
+    const L = [], t0 = performance.now();
+    const log = s => { L.push(Math.round(performance.now() - t0) + ' ' + s); if (L.length > 300) L.splice(0, 50); try { localStorage.setItem('twlog', JSON.stringify(L)); } catch (e) {} };
+    window.__twlog = log; log('start ' + location.search);
+    const og = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, o) {
+      const g = og.call(this, type, o);
+      if (!g || !/webgl/.test(type) || g.__tw) return g;
+      g.__tw = 1; let np = 0, nt = 0, fr = 0, dc = 0;
+      log('ctx ' + type + ' ' + JSON.stringify(o || {}));
+      this.addEventListener('webglcontextlost', () => log('LOST frames=' + fr + ' progs=' + np + ' tex=' + nt));
+      const lp = g.linkProgram.bind(g); g.linkProgram = p => { np++; lp(p); if (np % 10 == 0) log('link ' + np); };
+      const ti = g.texImage2D.bind(g); g.texImage2D = function (...a) { nt++; const x = a[a.length - 1]; const w = x && (x.width || x.naturalWidth); if (w > 512) log('tex ' + w + 'x' + (x.height || x.naturalHeight)); return ti(...a); };
+      const rs = g.renderbufferStorageMultisample.bind(g); g.renderbufferStorageMultisample = function (...a) { log('msaa ' + a[1] + ' ' + a[3] + 'x' + a[4]); return rs(...a); };
+      const de = g.drawElements.bind(g); g.drawElements = function (...a) { dc++; return de(...a); };
+      const da = g.drawArrays.bind(g); g.drawArrays = function (...a) { dc++; return da(...a); };
+      const f = () => { if (dc) { fr++; if (fr <= 5 || fr % 60 == 0) log('frame ' + fr + ' draws ' + dc); } dc = 0; requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+      return g;
+    };
+  })();
   // three.js shrinks any texture bigger than this before uploading it
   const P = WebGL2RenderingContext.prototype, gp = P.getParameter;
   P.getParameter = function (k) { const v = gp.call(this, k); return k === 0x0D33 ? Math.min(v, 1024) : v; };

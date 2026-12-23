@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <script>(function(){try{if(!sessionStorage.getItem('tw-lite'))return;Object.defineProperty(window,'devicePixelRatio',{get:function(){return 1}});var g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){if(/webgl/.test(t)){o=Object.assign({},o||{},{antialias:false})}return g.call(this,t,o)}}catch(e){}})()</script>
+<script>addEventListener('error',function(e){if(!/WebGL context/.test(e.message||'')||document.getElementById('lostgl'))return;var d=document.createElement('div');d.id='lostgl';d.style.cssText='position:fixed;inset:0;z-index:20;display:grid;place-items:end center;padding-bottom:40px;background:#0D0E10 url('+(matchMedia('(max-width:700px)').matches?'/assets/trophy-still-m.jpg?v=79ba0fd4':'/assets/trophy-still.jpg?v=79ba0fd4')+') center/cover no-repeat';d.innerHTML='<div style="padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);font:13px -apple-system,BlinkMacSystemFont,sans-serif;color:#B4B7BC">The 3D view is unavailable in this browser right now.</div>';document.body.appendChild(d);var l=document.getElementById('load');if(l)l.remove()})</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
@@ -85,7 +86,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <div id="load"><div>Polishing the silverware…<b></b></div></div>
 
 <script type="importmap">
-{"imports":{"three":"/assets/three/three-site.js?v=7","three/addons/":"/assets/three/jsm/"}}
+{"imports":{"three":"/assets/three/three-site.js?v=8","three/addons/":"/assets/three/jsm/"}}
 </script>
 <script type="module">
 import * as THREE from 'three';
