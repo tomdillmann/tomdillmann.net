@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>(function(){try{sessionStorage.removeItem('tw-lite');if(1)return;Object.defineProperty(window,'devicePixelRatio',{get:function(){return 1}});var g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){if(/webgl/.test(t)){o=Object.assign({},o||{},{antialias:false})}return g.call(this,t,o)}}catch(e){}})()</script>
-<script>addEventListener('error',function(e){if(!/WebGL context/.test(e.message||'')||document.getElementById('lostgl'))return;var d=document.createElement('div');d.id='lostgl';d.style.cssText='position:fixed;inset:0;z-index:20;display:grid;place-items:end center;padding-bottom:40px;background:#0D0E10 url('+(matchMedia('(max-width:700px)').matches?'/assets/trophy-still-m.jpg?v=3126cc81':'/assets/trophy-still.jpg?v=3126cc81')+') center/cover no-repeat';d.innerHTML='<div style="padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);font:13px -apple-system,BlinkMacSystemFont,sans-serif;color:#B4B7BC">The 3D view is unavailable in this browser right now.</div>';document.body.appendChild(d);var l=document.getElementById('load');if(l)l.remove()})</script>
+<script>addEventListener('error',function(e){if(!/WebGL context/.test(e.message||'')||document.getElementById('lostgl'))return;var d=document.createElement('div');d.id='lostgl';d.style.cssText='position:fixed;inset:0;z-index:20;display:grid;place-items:end center;padding-bottom:40px;background:#0D0E10 url('+(matchMedia('(max-width:700px)').matches?'/assets/trophy-still-m.jpg?v=2caed7c0':'/assets/trophy-still.jpg?v=2caed7c0')+') center/cover no-repeat';d.innerHTML='<div style="padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);font:13px -apple-system,BlinkMacSystemFont,sans-serif;color:#B4B7BC">The 3D view is unavailable in this browser right now.</div>';document.body.appendChild(d);var l=document.getElementById('load');if(l)l.remove()})</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
@@ -54,7 +54,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=3126cc81" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=3126cc81" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=3126cc81) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=3126cc81)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=2caed7c0" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=2caed7c0" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=2caed7c0) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=2caed7c0)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -1674,16 +1674,24 @@ function norisring(){
  const g=new THREE.Group(),C=v=>v*.01;
  // brushed gold base: square slab with sloped sides, the top 0.8 cm in on each side (Tom)
  const brT=ctex(512,64,(x,W,H)=>{x.fillStyle='#b8b8b8';x.fillRect(0,0,W,H);for(let i=0;i<700;i++){const v=Math.random()<.5?60:250;x.fillStyle=`rgba(${v},${v},${v},${(.05+Math.random()*.12).toFixed(2)})`;x.fillRect(Math.random()*W,Math.random()*H,30+Math.random()*160,1)}},false);
- const gb=new THREE.MeshStandardMaterial({color:0xd3a64e,metalness:1,roughness:.34,roughnessMap:brT,envMap:M.chrome.envMap,envMapIntensity:.6});
- const bs=new THREE.Mesh(new THREE.CylinderGeometry(C(10.4)/Math.SQRT2,C(12)/Math.SQRT2,C(2.8),4,1),gb);bs.rotation.y=Math.PI/4;bs.position.y=C(1.4);g.add(bs);
- // clear glass obelisk: square frustum with visible polished edges
- const gl=new THREE.MeshPhysicalMaterial({color:0xeef8f4,metalness:0,roughness:.02,transparent:true,opacity:.05,envMap:M.chrome.envMap,envMapIntensity:.6,depthWrite:false,side:THREE.DoubleSide,specularIntensity:1});
+ brT.wrapS=brT.wrapT=THREE.RepeatWrapping;
+ const gb=new THREE.MeshStandardMaterial({color:0xd3a64e,metalness:1,roughness:.38,roughnessMap:brT,envMap:M.chrome.envMap,envMapIntensity:.6});
+ // rounded-square loft: levels [y, half width, corner radius] in cm, so every edge is very slightly rounded, not knife sharp (Tom)
+ const rsq=(lv,m)=>{const n=6,pos=[],idx=[];let per=0;
+  for(const [y,h,r] of lv){const ring=[];for(const [sx,sz,a0] of [[1,1,0],[-1,1,Math.PI/2],[-1,-1,Math.PI],[1,-1,1.5*Math.PI]])for(let k=0;k<=n;k++){const a=a0+k/n*Math.PI/2;ring.push([sx*(h-r)+Math.cos(a)*r,sz*(h-r)+Math.sin(a)*r])}
+   per=ring.length;for(const [x,z] of ring)pos.push(C(x),C(y),C(z))}
+  for(let l=0;l<lv.length-1;l++)for(let k=0;k<per;k++){const a=l*per+k,b=l*per+(k+1)%per,c=a+per,d=b+per;idx.push(a,c,b,b,c,d)}
+  const L=lv.length,nv=pos.length/3;for(const l of [0,L-1])for(let k=0;k<per;k++){const q=(l*per+k)*3;pos.push(pos[q],pos[q+1],pos[q+2])} // caps get their own vertices so the sides keep clean normals
+  pos.push(0,C(lv[0][0]),0,0,C(lv[L-1][0]),0);const b0=nv,b1=nv+per,c0=nv+2*per,c1=c0+1;
+  for(let k=0;k<per;k++){idx.push(c0,b0+k,b0+(k+1)%per);idx.push(c1,b1+(k+1)%per,b1+k)}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();
+  const uv=[];for(let q=0;q<pos.length;q+=3)uv.push(pos[q]/C(12)+pos[q+2]/C(12)+.5,pos[q+1]/C(2.8));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  const me=new THREE.Mesh(geo,m);g.add(me);return me};
+ rsq([[0,5.9,.2],[.1,6,.25],[2.7,5.23,.25],[2.8,5.13,.2]],gb);
+ // glass obelisk: thick solid glass, much less see-through, so the far edges barely show (Tom)
+ const gl=new THREE.MeshPhysicalMaterial({color:0xdde9e5,metalness:0,roughness:.08,transparent:true,opacity:.32,envMap:M.chrome.envMap,envMapIntensity:.9,depthWrite:false,side:THREE.FrontSide,specularIntensity:1,clearcoat:.6});
  // body 27.5 cm (6 -> 3.3 cm square) plus the 1.5 cm glass top that narrows 3.3 -> 2 cm under the globe (Tom), 29 cm in all
- const ob=new THREE.CylinderGeometry(C(3.3)/Math.SQRT2,C(6)/Math.SQRT2,C(27.5),4,1);ob.rotateY(Math.PI/4);ob.translate(0,C(2.8+13.75),0);
- const tp=new THREE.CylinderGeometry(C(2)/Math.SQRT2,C(3.3)/Math.SQRT2,C(1.5),4,1);tp.rotateY(Math.PI/4);tp.translate(0,C(30.3+.75),0);
- {const tm=new THREE.Mesh(tp,gl);tm.renderOrder=2;g.add(tm);g.add(new THREE.LineSegments(new THREE.EdgesGeometry(tp),new THREE.LineBasicMaterial({color:0xe8f2ee,transparent:true,opacity:.55})))}
- const om=new THREE.Mesh(ob,gl);om.renderOrder=2;g.add(om);
- g.add(new THREE.LineSegments(new THREE.EdgesGeometry(ob),new THREE.LineBasicMaterial({color:0xe8f2ee,transparent:true,opacity:.55})));
+ {const om=rsq([[2.8,2.95,.1],[2.85,3,.12],[30.3,1.65,.12],[31.75,1.02,.1],[31.8,.97,.07]],gl);om.renderOrder=2}
  // front-face print: positions and sizes measured on Tom's front photo (perspective corrected), gold ink; MCN logo is the real logo cut from the photo
  const PX=80,FW=6*PX,FH=29*PX;
  const ft=ctex(FW,FH,(x,W,H)=>{x.clearRect(0,0,W,H);x.textAlign='center';x.textBaseline='alphabetic';
@@ -1824,7 +1832,7 @@ if(PH){const MP={'3,0':[5,0],'3,1':[5,1],'3,2':[4,0],'2,0':[4,1],'2,1':[3,0],'2,
  for(const k in layout){const [b,x]=layout[k],c=Math.round(x/SEC)+1,o=x-(c-1)*SEC,[nb,nc]=MP[b+','+c];layout[k]=[nb,(nc-.5)*SEC+o]}}
 const S=1.06;const pick=[];
 // real heights in cm (dashboard), measured to the highest point of each trophy, ears included; the 2025 Le Mans trophy (46 cm) sets the scale
-const CM={nor07:39.8,alms26:33.5,bish:43,dt26:40,elms24:57,f3:54.2,fr16:45,fr20lm:45,fr20mc:40,fr35:39,gp2:37,ind24:46.8,ind25:46.8,lmc:50,mon15:33,mos:54,mos26:54,pcc14:75.5,plm25:49,plm26:49,rda26:53.5,seb:35.5,sha15:60,spa26:50,vc24:42,vc25:42,wg24:40,wing:33},CM_BASE=46;
+const CM={nor07:39.8,alms26:33.5,bish:43,dt26:40,elms24:57,f3:54.2,fr16:45,fr20lm:45,fr20mc:40,fr35:39,gp2:37,ind24:46.8,ind25:46.8,lmc:50,mon15:33,mos:54,mos26:54,pcc14:75.5,plm25:49,plm26:49,rda26:53.5,seb:35.5,sha15:60,spa26:50.2,vc24:42,vc25:42,wg24:40,wing:33},CM_BASE=46;
 const topY=o=>{o.updateMatrixWorld(true);let m=0;o.traverse(c=>{if(c.isMesh&&c.visible&&c.geometry){c.geometry.computeBoundingBox();const b=c.geometry.boundingBox.clone().applyMatrix4(c.matrixWorld);if(b.max.y>m)m=b.max.y}});return m};
 const HLM=topY(leMans('2025'))*S;
 // real widths and base sizes in cm (sizes dashboard): the traced shape is warped so the body, the ears and the base reach them, the height stays CM
@@ -1966,6 +1974,6 @@ window.__D=DATA;window.__cc={camera,controls,get anim(){return anim},set anim(v)
 window.__ready=true;
 </script>
 <script>(function(){var L=document.getElementById('load');if(!L)return;var q=null;L.addEventListener('click',function(e){q=[e.clientX,e.clientY]});new MutationObserver(function(m,o){if(document.getElementById('load'))return;o.disconnect();if(!q)return;var c=document.querySelector('canvas');if(!c)return;var a={clientX:q[0],clientY:q[1],bubbles:true,pointerType:'mouse',isPrimary:true};setTimeout(function(){c.dispatchEvent(new PointerEvent('pointerdown',a));c.dispatchEvent(new PointerEvent('pointerup',a))},50)}).observe(L.parentNode,{childList:true})})()</script>
-<script>(function(){function go(){var c=document.querySelector('canvas');if(!c){return setTimeout(go,500)}c.addEventListener('webglcontextlost',function(e){e.preventDefault();var d=document.createElement('div');d.id='lostgl';d.style.cssText='position:fixed;inset:0;z-index:20;display:grid;place-items:end center;padding-bottom:40px;background:#0D0E10 url('+(matchMedia('(max-width:700px)').matches?'/assets/trophy-still-m.jpg?v=3126cc81':'/assets/trophy-still.jpg?v=3126cc81')+') center/cover no-repeat';var n=document.documentElement.classList.contains('chrome-lite')?1:+(sessionStorage.getItem('tw-gl')||0),t=Date.now(),last=+(sessionStorage.getItem('tw-glt')||0);if(t-last>60000)n=0;if(document.documentElement.classList.contains('chrome-lite'))n=1;d.innerHTML='<div style="padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);font:13px -apple-system,BlinkMacSystemFont,sans-serif;color:#B4B7BC">'+(n<1?'Reloading the 3D view…':'The 3D view is unavailable in this browser right now.')+'</div>';document.body.appendChild(d);if(n<1){sessionStorage.setItem('tw-gl',n+1);sessionStorage.setItem('tw-glt',t);sessionStorage.setItem('tw-lite','1');setTimeout(function(){location.reload()},1500)}},false)}go()})()</script>
+<script>(function(){function go(){var c=document.querySelector('canvas');if(!c){return setTimeout(go,500)}c.addEventListener('webglcontextlost',function(e){e.preventDefault();var d=document.createElement('div');d.id='lostgl';d.style.cssText='position:fixed;inset:0;z-index:20;display:grid;place-items:end center;padding-bottom:40px;background:#0D0E10 url('+(matchMedia('(max-width:700px)').matches?'/assets/trophy-still-m.jpg?v=2caed7c0':'/assets/trophy-still.jpg?v=2caed7c0')+') center/cover no-repeat';var n=document.documentElement.classList.contains('chrome-lite')?1:+(sessionStorage.getItem('tw-gl')||0),t=Date.now(),last=+(sessionStorage.getItem('tw-glt')||0);if(t-last>60000)n=0;if(document.documentElement.classList.contains('chrome-lite'))n=1;d.innerHTML='<div style="padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);font:13px -apple-system,BlinkMacSystemFont,sans-serif;color:#B4B7BC">'+(n<1?'Reloading the 3D view…':'The 3D view is unavailable in this browser right now.')+'</div>';document.body.appendChild(d);if(n<1){sessionStorage.setItem('tw-gl',n+1);sessionStorage.setItem('tw-glt',t);sessionStorage.setItem('tw-lite','1');setTimeout(function(){location.reload()},1500)}},false)}go()})()</script>
 </body>
 </html>
