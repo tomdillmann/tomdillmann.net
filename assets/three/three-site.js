@@ -25,5 +25,14 @@ export const WebGLRenderer = CHROME_LITE ? class extends T.WebGLRenderer {
   }
 } : T.WebGLRenderer;
 export const WebGLRenderTarget = CHROME_LITE ? class extends T.WebGLRenderTarget {
-  constructor(w, h, o) { super(w, h, Object.assign({}, o, { samples: 0 })); }
+  constructor(w, h, o) { o = Object.assign({}, o, { samples: 0 }); if (/ub/.test(location.search.match(/[?&]dbg=([^&]*)/)?.[1] || '')) o.type = T.UnsignedByteType; super(w, h, o); }
 } : T.WebGLRenderTarget;
+
+// test switches for Chrome debugging: ?dbg=std (simpler materials), ?dbg=ub (8-bit render targets)
+const DBG = (location.search.match(/[?&]dbg=([^&]*)/) || [, ''])[1];
+export const MeshPhysicalMaterial = /std/.test(DBG) ? class extends T.MeshStandardMaterial {
+  constructor(o) { const k = ['transmission','thickness','ior','clearcoat','clearcoatRoughness','sheen','sheenColor','sheenRoughness','iridescence','specularIntensity','specularColor','attenuationColor','attenuationDistance','reflectivity','anisotropy','dispersion','clearcoatMap','clearcoatNormalMap','sheenColorMap','transmissionMap','thicknessMap','specularIntensityMap','specularColorMap','iridescenceMap','anisotropyMap','clearcoatRoughnessMap','sheenRoughnessMap','iridescenceThicknessMap','iridescenceIOR','iridescenceThicknessRange','anisotropyRotation','clearcoatNormalScale','specularIntensity'];
+    const q = Object.assign({}, o); let glass = (q.transmission || 0) > 0; k.forEach(x => delete q[x]);
+    if (glass) { q.transparent = true; q.opacity = Math.min(q.opacity ?? 1, 0.3); }
+    super(q); this.isMeshPhysicalMaterial = false; }
+} : T.MeshPhysicalMaterial;
