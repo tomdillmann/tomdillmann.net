@@ -18,6 +18,9 @@ if (CHROME_LITE) {
     const L = [], t0 = performance.now();
     const log = s => { L.push(Math.round(performance.now() - t0) + ' ' + s); if (L.length > 300) L.splice(0, 50); try { localStorage.setItem('twlog', JSON.stringify(L)); } catch (e) {} };
     window.__twlog = log; log("start");
+    try { new PerformanceObserver(l => l.getEntries().forEach(e => { if (e.duration > 400) log('longtask ' + Math.round(e.startTime) + ' +' + Math.round(e.duration)); })).observe({ type: 'longtask', buffered: true }); } catch (e) {}
+    const DI = CanvasRenderingContext2D.prototype.drawImage;
+    CanvasRenderingContext2D.prototype.drawImage = function (im, ...a) { const t = performance.now(); const r = DI.call(this, im, ...a); const d = performance.now() - t; if (d > 150) log('drawImage ' + Math.round(d) + 'ms ' + (im && im.src ? 'img' + im.src.length : im && im.constructor.name) + ' ' + (im && im.width) + 'x' + (im && im.height) + ' -> ' + this.canvas.width + 'x' + this.canvas.height); return r; };
     const og = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (type, o) {
       const g = og.call(this, type, o);
