@@ -22,6 +22,7 @@ export const WebGLRenderer = CHROME_LITE ? class extends T.WebGLRenderer {
     // three.js defines its methods on the instance, so wrap it here
     const sp = this.setPixelRatio.bind(this);
     this.setPixelRatio = p => sp(Math.min(p, 1));
+    if (window.__twHook) window.__twHook(this);
   }
 } : T.WebGLRenderer;
 export const WebGLRenderTarget = CHROME_LITE ? class extends T.WebGLRenderTarget {
@@ -36,3 +37,26 @@ export const MeshPhysicalMaterial = /std/.test(DBG) ? class extends T.MeshStanda
     if (glass) { q.transparent = true; q.opacity = Math.min(q.opacity ?? 1, 0.3); }
     super(q); this.isMeshPhysicalMaterial = false; }
 } : T.MeshPhysicalMaterial;
+
+// test switches: ?dbg=nowall (trophies only), ?dbg=t1 / ?dbg=t2 (first / second half of the trophies only)
+if (/nowall|nolight|t1|t2/.test(DBG)) {
+  const hideFor = (scene) => {
+    if (scene.__twDbg) return;
+    const troph = []; scene.traverse(o => { if (o.userData && o.userData.h !== undefined && !troph.some(t => { let p = o.parent; while (p) { if (p === t) return true; p = p.parent; } return false; })) troph.push(o); });
+    if (!troph.length) return; scene.__twDbg = true;
+    const keep = new Set();
+    const pick = /t1/.test(DBG) ? troph.slice(0, Math.ceil(troph.length / 2)) : /t2/.test(DBG) ? troph.slice(Math.ceil(troph.length / 2)) : troph;
+    troph.forEach(t => { if (!pick.includes(t)) t.visible = false; });
+    if (/nowall/.test(DBG)) {
+      troph.forEach(t => { let p = t; while (p) { keep.add(p); p = p.parent; } t.traverse(c => keep.add(c)); });
+      scene.traverse(o => { if (o.isMesh && !keep.has(o)) o.visible = false; });
+    }
+    if (/nolight/.test(DBG)) {
+      scene.traverse(o => { if (o.isLight) o.visible = false; });
+      scene.environment = null;
+      const h = new T.HemisphereLight(0xffffff, 0x444444, 2.5); scene.add(h);
+    }
+    console.log('[dbg]', DBG, 'trophies', troph.length, 'shown', pick.length);
+  };
+  window.__twHook = r => ['compile', 'compileAsync', 'render'].forEach(name => { const f = r[name]; if (f) r[name] = function (s, c, ...x) { if (s && s.isScene) hideFor(s); return f.call(this, s, c, ...x); }; });
+}
