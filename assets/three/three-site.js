@@ -104,3 +104,42 @@ if (CHROME_LITE) {
     const tick = () => { if (st.phase !== lastPhase && window.__twlog) { window.__twlog('phase ' + st.phase + ' draws so far ' + st.n); lastPhase = st.phase; } requestAnimationFrame(tick); }; tick();
   };
 }
+// Chrome on Apple GPUs drops the context when the first frame carries all the texture uploads,
+// shader compiles and ~1300 draws at once. Warm the scene up in small steps over many frames instead.
+if (CHROME_LITE && !/nowarm/.test(DBG)) {
+  const prev2 = window.__twHook;
+  window.__twHook = r => {
+    if (prev2) prev2(r);
+    const raf = () => new Promise(res => requestAnimationFrame(() => res()));
+    const lg = s => window.__twlog && window.__twlog(s);
+    const warm = async (scene, camera) => {
+      const meshes = [];
+      scene.traverse(o => { if ((o.isMesh || o.isLine || o.isPoints || o.isSprite) && o.visible) meshes.push(o); });
+      const texs = new Set();
+      meshes.forEach(m => (Array.isArray(m.material) ? m.material : [m.material]).forEach(mt => { for (const k in mt) { const v = mt[k]; if (v && v.isTexture && v.image) texs.add(v); } }));
+      if (scene.environment && scene.environment.isTexture) texs.delete(scene.environment);
+      lg('warm meshes ' + meshes.length + ' textures ' + texs.size);
+      let i = 0;
+      for (const t of texs) { r.initTexture(t); if (++i % 4 === 0) { r.getContext().flush(); await raf(); } }
+      await raf(); lg('warm textures done');
+      meshes.forEach(m => m.visible = false);
+      const rt = new T.WebGLRenderTarget(128, 128);
+      const B = 40;
+      for (let j = 0; j < meshes.length; j += B) {
+        meshes.slice(j, j + B).forEach(m => m.visible = true);
+        r.setRenderTarget(rt); r.render(scene, camera); r.setRenderTarget(null);
+        r.getContext().flush();
+        await raf(); await raf();
+      }
+      rt.dispose();
+      lg('warm done');
+      await raf(); await raf();
+    };
+    const ca = r.compileAsync;
+    r.compileAsync = function (s, c, ...x) {
+      if (!(s && s.isScene) || s.__twWarm) return ca.call(this, s, c, ...x);
+      s.__twWarm = true;
+      return warm(s, c).catch(e => lg('warm error ' + e));
+    };
+  };
+}
