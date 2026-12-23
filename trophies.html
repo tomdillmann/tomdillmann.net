@@ -86,7 +86,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <div id="load"><div>Polishing the silverware…<b></b></div></div>
 
 <script type="importmap">
-{"imports":{"three":"/assets/three/three-site.js?v=14","three/addons/":"/assets/three/jsm/"}}
+{"imports":{"three":"/assets/three/three-site.js?v=15","three/addons/":"/assets/three/jsm/"}}
 </script>
 <script type="module">
 import * as THREE from 'three';
@@ -1688,8 +1688,8 @@ function norisring(){
   const uv=[];for(let q=0;q<pos.length;q+=3)uv.push(pos[q]/C(12)+pos[q+2]/C(12)+.5,pos[q+1]/C(2.8));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
   const me=new THREE.Mesh(geo,m);g.add(me);return me};
  rsq([[0,5.9,.2],[.1,6,.25],[2.7,5.23,.25],[2.8,5.13,.2]],gb);
- // glass obelisk: thick solid glass, much less see-through, so the far edges barely show (Tom)
- const gl=new THREE.MeshPhysicalMaterial({color:0xdde9e5,metalness:0,roughness:.08,transparent:true,opacity:.32,envMap:M.chrome.envMap,envMapIntensity:.9,depthWrite:false,side:THREE.FrontSide,specularIntensity:1,clearcoat:.6});
+ // glass obelisk: clear glass
+ const gl=new THREE.MeshPhysicalMaterial({color:0xeef8f4,metalness:0,roughness:.02,transparent:true,opacity:.05,envMap:M.chrome.envMap,envMapIntensity:.6,depthWrite:false,side:THREE.DoubleSide,specularIntensity:1}); // back to the clear glass (Tom)
  // body 27.5 cm (6 -> 3.3 cm square) plus the 1.5 cm glass top that narrows 3.3 -> 2 cm under the globe (Tom), 29 cm in all
  {const om=rsq([[2.8,2.95,.1],[2.85,3,.12],[30.3,1.65,.12],[31.75,1.02,.1],[31.8,.97,.07]],gl);om.renderOrder=2}
  // front-face print: positions and sizes measured on Tom's front photo (perspective corrected), gold ink; MCN logo is the real logo cut from the photo
