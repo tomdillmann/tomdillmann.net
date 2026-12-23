@@ -3,7 +3,8 @@
 import * as T from './three.module.js';
 export * from './three.module.js';
 const ua = navigator.userAgent;
-const CHROME_LITE = /[?&]chromelite=1/.test(location.search) ||
+const LOWQ = /[?&]chromelite=1/.test(location.search); // reduced quality, test switch only
+const CHROME_LITE = LOWQ || /[?&]chrome=1/.test(location.search) ||
   (/Chrome\//.test(ua) && !/HeadlessChrome|Edg\/|OPR\//.test(ua) && !matchMedia('(pointer:coarse)').matches);
 if (CHROME_LITE) {
   document.documentElement.classList.add('chrome-lite');
@@ -40,7 +41,7 @@ if (CHROME_LITE) {
   })();
   // three.js shrinks any texture bigger than this before uploading it
   const P = WebGL2RenderingContext.prototype, gp = P.getParameter;
-  P.getParameter = function (k) { const v = gp.call(this, k); return k === 0x0D33 ? Math.min(v, 1024) : v; };
+  if (LOWQ) P.getParameter = function (k) { const v = gp.call(this, k); return k === 0x0D33 ? Math.min(v, 1024) : v; };
   // compile shaders one by one: Chrome on Apple GPUs can fall over when dozens compile in parallel
   if (!/[?&]dbg=[^&]*par/.test(location.search)) {
     const ge = P.getExtension;
@@ -49,22 +50,21 @@ if (CHROME_LITE) {
     P.getSupportedExtensions = function () { return (gs.call(this) || []).filter(n => n !== 'KHR_parallel_shader_compile'); };
   }
   // no multisampled render targets at all, including the one three.js makes for glass (transmission)
-  Object.defineProperty(T.RenderTarget.prototype, 'samples', { configurable: true, get() { return 0; }, set(v) {} });
+  if (LOWQ) Object.defineProperty(T.RenderTarget.prototype, 'samples', { configurable: true, get() { return 0; }, set(v) {} });
   // test switch: ?glass=off turns glass transmission off to see if it is what Chrome trips on
   if (/[?&]glass=off/.test(location.search))
     Object.defineProperty(T.MeshPhysicalMaterial.prototype, 'transmission', { configurable: true, get() { return 0; }, set(v) {} });
 }
 export const WebGLRenderer = CHROME_LITE ? class extends T.WebGLRenderer {
   constructor(o) {
-    super(Object.assign({}, o, { antialias: false, powerPreference: 'default' }));
+    super(LOWQ ? Object.assign({}, o, { antialias: false, powerPreference: 'default' }) : o);
     // three.js defines its methods on the instance, so wrap it here
-    const sp = this.setPixelRatio.bind(this);
-    this.setPixelRatio = p => sp(Math.min(p, 1));
+    if (LOWQ) { const sp = this.setPixelRatio.bind(this); this.setPixelRatio = p => sp(Math.min(p, 1)); }
     if (window.__twHook) window.__twHook(this);
   }
 } : T.WebGLRenderer;
 export const WebGLRenderTarget = CHROME_LITE ? class extends T.WebGLRenderTarget {
-  constructor(w, h, o) { o = Object.assign({}, o, { samples: 0 }); if (/ub/.test(location.search.match(/[?&]dbg=([^&]*)/)?.[1] || '')) o.type = T.UnsignedByteType; super(w, h, o); }
+  constructor(w, h, o) { if (LOWQ) o = Object.assign({}, o, { samples: 0 }); if (/ub/.test(location.search.match(/[?&]dbg=([^&]*)/)?.[1] || '')) o.type = T.UnsignedByteType; super(w, h, o); }
 } : T.WebGLRenderTarget;
 
 // test switches for Chrome debugging: ?dbg=std (simpler materials), ?dbg=ub (8-bit render targets)
