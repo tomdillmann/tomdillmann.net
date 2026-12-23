@@ -1911,7 +1911,7 @@ function fly(pos,tgt,ms=1100){anim={p0:camera.position.clone(),t0:controls.targe
 function show(i){
  focus=i;const d=DATA[i];
  // race photo at the top of the card, for trophies that have one
- {const im=$('cimg'),ph=PHOTOS.includes(d.id)?'assets/trophy-photos/'+d.id+'.jpg?v=20261223c':'';if(ph){im.src=ph;im.alt=d.name+' '+d.year;im.hidden=false}else{im.hidden=true;im.removeAttribute('src')}}
+ {const im=$('cimg'),ph=PHOTOS.includes(d.id)?'assets/trophy-photos/'+d.id+'.jpg?v=20261223d':'';if(ph){im.src=ph;im.alt=d.name+' '+d.year;im.hidden=false}else{im.hidden=true;im.removeAttribute('src')}}
  const port=innerWidth<innerHeight,T=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));let dist=Math.max(1.35,d.h*2.7);
  $('cy').dataset.t=d.year;$('ct').dataset.t=d.name;$('cp').dataset.t=d.pc||'';$('cp').hidden=!d.pc;$('card').classList.add('show');
  // on phones: frame the trophy in the free space between whatever covers the top (site menu, subtitle) and the caption
