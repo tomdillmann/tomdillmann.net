@@ -52,7 +52,7 @@ body>header{top:76px!important}body>header h1,#hint,#nav,#note{display:none!impo
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tom Dillmann's trophy wall in 3D: Le Mans, Sebring, IMSA and single-seater trophies.">
 <meta name="theme-color" content="#0D0E10">
-<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=bbc14ae4" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=bbc14ae4" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=bbc14ae4) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=bbc14ae4)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
+<link rel="preload" as="image" href="/assets/trophy-still.jpg?v=fa17736e" media="(min-width:701px)"><link rel="preload" as="image" href="/assets/trophy-still-m.jpg?v=fa17736e" media="(max-width:700px)"><style>#load{background:#0D0E10 url(/assets/trophy-still.jpg?v=fa17736e) center/cover no-repeat!important;place-items:end center!important;padding-bottom:40px}@media(max-width:700px){#load{background-image:url(/assets/trophy-still-m.jpg?v=fa17736e)!important}}#load>div{padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.10);font-size:13px;color:#B4B7BC;text-align:center}#load b{width:140px!important;margin:8px auto 0}</style>
 <style>.sitehint{display:block;font-size:.74em;color:#8E9197;margin-top:2px}@media(max-width:700px){body>header{display:none!important}.sitesub{right:20px}}</style>
 </head>
 <body>
@@ -1679,8 +1679,13 @@ function fr35(){
 
 /* ---------- trophy wall: dark panelled shelving, floor to ceiling ---------- */
 const CEIL=PH?10.02:6.97,SEC=2.94,IW=SEC*(PH?2:3),HW=IW/2,Y0=.5,SH=PH?[Y0,2.025,3.55,5.075,6.6,8.125]:[Y0,2.025,3.55,5.075],YT=PH?9.65:6.6;
-// x of the tall two-row bay: C3+C4 on desktop, bottom left on phones
-const TALLX=PH?-SEC/2:SEC,LOWX=PH?SEC/2:-SEC/2;
+// shelf heights per column, from the arranger: A, B and C each have 4 bays (C no longer has a tall two-row bay)
+const SHD=[[Y0,2.025,3.408,5.075],[Y0,2.025,3.408,5.075],[Y0,2.032,3.111,5.075]];
+// phones: 6 rows of 2 bays in reading order (A1 B1 / C1 A2 / B2 C2 / A3 B3 / C3 A4 / B4 C4); each row is as tall as the taller of its two desktop bays, scaled to fill the height
+const SHP=(()=>{const hd=(c,b)=>(SHD[c][b+1]||6.6)-SHD[c][b],rows=[[[1,0],[2,0]],[[2,1],[0,0]],[[0,1],[1,1]],[[1,2],[2,2]],[[2,3],[0,2]],[[0,3],[1,3]]].map(r=>Math.max(...r.map(([c,b])=>hd(c,b)))),k=(YT-Y0)/rows.reduce((a,v)=>a+v,0),o=[Y0];rows.slice(0,-1).forEach(h=>o.push(o[o.length-1]+h*k));return o})();
+const NC=PH?2:3,SHK=PH?[SHP,SHP]:SHD,colX=c=>-HW+(c+.5)*SEC,colOf=x=>Math.max(0,Math.min(NC-1,Math.floor((x+HW)/SEC)));
+const shelfY=(b,x)=>SHK[colOf(x)][b],bayTop=(b,x)=>SHK[colOf(x)][b+1]||YT;
+const bays=[];SHK.forEach((S,c)=>S.forEach((lo,i)=>bays.push([lo,S[i+1]||YT,colX(c)])));
 const cab=new THREE.Group();scene.add(cab);
 M.brass=M.chrome;
 const lac=M.piano;
@@ -1705,15 +1710,14 @@ for(let k=0;k<=(PH?2:3);k++){const x=-HW+k*SEC;
 cab.add(at(box(IW+.4,.24,.94,paintM),0,CEIL-.12,-.23));
 cab.add(at(box(IW+.44,.04,.98,edgeM),0,CEIL-.26,-.22));
 // shelves: thick painted boards with a lit strip underneath
-// the C3 shelf is left out so C3 and C4 make one tall bay
-for(const y of [...SH.slice(1),YT]){const w=y===SH[1]?IW-SEC:IW,cx=y===SH[1]?LOWX:0;
+// each column has its own shelf heights; the top board runs the full width
+for(const [y,w,cx] of [...SHK.flatMap((S,c)=>S.slice(1).map(y=>[y,SEC,colX(c)])),[YT,IW,0]]){
  cab.add(at(box(w,.055,.86,paintM),cx,y-.0275,-.26));
  cab.add(at(box(w,.06,.02,edgeM),cx,y-.03,.17));
 }
 cab.add(at(box(IW,.02,.86,paintM),0,Y0+.01,-.26));
 // side walls (same boards), to close the alcove
 for(const sx of[-1,1]){const p=new THREE.Mesh(new THREE.PlaneGeometry(1.48,CEIL),panel(1.48,CEIL));p.rotation.y=-sx*Math.PI/2;p.position.set(sx*(HW+.08),CEIL/2,.04);}
-const bays=SH.map((lo,i)=>[lo,SH[i+1]||YT]);
 // LITE: no area lights; shelves stay black, only the trophies are lit
 // LED bar along the back top of each bay, with the soft fixed wash it throws on the back wall just below it
 const ledBarM=new THREE.MeshBasicMaterial({color:new THREE.Color(0xf6f4ee).multiplyScalar(1.4),toneMapped:false});
@@ -1721,9 +1725,7 @@ const washT=ctex(16,256,(x,W,H)=>{const g=x.createLinearGradient(0,0,0,H);g.addC
 const washM=new THREE.MeshBasicMaterial({map:washT,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false});
 const ledBar=(cx,w,lo,hi,ext=.4)=>{cab.add(at(box(w,.012,.014,ledBarM),cx,hi-.03,-.67));cab.add(at(box(w,.02,.03,edgeM),cx,hi-.018,-.66));
  const h=Math.min(.4,(hi-lo)*.4),p=new THREE.Mesh(new THREE.PlaneGeometry(w+ext,h),washM);p.position.set(cx,hi-.036-h/2,-.697);cab.add(p)};
-bays.forEach(([lo,hi],i)=>{const w=i<=1?IW-SEC-.04:IW-.04,cx=i<=1?LOWX:0;ledBar(cx,w,lo,hi,0)});
-ledBar(TALLX,SEC-.04,SH[0],SH[2],0);
-const bayTop=(b,x)=>b===0&&(PH?x<0:x>SEC/2)?SH[2]:bays[b][1];
+bays.forEach(([lo,hi,cx])=>ledBar(cx,SEC-.04,lo,hi,0));
 // floor: dark oiled boards
 const parq=ctex(1024,1024,(x,W,H)=>{x.fillStyle='#120c08';x.fillRect(0,0,W,H);const bw=128;
  for(let c=0;c<W/bw;c++){let y=-Math.random()*600;while(y<H){const L=420+Math.random()*420;x.fillStyle=`hsl(${24+Math.random()*6},${30+Math.random()*8}%,${12+Math.random()*5}%)`;x.fillRect(c*bw+1,y+1,bw-2,L-2);y+=L}}});
@@ -1741,10 +1743,10 @@ const shM=new THREE.MeshBasicMaterial({map:shadowT,transparent:true,depthWrite:f
 /* ---------- place trophies ---------- */
 const build={alms26:almsTrophy,lm25:()=>leMans('2025'),lm26:()=>leMans('2026'),seb:sebring,wing:wingfoot,bish:imsaChamp,lmc:lmCupTitle,f3:()=>F3_USE_OLD?lmCup(M.gold,'F3','2010','GERMAN F3 · 2010','rgba(60,40,10,.9)'):f3Title(),fr35:fr35,mos:mosport,plm25:()=>petitLM('2025'),plm26:()=>petitLM('2026'),rda26:roadAmerica,mos26:mosport26,elms24:elmsCup,pcc14:porscheCup,sha15:wecShanghai,spa26:elmsSpa,ind24:()=>indy('2024'),ind25:()=>indy('2025'),wg24:watkinsGlen,dt26:daytona,mon15:monacoCup,vc24:()=>elmsVC('2024'),vc25:()=>elmsVC('2025'),gp2:gp2Bahrain,fr16:fr16Cup,fr20lm:fr20Cup,fr20mc:()=>f3cup('FR 2.0','','',namePlate(.2,.07,'#c9cbce','#1a1a1a',[['CHAMPIONNAT DE FRANCE','500 98px "Arial Narrow",Arial,sans-serif',.25,.8],['FORMULA RENAULT 2.0','500 98px "Arial Narrow",Arial,sans-serif',.5,.75],['MAGNY COURS-SAMEDI 21 OCTOBRE 2006','500 84px "Arial Narrow",Arial,sans-serif',.73,.94],['1er','600 80px "Arial Narrow",Arial,sans-serif',.93,.12]],.75,.32))};
 const BIG={fr16:1.221,fr20lm:1.3991,fr20mc:1.3991,wg24:1.3923,dt26:1.2196,ind24:1.3905,ind25:1.3905,pcc14:2.7,sha15:3.13,gp2:1.4807,spa26:1.3423,plm25:1.5116,plm26:1.5116,mon15:1.7046,f3:1.8035,mos:1.6652,mos26:1.6033,rda26:1.8608,elms24:1.4668,bish:0.8829,fr35:1.2602,lmc:1.1928,seb:1.1947,vc24:1.2458,vc25:1.2458,wing:1.1624};
-const layout={seb:[3,-3.49],bish:[3,-SEC+.55],lm25:[3,-0.666],lm26:[3,-0.177],f3:[3,2.19],fr35:[3,2.927],lmc:[3,SEC+.72],mos:[2,-3.66],mos26:[2,-2.974],rda26:[2,-SEC+.72],elms24:[0,3.018],spa26:[2,-0.576],wing:[3,0.601],mon15:[2,2.178],dt26:[2,2.942],gp2:[2,3.649],sha15:[0,2.252],pcc14:[0,3.658],vc24:[2,0.244],vc25:[2,0.782],ind24:[0,-3.707],ind25:[0,-3.041],plm25:[1,-3.628],plm26:[1,-3.127],wg24:[0,-2.324],fr16:[1,-0.518],fr20lm:[1,0.464],alms26:[1,-2.308]};
+const layout={seb:[3,-3.49],bish:[3,-SEC+.55],lm25:[3,-0.666],lm26:[3,-0.177],f3:[3,2.19],fr35:[3,2.927],lmc:[3,SEC+.72],mos:[2,-3.66],mos26:[2,-2.974],rda26:[2,-SEC+.72],elms24:[2,-0.868],spa26:[2,0.794],wing:[3,0.601],mon15:[1,2.199],dt26:[1,-2.358],gp2:[1,2.92],sha15:[2,0.004],pcc14:[2,3.746],vc24:[1,0.124],vc25:[1,0.668],ind24:[0,-3.707],ind25:[0,-3.041],plm25:[1,-3.628],plm26:[1,-3.127],wg24:[0,-2.324],fr16:[2,2.231],fr20lm:[2,3.071],alms26:[1,-0.756]};
 for(const k in layout){const x=layout[k][1],n=Math.round(x/SEC);layout[k][1]=n*SEC+(x-n*SEC)*1.2}
-// phones: desktop bay -> phone bay in reading order (A1 B1 / C1 A2 / B2 C2 / A3 B3 / tall + A4 / tall + B4)
-if(PH){const MP={'3,0':[5,0],'3,1':[5,1],'3,2':[4,0],'2,0':[4,1],'2,1':[3,0],'2,2':[3,1],'1,0':[2,0],'1,1':[2,1],'0,2':[0,0],'1,2':[0,0],'0,0':[1,1],'0,1':[0,1]};
+// phones: desktop bay -> phone bay in reading order (A1 B1 / C1 A2 / B2 C2 / A3 B3 / C3 A4 / B4 C4)
+if(PH){const MP={'3,0':[5,0],'3,1':[5,1],'3,2':[4,0],'2,0':[4,1],'2,1':[3,0],'2,2':[3,1],'1,0':[2,0],'1,1':[2,1],'1,2':[1,0],'0,0':[1,1],'0,1':[0,0],'0,2':[0,1]};
  for(const k in layout){const [b,x]=layout[k],c=Math.round(x/SEC)+1,o=x-(c-1)*SEC,[nb,nc]=MP[b+','+c];layout[k]=[nb,(nc-.5)*SEC+o]}}
 const S=1.06;const pick=[];
 // real heights in cm (dashboard), measured to the highest point of each trophy, ears included; the 2025 Le Mans trophy (46 cm) sets the scale
@@ -1795,12 +1797,12 @@ function warpTo(g,ref,tg,cm){g.updateMatrixWorld(true);const H=topY(g),c=cm/H;
 DATA.forEach((d,i)=>{
  const [b,x]=layout[d.id];const g=build[d.id]();if(SZ[d.id]&&SZREF[d.id]&&CM[d.id])warpTo(g,SZREF[d.id],SZ[d.id],CM[d.id]);const sc=CM[d.id]?HLM*CM[d.id]/CM_BASE/(g.userData.hRef||topY(g)):S*(BIG[d.id]||1);g.scale.setScalar(sc);
  // stand each trophy near the front edge of the shelf (front at z .17), not in the middle of the depth
- g.position.set(x,SH[b]+.001,0);g.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(g,true);const tz=d.id==='spa26'?-.06:Math.max(-.64-bb.min.z,Math.min(-.06,.12-bb.max.z));g.position.z=tz;cab.add(g);g.userData.onPlace?.(g);
- const sh=new THREE.Mesh(new THREE.PlaneGeometry(.62,.42),shM);sh.rotation.x=-Math.PI/2;sh.position.set(x,SH[b]+.002,tz);cab.add(sh);
+ const y0=shelfY(b,x);g.position.set(x,y0+.001,0);g.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(g,true);const tz=d.id==='spa26'?-.06:Math.max(-.64-bb.min.z,Math.min(-.06,.12-bb.max.z));g.position.z=tz;cab.add(g);g.userData.onPlace?.(g);
+ const sh=new THREE.Mesh(new THREE.PlaneGeometry(.62,.42),shM);sh.rotation.x=-Math.PI/2;sh.position.set(x,y0+.002,tz);cab.add(sh);
  const top=bayTop(b,x);
  // (no name labels on the shelf edges)
  
- d.g=g;d.h=g.userData.h*sc;d.c=new THREE.Vector3(x,SH[b]+d.h/2,tz);
+ d.g=g;d.h=g.userData.h*sc;d.c=new THREE.Vector3(x,y0+d.h/2,tz);
  g.traverse(o=>{if(o.isMesh){o.userData.tid=i;pick.push(o);
   // LITE: trophies carry their own studio reflections, lit the same from every angle without spotlights
   (Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.isMeshStandardMaterial&&!m.userData.lit){m.userData.lit=1;m.envMap=scene.environment;m.envMapIntensity=m.metalness>.5?.75:.6}})}});
@@ -1817,8 +1819,8 @@ composer.addPass(new OutputPass());
 
 /* ---------- UI ---------- */
 const $=i=>document.getElementById(i);
-// reading order of the wall: top shelf first, left to right, then each lower shelf from the left (the tall C3/C4 bay counts as row 3)
-const ORDER=DATA.map((d,i)=>i).sort((p,q)=>{const r=i=>{const [b,x]=layout[DATA[i].id];return b===0&&x>SEC/2?1:b};return r(q)-r(p)||layout[DATA[p].id][1]-layout[DATA[q].id][1]});
+// reading order of the wall: top shelf first, left to right, then each lower shelf from the left
+const ORDER=DATA.map((d,i)=>i).sort((p,q)=>{const r=i=>layout[DATA[i].id][0];return r(q)-r(p)||layout[DATA[p].id][1]-layout[DATA[q].id][1]});
 $('nav').innerHTML=ORDER.map(i=>{const d=DATA[i];return `<button data-i="${i}">${d.name}<b>${d.year}</b></button>`}).join('');
 let focus=-1,anim=null,idle=0,touched=false;
 function fly(pos,tgt,ms=1100){anim={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:tgt,s:performance.now(),ms}}
@@ -1888,6 +1890,6 @@ window.__D=DATA;window.__cc={camera,controls,get anim(){return anim},set anim(v)
 window.__ready=true;
 </script>
 <script>(function(){var L=document.getElementById('load');if(!L)return;var q=null;L.addEventListener('click',function(e){q=[e.clientX,e.clientY]});new MutationObserver(function(m,o){if(document.getElementById('load'))return;o.disconnect();if(!q)return;var c=document.querySelector('canvas');if(!c)return;var a={clientX:q[0],clientY:q[1],bubbles:true,pointerType:'mouse',isPrimary:true};setTimeout(function(){c.dispatchEvent(new PointerEvent('pointerdown',a));c.dispatchEvent(new PointerEvent('pointerup',a))},50)}).observe(L.parentNode,{childList:true})})()</script>
-<script>(function(){function go(){var c=document.querySelector('canvas');if(!c){return setTimeout(go,500)}c.addEventListener('webglcontextlost',function(e){e.preventDefault();var d=document.createElement('div');d.id='lostgl';d.style.cssText='position:fixed;inset:0;z-index:20;display:grid;place-items:end center;padding-bottom:40px;background:#0D0E10 url('+(matchMedia('(max-width:700px)').matches?'/assets/trophy-still-m.jpg?v=bbc14ae4':'/assets/trophy-still.jpg?v=bbc14ae4')+') center/cover no-repeat';var n=+(sessionStorage.getItem('tw-gl')||0),t=Date.now(),last=+(sessionStorage.getItem('tw-glt')||0);if(t-last>60000)n=0;d.innerHTML='<div style="padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);font:13px -apple-system,BlinkMacSystemFont,sans-serif;color:#B4B7BC">'+(n<1?'Reloading the 3D view…':'The 3D view is unavailable in this browser right now.')+'</div>';document.body.appendChild(d);if(n<1){sessionStorage.setItem('tw-gl',n+1);sessionStorage.setItem('tw-glt',t);setTimeout(function(){location.reload()},1500)}},false)}go()})()</script>
+<script>(function(){function go(){var c=document.querySelector('canvas');if(!c){return setTimeout(go,500)}c.addEventListener('webglcontextlost',function(e){e.preventDefault();var d=document.createElement('div');d.id='lostgl';d.style.cssText='position:fixed;inset:0;z-index:20;display:grid;place-items:end center;padding-bottom:40px;background:#0D0E10 url('+(matchMedia('(max-width:700px)').matches?'/assets/trophy-still-m.jpg?v=fa17736e':'/assets/trophy-still.jpg?v=fa17736e')+') center/cover no-repeat';var n=+(sessionStorage.getItem('tw-gl')||0),t=Date.now(),last=+(sessionStorage.getItem('tw-glt')||0);if(t-last>60000)n=0;d.innerHTML='<div style="padding:10px 18px 12px;border-radius:14px;background:rgba(13,14,16,.62);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);font:13px -apple-system,BlinkMacSystemFont,sans-serif;color:#B4B7BC">'+(n<1?'Reloading the 3D view…':'The 3D view is unavailable in this browser right now.')+'</div>';document.body.appendChild(d);if(n<1){sessionStorage.setItem('tw-gl',n+1);sessionStorage.setItem('tw-glt',t);setTimeout(function(){location.reload()},1500)}},false)}go()})()</script>
 </body>
 </html>
