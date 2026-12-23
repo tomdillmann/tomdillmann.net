@@ -10,6 +10,11 @@ if (CHROME_LITE) {
   // three.js shrinks any texture bigger than this before uploading it
   const P = WebGL2RenderingContext.prototype, gp = P.getParameter;
   P.getParameter = function (k) { const v = gp.call(this, k); return k === 0x0D33 ? Math.min(v, 1024) : v; };
+  // no multisampled render targets at all, including the one three.js makes for glass (transmission)
+  Object.defineProperty(T.RenderTarget.prototype, 'samples', { configurable: true, get() { return 0; }, set(v) {} });
+  // test switch: ?glass=off turns glass transmission off to see if it is what Chrome trips on
+  if (/[?&]glass=off/.test(location.search))
+    Object.defineProperty(T.MeshPhysicalMaterial.prototype, 'transmission', { configurable: true, get() { return 0; }, set(v) {} });
 }
 export const WebGLRenderer = CHROME_LITE ? class extends T.WebGLRenderer {
   constructor(o) {
