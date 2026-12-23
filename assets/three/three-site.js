@@ -11,7 +11,7 @@ if (CHROME_LITE) {
   (() => {
     const L = [], t0 = performance.now();
     const log = s => { L.push(Math.round(performance.now() - t0) + ' ' + s); if (L.length > 300) L.splice(0, 50); try { localStorage.setItem('twlog', JSON.stringify(L)); } catch (e) {} };
-    window.__twlog = log; log('start ' + location.search);
+    window.__twlog = log; log("start");
     const og = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (type, o) {
       const g = og.call(this, type, o);
@@ -88,4 +88,19 @@ if (/nowall|nolight|t1|t2/.test(DBG)) {
     console.log('[dbg]', DBG, 'trophies', troph.length, 'shown', pick.length);
   };
   window.__twHook = r => ['compile', 'compileAsync', 'render'].forEach(name => { const f = r[name]; if (f) r[name] = function (s, c, ...x) { if (s && s.isScene) hideFor(s); return f.call(this, s, c, ...x); }; });
+}
+// start-up trace: which object/material is drawn or compiled when Chrome drops the 3D context
+if (CHROME_LITE) {
+  const prev = window.__twHook;
+  window.__twHook = r => {
+    if (prev) prev(r);
+    const st = window.__twState = { obj: '', mat: '', phase: '', n: 0 };
+    const nm = (o) => { let p = o, s = ''; for (let i = 0; p && i < 4; i++, p = p.parent) s = (p.name || p.type) + (s ? '>' + s : ''); return s; };
+    const rbd = r.renderBufferDirect;
+    r.renderBufferDirect = function (cam, scene, geo, mat, obj, grp) { st.n++; st.obj = nm(obj); st.mat = mat.type + ':' + (mat.name || '') + (mat.transmission ? ' T' : ''); return rbd.call(this, cam, scene, geo, mat, obj, grp); };
+    ['compile', 'compileAsync', 'render'].forEach(name => { const f = r[name]; if (f) r[name] = function (s, c, ...x) { st.phase = name + (s && s.isScene ? '' : '?'); return f.call(this, s, c, ...x); }; });
+    r.domElement.addEventListener('webglcontextlost', () => { if (window.__twlog) window.__twlog('AT ' + st.phase + ' draw#' + st.n + ' obj=' + st.obj + ' mat=' + st.mat + ' rt=' + (r.getRenderTarget() ? r.getRenderTarget().width + 'x' + r.getRenderTarget().height : 'screen')); });
+    let lastPhase = '';
+    const tick = () => { if (st.phase !== lastPhase && window.__twlog) { window.__twlog('phase ' + st.phase + ' draws so far ' + st.n); lastPhase = st.phase; } requestAnimationFrame(tick); }; tick();
+  };
 }
