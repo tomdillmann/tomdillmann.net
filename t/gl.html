@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>WebGL check</title><style>body{margin:0;background:#111;color:#ddd;font:16px -apple-system,sans-serif}#m{position:fixed;top:16px;left:16px}</style></head><body><div id="m">Starting…</div>
+<script type="importmap">{"imports":{"three":"/assets/three/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const m=document.getElementById('m');
+try{const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(devicePixelRatio);r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);
+r.domElement.addEventListener('webglcontextlost',()=>{m.textContent='WebGL context LOST'});
+const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,100);c.position.z=4;
+s.add(new THREE.HemisphereLight(0xffffff,0x333333,2));const d=new THREE.DirectionalLight(0xffffff,2);d.position.set(2,3,4);s.add(d);
+const a=new THREE.Mesh(new THREE.TorusKnotGeometry(.8,.28,200,32),new THREE.MeshPhysicalMaterial({color:0xffcc00,metalness:.6,roughness:.25}));a.position.x=-1.2;s.add(a);
+const b=new THREE.Mesh(new THREE.SphereGeometry(.8,64,32),new THREE.MeshPhysicalMaterial({transmission:1,roughness:.1,thickness:.5}));b.position.x=1.2;s.add(b);
+const gl=r.getContext(),dbg=gl.getExtension('WEBGL_debug_renderer_info');
+m.textContent='WebGL works. GPU: '+(dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):'unknown');
+r.setAnimationLoop(t=>{a.rotation.y=t/1000;b.rotation.y=t/1500;r.render(s,c)});
+}catch(e){m.textContent='WebGL failed: '+e.message}
+</script></body></html>
