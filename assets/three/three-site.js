@@ -10,6 +10,13 @@ if (CHROME_LITE) {
   // three.js shrinks any texture bigger than this before uploading it
   const P = WebGL2RenderingContext.prototype, gp = P.getParameter;
   P.getParameter = function (k) { const v = gp.call(this, k); return k === 0x0D33 ? Math.min(v, 1024) : v; };
+  // compile shaders one by one: Chrome on Apple GPUs can fall over when dozens compile in parallel
+  if (!/[?&]dbg=[^&]*par/.test(location.search)) {
+    const ge = P.getExtension;
+    P.getExtension = function (n) { return n === 'KHR_parallel_shader_compile' ? null : ge.call(this, n); };
+    const gs = P.getSupportedExtensions;
+    P.getSupportedExtensions = function () { return (gs.call(this) || []).filter(n => n !== 'KHR_parallel_shader_compile'); };
+  }
   // no multisampled render targets at all, including the one three.js makes for glass (transmission)
   Object.defineProperty(T.RenderTarget.prototype, 'samples', { configurable: true, get() { return 0; }, set(v) {} });
   // test switch: ?glass=off turns glass transmission off to see if it is what Chrome trips on
