@@ -70,6 +70,8 @@ main.film-on{animation:filmJitter .16s steps(2) infinite}
 
 <style>.slide[hidden],#rw[hidden]{display:none!important}</style>
 <style>@media(max-width:700px){.slide[data-i="0"] img{width:100%!important;height:62%!important;bottom:auto!important;object-position:50% 35%!important;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}.slide[data-i="0"] img+div{display:none}}</style>
+<style>@media(max-width:700px){.slide[data-i="3"] video{height:56%;bottom:auto!important;object-position:28% 50%!important;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}.slide[data-i="3"] video~div[style*="linear-gradient"]{display:none!important}}</style>
+<style>@media(max-width:700px){.jobs~div[style*="linear-gradient"]{display:none!important}}</style>
 <style>@media(max-width:480px){header>nav{font-size:14px!important}header>nav a{white-space:nowrap;padding:0 10px!important}header>nav a[data-lang]{padding:0 8px!important}}</style>
 <link rel="alternate" hreflang="en" href="https://tomdillmann.net/">
 <link rel="alternate" hreflang="fr" href="https://tomdillmann.net/fr/">
@@ -233,6 +235,16 @@ main.film-on{animation:filmJitter .16s steps(2) infinite}
 </footer>
 </div>
 
+<script>(function(){function fit(){document.querySelectorAll('.slide').forEach(function(s){var j=s.querySelector('.jobs');if(!j)return;
+if(innerWidth>700){j.style.removeProperty('height');j.style.removeProperty('bottom');return}
+var t=s.querySelector('div[style*="max-width: 760px"]');if(!t||!t.offsetHeight)return;
+j.style.setProperty('height','auto','important');j.style.setProperty('bottom',(t.offsetHeight+84+16)+'px','important')});
+var v=document.querySelector('.slide[data-i="3"] video'),vs=v&&v.closest('.slide'),vt=vs&&vs.querySelector('div[style*="max-width: 760px"]');
+if(v){if(innerWidth>700)v.style.removeProperty('height');else if(vt&&vt.offsetHeight)v.style.setProperty('height',Math.max(200,vs.offsetHeight-vt.offsetHeight-84-8)+'px','important')}}
+if(window.ResizeObserver){var ro=new ResizeObserver(function(){fit()});document.querySelectorAll('.slide div[style*="max-width: 760px"]').forEach(function(h){ro.observe(h)})}
+if(document.fonts)document.fonts.ready.then(fit);
+var mo=new MutationObserver(fit);document.querySelectorAll('.slide').forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:['hidden']})});
+addEventListener('resize',fit);addEventListener('load',fit);fit()})();</script>
 <script>document.addEventListener("heroready",function(){document.querySelectorAll("img[loading=lazy]").forEach(function(i){i.loading="eager"})});</script><script>document.addEventListener("heroready",function(){var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))return;setTimeout(function(){["/trophies.html", "/assets/three/three.module.js", "/assets/three/jsm/controls/OrbitControls.js", "/assets/three/jsm/environments/RoomEnvironment.js", "/assets/three/jsm/geometries/RoundedBoxGeometry.js", "/assets/three/jsm/lights/RectAreaLightUniformsLib.js", "/assets/three/jsm/loaders/SVGLoader.js", "/assets/three/jsm/postprocessing/EffectComposer.js", "/assets/three/jsm/postprocessing/OutputPass.js", "/assets/three/jsm/postprocessing/RenderPass.js", "/assets/three/jsm/postprocessing/UnrealBloomPass.js"].forEach(function(u){var l=document.createElement("link");l.rel="prefetch";l.href=u;document.head.appendChild(l)})},2000)});</script>
 <script>
 (function(){
