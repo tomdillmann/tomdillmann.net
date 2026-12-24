@@ -237,11 +237,11 @@ main.film-on{animation:filmJitter .16s steps(2) infinite}
 </div>
 
 <script>(function(){function fit(){document.querySelectorAll('.slide').forEach(function(s){var j=s.querySelector('.jobs');if(!j)return;
-if(innerWidth>700){j.style.removeProperty('height');j.style.removeProperty('bottom');return}
+if(j.__css==null)j.__css=j.style.cssText;if(innerWidth>700){j.style.cssText=j.__css;return}
 var t=s.querySelector('div[style*="max-width: 760px"]');if(!t||!t.offsetHeight)return;
 j.style.setProperty('height','auto','important');j.style.setProperty('bottom',(t.offsetHeight+84+16)+'px','important')});
 var v=document.querySelector('.slide[data-i="3"] video'),vs=v&&v.closest('.slide'),vt=vs&&vs.querySelector('div[style*="max-width: 760px"]');
-if(v){if(innerWidth>700)v.style.removeProperty('height');else if(vt&&vt.offsetHeight)v.style.setProperty('height',Math.max(200,vs.offsetHeight-vt.offsetHeight-84-8)+'px','important')}}
+if(v){if(v.__css==null)v.__css=v.style.cssText;if(innerWidth>700)v.style.cssText=v.__css;else if(vt&&vt.offsetHeight)v.style.setProperty('height',Math.max(200,vs.offsetHeight-vt.offsetHeight-84-8)+'px','important')}}
 if(window.ResizeObserver){var ro=new ResizeObserver(function(){fit()});document.querySelectorAll('.slide div[style*="max-width: 760px"]').forEach(function(h){ro.observe(h)})}
 if(document.fonts)document.fonts.ready.then(fit);
 var mo=new MutationObserver(fit);document.querySelectorAll('.slide').forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:['hidden']})});
