@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tom Dillmann — Mon histoire</title>
+<meta name="description" content="Tom Dillmann, pilote automobile français. Double vainqueur LMP2 des 24 Heures du Mans avec Inter Europol Competition.">
+<meta property="og:title" content="Tom Dillmann — Mon histoire">
+<meta property="og:description" content="Tom Dillmann, pilote automobile français. Double vainqueur LMP2 des 24 Heures du Mans avec Inter Europol Competition.">
+<meta name="theme-color" content="#0D0E10">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D0E10}
+a{color:#F2F2F0;text-decoration:none}a:hover{color:#FFE14D}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #FFD400;outline-offset:3px;border-radius:12px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.jobs .job{flex:1 1 0;transition:flex .45s cubic-bezier(0.32,0.72,0,1)}
+.jobs:hover .job{flex:1 1 0}
+.jobs .job:hover{flex:8 1 0}
+.jobs .job>div{white-space:nowrap}
+.jobs.bw .job img{filter:grayscale(1);transition:filter .45s ease}
+.jobs.bw .job:hover img{filter:none}
+@media (max-width: 700px){
+html,body{overflow-x:hidden}
+header{padding:12px 16px!important;gap:10px!important}
+header>a{font-size:16px!important;min-height:36px!important}
+nav[aria-label="Main"]{width:100%;font-size:13px!important}
+nav[aria-label="Main"] a{flex:1 1 0;justify-content:center;white-space:nowrap;padding:0 8px!important;min-height:38px!important}
+#story{height:calc(100svh - 122px)!important;min-height:560px}
+.slide h1,.slide h2{font-size:clamp(30px,10vw,40px)!important;width:auto!important;height:auto!important;letter-spacing:-0.02em!important}
+.slide h2 br{display:none}
+.slide p{font-size:15px!important;line-height:1.5!important;margin-top:12px!important}
+.slide div[style*="letter-spacing: 0.1em"]:not(.job div){font-size:12px!important}
+.slide div[style*="bottom: 150px"],.slide div[style*="bottom: 104px"][style*="max-width"],.slide div[style*="top: 32px"]{top:auto!important;bottom:84px!important;left:16px!important;right:16px!important;max-width:none!important}
+.jobs{display:grid!important;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;bottom:auto!important;height:62%;gap:3px!important}
+.jobs:not(.bw){grid-template-columns:1fr}
+.slide:has(div[style*="bottom: 104px"][style*="max-width"]) .jobs{height:50%}
+.jobs .job{flex:none!important}
+.jobs .job>div{white-space:normal!important;top:auto!important;bottom:6px!important;left:6px!important;max-width:calc(100% - 12px);padding:4px 7px!important;border-radius:7px!important;font-size:9px!important;z-index:3!important}
+.jobs .job>div span:first-child{font-size:9px!important}
+.jobs .job>div span:last-child{font-size:13px!important}
+.slide div[style*="rgba(13,14,16,0.94) 0%"]{background:linear-gradient(0deg,#0D0E10 0%,#0D0E10 34%,rgba(13,14,16,0.6) 48%,rgba(13,14,16,0) 70%)!important}
+#story>div[style*="bottom: 36px"]{left:16px!important;right:16px!important;bottom:16px!important;gap:12px!important;flex-wrap:nowrap!important}
+#story>div[style*="bottom: 36px"]>div:first-child{flex:1 1 0!important;gap:5px!important}
+.chap{min-height:40px!important}
+.chap span:last-child{display:none!important}
+#prev,#next{width:40px!important;height:40px!important}
+}
+@media (hover: none){.jobs.bw .job img{filter:none}}
+
+.film-rw .film-strip{animation:filmRoll .18s linear infinite}
+.film-rw .film-grain{animation:filmGrain .12s steps(2) infinite}
+.film-rw .film-scratch{animation:filmScratch .35s steps(3) infinite}
+.film-rw .film-scratch-b{animation-duration:.5s;animation-direction:reverse}
+.film-rw .film-flicker{animation:filmFlicker .09s steps(2) infinite}
+.film-rw .film-bars{animation:filmBars .42s linear infinite}
+.film-rw .film-counter{animation:filmJitter .14s steps(2) infinite}
+main.film-on{animation:filmJitter .16s steps(2) infinite}
+@keyframes filmRoll{from{transform:translateY(0)}to{transform:translateY(-48px)}}
+@keyframes filmGrain{0%{transform:translate(0,0)}50%{transform:translate(-3%,2%)}100%{transform:translate(2%,-3%)}}
+@keyframes filmScratch{0%{transform:translateX(0);opacity:.9}33%{transform:translateX(-40px);opacity:.3}66%{transform:translateX(25px);opacity:.7}100%{transform:translateX(0);opacity:0}}
+@keyframes filmFlicker{0%{opacity:1}50%{opacity:.72}100%{opacity:.95}}
+@keyframes filmBars{from{top:110%}to{top:-25%}}
+@keyframes filmJitter{0%{transform:translate(0,0)}50%{transform:translate(-1px,2px)}100%{transform:translate(1px,-1px)}}
+.ptn{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px}.ptn span{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6E7177}.ptn a{display:inline-flex;align-items:center;min-height:44px}.ptn img{display:block;width:auto;opacity:.62;transition:opacity .3s ease}.ptn a:hover img,.ptn a:focus-visible img{opacity:1}@media(max-width:700px){.ptn{gap:4px 18px}.ptn span{flex-basis:100%}}
+</style>
+
+<style>.slide[hidden],#rw[hidden]{display:none!important}</style>
+<style>@media(max-width:480px){header>nav{font-size:14px!important}header>nav a{white-space:nowrap;padding:0 10px!important}header>nav a[data-lang]{padding:0 8px!important}}</style>
+<link rel="alternate" hreflang="en" href="https://tomdillmann.net/">
+<link rel="alternate" hreflang="fr" href="https://tomdillmann.net/fr/">
+</head>
+<body>
+<div style="position: relative; min-height: 100vh; background: #0D0E10; color: #F2F2F0; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 20px clamp(20px, 4vw, 56px)">
+<a href="/fr/" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.02em; text-transform: uppercase; min-height: 44px; display: flex; align-items: center; gap: 10px"><span style="width: 18px; height: 4px; background: #FFD400; display: inline-block"></span>Tom Dillmann</a>
+<nav aria-label="Menu principal" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; font-size: 15px; font-weight: 600; background: rgba(28,28,30,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10)">
+<a href="/fr/" style="display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #FFD400; color: #0D0E10" aria-current="page">Mon histoire</a>
+<a href="/fr/season.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; color: #D4D6D9">Saison 2027</a>
+<a href="/trophies.html?lang=fr&amp;v=6c586331" style="display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; color: #D4D6D9">Trophées</a>
+<a href="/" data-lang="en" hreflang="en" lang="en" aria-label="English version" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; color: #9A9DA3; font-size: 13px; letter-spacing: 0.06em">EN</a>
+</nav>
+</header>
+
+<main id="story" style="position: relative; flex: 0 0 auto; display: flex; flex-direction: column; height: max(640px, min(calc(100vh - 84px), 56.25vw)); ">
+<div class="slide" data-i="4">
+<div style="position: absolute; inset: 0">
+<video preload="auto" data-hero="1" data-src="/assets/f114b7858ad258535f1c8a5ee2ea66f9.mp4" poster="/assets/94d97f4b2f7ded32dc3b7287c9df067c.jpg" muted="" playsinline="" aria-label="Vidéo : l’Oreca n°43 d’Inter Europol remporte la catégorie LMP2 aux 24 Heures du Mans 2026, puis le podium" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; background: #000"></video>
+<div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(13,14,16,0.85) 0%, rgba(13,14,16,0.35) 45%, rgba(13,14,16,0) 75%)"></div>
+<div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(13,14,16,0.92) 0%, rgba(13,14,16,0.25) 45%, rgba(13,14,16,0) 70%)"></div>
+<div style="position: absolute; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); bottom: 150px; max-width: min(460px, 31%)">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #FFD400; letter-spacing: 0.1em">24 HEURES DU MANS · JUIN 2026</div>
+<h1 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 72px; line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; width: 509px">LE DOUBLÉ</h1>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #D4D6D9; max-width: 600px">La deuxième victoire sur l’Oreca n°43 d’Inter Europol, avec Jakub Śmiechowski et Nick Yelloly.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 22px"><button id="rewindBtn" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: #FFD400; color: #0D0E10; font-weight: 600; font-size: 15px"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 6v12L2.5 12zM21 6v12l-8.5-6z"></path></svg>Comment tout a commencé</button></div>
+</div>
+</div>
+</div>
+<div class="slide" data-i="0" hidden>
+<div style="position: absolute; inset: 0">
+<img loading="lazy" decoding="async" src="/assets/6568fd51c1ade7c4c97c5d5bec762832.jpg" alt="Tom enfant avec son père, à la montagne" style="position: absolute; top: 0; right: 0; bottom: 0; width: 64%; height: 100%; object-fit: cover; object-position: center 30%; filter: sepia(0.25)">
+<div style="position: absolute; top: 0; bottom: 0; left: 35%; width: 31%; background: linear-gradient(90deg, #0D0E10 0%, #0D0E10 4%, rgba(13,14,16,0) 100%)"></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(13,14,16,0.94) 0%, rgba(13,14,16,0.2) 60%, rgba(13,14,16,0) 100%)"></div>
+<div style="position: absolute; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); bottom: 150px; max-width: 760px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #FFD400; letter-spacing: 0.1em"><span style="display: inline-block; margin-right: 10px; padding: 2px 8px; background: #F2F2F0; color: #0D0E10; font-size: 12px; letter-spacing: 0.12em">FLASHBACK</span></div>
+<h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(44px, 7vw, 96px); line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase">COMMENT <br>tout a commencé</h2>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #D4D6D9; max-width: 600px">J’ai commencé la compétition très jeune, une évidence pour le fils de Gérard Dillmann, ancien pilote, mécanicien et team manager.</p>
+
+</div>
+</div>
+</div>
+<div class="slide" data-i="1" hidden>
+<div style="position: absolute; inset: 0">
+<div class="jobs bw" style="position: absolute; inset: 0; display: flex; gap: 4px; background: #0D0E10"><div class="job" style="position: relative; overflow: hidden; background: #000; min-width: 0"><img loading="lazy" decoding="async" src="/assets/f85c5deab28ab38454400d2ceb1a4deb.jpg" alt="Tom sur un podium de Formule Renault 2.0" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%"><div style="position: absolute; top: 14px; left: 14px; padding: 5px 9px; border-radius: 9px; background: rgba(13,14,16,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10); font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #FFD400">FORMULE RENAULT 2.0 · LE MANS · 2006</div></div><div class="job" style="position: relative; overflow: hidden; background: #000; min-width: 0"><img loading="lazy" decoding="async" src="/assets/8ec8eb12c3f83caba62d5d97d101dccc.jpg" alt="Tom au volant de la Formule 3 n°10 de HS Technik en 2010" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 44% 58%"><div style="position: absolute; top: 14px; left: 14px; padding: 5px 9px; border-radius: 9px; background: rgba(13,14,16,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10); font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #FFD400">F3 ALLEMANDE · CHAMPION · 2010</div></div><div class="job" style="position: relative; overflow: hidden; background: #000; min-width: 0"><img loading="lazy" decoding="async" src="/assets/46553953019cb5240b30286a5c50c934.jpg" alt="Tom brandit le trophée du vainqueur GP2 sur le podium à Bahreïn, en 2012" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 55%"><div style="position: absolute; top: 14px; left: 14px; padding: 5px 9px; border-radius: 9px; background: rgba(13,14,16,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10); font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #FFD400">GP2 · BAHREÏN · 2012</div></div><div class="job" style="position: relative; overflow: hidden; background: #000; min-width: 0"><img loading="lazy" decoding="async" src="/assets/566cf25f4dd12a9baaaa95637205166e.jpg" alt="Tom et AVF fêtent le titre 2016 en Formule Renault 3.5" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%"><div style="position: absolute; top: 14px; left: 14px; padding: 5px 9px; border-radius: 9px; background: rgba(13,14,16,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10); font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #FFD400">FORMULE RENAULT 3.5 · CHAMPION · 2016</div></div><div class="job" style="position: relative; overflow: hidden; background: #000; min-width: 0"><img loading="lazy" decoding="async" src="/assets/c10728b850c26bde01da20bd2b4e84af.jpg" alt="Tom au volant de la Formule E Venturi à New York" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 70%"><div style="position: absolute; top: 14px; left: 14px; padding: 5px 9px; border-radius: 9px; background: rgba(13,14,16,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10); font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #FFD400">FORMULA E · NEW YORK · 2018</div></div><div class="job" style="position: relative; overflow: hidden; background: #000; min-width: 0"><img loading="lazy" decoding="async" src="/assets/d007301f2cb869cb0a59d11a8f64289c.jpg" alt="Tom au volant de la Formule E NIO à Hong Kong" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 25% 45%"><div style="position: absolute; top: 14px; left: 14px; padding: 5px 9px; border-radius: 9px; background: rgba(13,14,16,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10); font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #FFD400">FORMULA E · HONG KONG · 2019</div></div></div>
+<div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(13,14,16,0.94) 0%, rgba(13,14,16,0.2) 60%, rgba(13,14,16,0) 100%)"></div>
+<div style="position: absolute; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); bottom: 104px; max-width: 760px; pointer-events: none">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #FFD400; letter-spacing: 0.1em"><span style="display: inline-block; margin-right: 10px; padding: 2px 8px; background: #F2F2F0; color: #0D0E10; font-size: 12px; letter-spacing: 0.12em">FLASHBACK</span></div>
+<h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; line-height: 1; letter-spacing: -1.44px; text-transform: uppercase; font-weight: 600">Monoplaces</h2>
+<p style="margin: 20px 0 0; font-size: 16px; line-height: 1.55; color: #D4D6D9; max-width: 600px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">J’ai forgé mon expérience dans les championnats de monoplaces les plus reconnus d’Europe pour gravir les échelons. Deux titres : la Formule 3 allemande en 2010 et la Formule Renault 3.5 en 2016.</p>
+
+</div>
+</div>
+</div>
+<div class="slide" data-i="2" hidden>
+<div style="position: absolute; inset: 0">
+<div class="jobs bw" style="position: absolute; inset: 0; display: flex; gap: 4px; background: #0D0E10"><div class="job" style="position: relative; overflow: hidden; background: #000; min-width: 0"><img loading="lazy" decoding="async" src="/assets/4474e42881490605a23126981dadff17.jpg" alt="Tom sur la plus haute marche du podium LMP2 aux 6 Heures de Shanghai 2015 avec Signatech Alpine" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 56% 35%"><div style="position: absolute; z-index: 3; bottom: 104px; left: 14px; padding: 5px 9px; border-radius: 9px; background: rgba(13,14,16,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10); font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #FFD400">SHANGHAI · 2015</div></div><div class="job" style="position: relative; overflow: hidden; background: #000; min-width: 0"><img loading="lazy" decoding="async" src="/assets/1de081be1bb2390c13a334a7e302ac76.jpg" alt="Tom fête la victoire au Castellet en 2024 avec ses équipiers d’Inter Europol" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%"><div style="position: absolute; z-index: 3; bottom: 104px; left: 14px; padding: 5px 9px; border-radius: 9px; background: rgba(13,14,16,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10); font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #FFD400">LE CASTELLET · 2024</div></div><div class="job" style="position: relative; overflow: hidden; background: #000; min-width: 0"><img loading="lazy" decoding="async" src="/assets/6cc741a4de1da5430180987919b3697e.jpg" alt="Tom et son équipier fêtent la victoire à côté de l’Oreca d’Inter Europol à Mosport, en 2024" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 55%"><div style="position: absolute; z-index: 3; bottom: 104px; left: 14px; padding: 5px 9px; border-radius: 9px; background: rgba(13,14,16,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10); font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #FFD400">MOSPORT · 2024</div></div><div class="job" style="position: relative; overflow: hidden; background: #000; min-width: 0"><img loading="lazy" decoding="async" src="/assets/51d50600f1d587057c71e4fd39416e63.jpg" alt="Tom et l’équipe fêtent le titre IMSA LMP2 2024 au Petit Le Mans" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%"><div style="position: absolute; z-index: 3; bottom: 104px; left: 14px; padding: 5px 9px; border-radius: 9px; background: rgba(13,14,16,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10); font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #FFD400">CHAMPION IMSA · 2024</div></div><div class="job" style="position: relative; overflow: hidden; background: #000; min-width: 0"><img loading="lazy" decoding="async" src="/assets/f439845234aa020275530960ef4575da.jpg" alt="Tom debout sur l’Oreca d’Inter Europol après sa victoire aux 12 Heures de Sebring 2025" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 30%"><div style="position: absolute; z-index: 3; bottom: 104px; left: 14px; padding: 5px 9px; border-radius: 9px; background: rgba(13,14,16,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10); font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #FFD400">12H DE SEBRING · 2025</div></div><div class="job" style="position: relative; overflow: hidden; background: #000; min-width: 0"><img loading="lazy" decoding="async" src="/assets/1e23527d458607b436503999ffd2353d.jpg" alt="Tom, Jakub Śmiechowski et Nick Yelloly fêtent la victoire LMP2 aux 24 Heures du Mans sur l’Oreca n°43 d’Inter Europol" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 44% 30%"><div style="position: absolute; z-index: 3; bottom: 104px; left: 14px; padding: 5px 9px; border-radius: 9px; background: rgba(13,14,16,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10); font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #FFD400">LE MANS · 2026</div></div><div class="job" style="position: relative; overflow: hidden; background: #000; min-width: 0"><img loading="lazy" decoding="async" src="/assets/817cac69f92b770dbec258bfc5e1409b.jpg" alt="Tom et ses équipiers avec leurs trophées de vainqueurs sur le podium de Road America en 2026" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 30%"><div style="position: absolute; z-index: 3; bottom: 104px; left: 14px; padding: 5px 9px; border-radius: 9px; background: rgba(13,14,16,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10); font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #FFD400">ROAD AMERICA · 2026</div></div><div class="job" style="position: relative; overflow: hidden; background: #000; min-width: 0"><img loading="lazy" decoding="async" src="/assets/3a0a79f2fd8ff28621ad5c79c3f066ff.jpg" alt="L’Oreca n°43 d’Inter Europol descend la voie des stands de Spa après sa victoire 2026, avec Tom et ses équipiers à bord" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 50%"><div style="position: absolute; z-index: 3; bottom: 104px; left: 14px; padding: 5px 9px; border-radius: 9px; background: rgba(13,14,16,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10); font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; color: #FFD400">SPA · 2026</div></div></div>
+<div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(13,14,16,0.94) 0%, rgba(13,14,16,0.2) 60%, rgba(13,14,16,0) 100%)"></div>
+<div style="position: absolute; inset: 0 0 auto 0; height: 60%; pointer-events: none; background: linear-gradient(180deg, rgba(13,14,16,0.75) 0%, rgba(13,14,16,0) 100%)"></div>
+<div style="position: absolute; z-index: 2; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); top: 32px; max-width: 760px; pointer-events: none">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #FFD400; letter-spacing: 0.1em"><span style="display: inline-block; margin-right: 10px; padding: 2px 8px; background: #F2F2F0; color: #0D0E10; font-size: 12px; letter-spacing: 0.12em">FLASHBACK</span></div>
+<h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 72px; line-height: 0.95; letter-spacing: -2.16px; text-transform: uppercase">Place à l’endurance</h2>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #D4D6D9; max-width: 600px">Prototypes LMP1, Hypercar et LMP2.</p>
+
+</div>
+</div>
+</div>
+<div class="slide" data-i="3" hidden>
+<div style="position: absolute; inset: 0">
+<video preload="none" data-hero="1" src="/assets/5874505718def5f307f81d002831a0ef.mp4" poster="/assets/c0249f9a787d50046ee3c45ad58c671e.jpg" muted="" loop="" playsinline="" aria-label="Vidéo : Inter Europol Competition remporte la catégorie LMP2 aux 24 Heures du Mans 2025, le public et le podium" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; background: #000"></video>
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,14,16,0.85) 0%, rgba(13,14,16,0.35) 45%, rgba(13,14,16,0) 75%)"></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(13,14,16,0.94) 0%, rgba(13,14,16,0.2) 60%, rgba(13,14,16,0) 100%)"></div>
+
+
+
+<div style="position: absolute; inset: 0 0 auto 0; height: 60%; background: linear-gradient(180deg, rgba(13,14,16,0.75) 0%, rgba(13,14,16,0) 100%)"></div>
+<div style="position: absolute; z-index: 2; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); top: 32px; max-width: 760px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #FFD400; letter-spacing: 0.1em; display: flex; align-items: center"><span style="display: inline-block; margin-right: 10px; padding: 2px 8px; background: #F2F2F0; color: #0D0E10; font-size: 12px; letter-spacing: 0.12em">FLASHBACK</span>LE MANS 2025</div>
+<h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 72px; line-height: 0.95; letter-spacing: -2.16px; text-transform: uppercase; width: 729px; height: 69px">Vainqueur au Mans</h2>
+
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #D4D6D9; max-width: 600px">Victoire en catégorie LMP2 aux 24 Heures du Mans avec Inter Europol Competition, sur l’Oreca 07-Gibson n°43 partagée avec Jakub Śmiechowski et Nick Yelloly.</p>
+
+</div>
+</div>
+</div>
+<div class="slide" data-i="5" hidden>
+<div style="position: absolute; inset: 0">
+<div class="jobs" style="position: absolute; inset: 0; display: flex; gap: 4px; background: #0D0E10"><div class="job" style="position: relative; overflow: hidden; background: #000; min-width: 0"><img loading="lazy" decoding="async" src="/assets/099ff3c2f55e48c3398ddbffed1c285f.jpg" alt="L’Oreca LMP2 n°43 d’Inter Europol Competition en appui sur un vibreur" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 61% 50%"><div style="position: absolute; top: 24px; left: 24px; display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; border-radius: 14px; background: rgba(13,14,16,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10)"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #FFD400">LMP2</span><span style="font-size: 15px; font-weight: 600; color: #F2F2F0">Inter Europol Competition</span></div></div><div class="job" style="position: relative; overflow: hidden; background: #000; min-width: 0"><img loading="lazy" decoding="async" src="/assets/156ec75d205937c42d3f8180b2b5d646.jpg" alt="L’Hypercar Ford Racing en essais avec sa livrée camouflage 2027" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 45%"><div style="position: absolute; top: 24px; left: 24px; display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; border-radius: 14px; background: rgba(13,14,16,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10)"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #FFD400">HYPERCAR · RÉSERVE &amp; ESSAIS</span><span style="font-size: 15px; font-weight: 600; color: #F2F2F0">Ford Racing</span></div></div><div class="job" style="position: relative; overflow: hidden; background: #000; min-width: 0"><img loading="lazy" decoding="async" src="/assets/123f95ba6498cadf582cd044a9eba360.jpg" alt="La Formule E Jaguar TCS Racing I-Type 08, livrée de la saison 2027" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 55%"><div style="position: absolute; top: 24px; left: 24px; display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; border-radius: 14px; background: rgba(13,14,16,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10)"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #FFD400">FORMULE E · ESSAIS &amp; DÉVELOPPEMENT</span><span style="font-size: 15px; font-weight: 600; color: #F2F2F0">Jaguar TCS Racing</span></div></div></div>
+<div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(13,14,16,0.94) 0%, rgba(13,14,16,0.2) 60%, rgba(13,14,16,0) 100%)"></div>
+<div style="position: absolute; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); bottom: 150px; max-width: 760px; pointer-events: none">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #FFD400; letter-spacing: 0.1em">AUJOURD’HUI</div>
+
+
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #D4D6D9; max-width: 600px">En quête de nouvelles victoires et de nouveaux titres en 2027.</p><a href="/fr/season.html" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 22px; padding: 0 22px; border-radius: 999px; background: #FFD400; color: #0D0E10; font-weight: 600; font-size: 15px">Voir la saison 2027<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</div>
+
+<div id="rw" hidden>
+<div aria-live="polite" class="film-rw" style="position: absolute; z-index: 3; inset: 0; overflow: hidden; pointer-events: none">
+<div class="film-grain" style="position: absolute; inset: -20%; background-image: radial-gradient(rgba(255,255,255,0.10) 1px, rgba(0,0,0,0) 1.4px), radial-gradient(rgba(0,0,0,0.25) 1px, rgba(0,0,0,0) 1.6px); background-size: 3px 3px, 5px 5px"></div>
+<div class="film-scratch" style="position: absolute; top: 0; bottom: 0; left: 31%; width: 2px; background: rgba(255,248,225,0.55)"></div>
+<div class="film-scratch film-scratch-b" style="position: absolute; top: 0; bottom: 0; left: 68%; width: 1px; background: rgba(255,248,225,0.4)"></div>
+<div class="film-flicker" style="position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(255,236,190,0.10) 0%, rgba(20,12,4,0.55) 75%, rgba(0,0,0,0.85) 100%)"></div>
+<div class="film-bars" style="position: absolute; left: 0; right: 0; height: 22%; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0) 100%)"></div>
+<div class="film-strip" style="position: absolute; top: -96px; bottom: -96px; left: 0; width: 54px; background: #0A0806; border-right: 2px solid rgba(237,227,200,0.25)"><div style="position: absolute; inset: 0 14px; background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 14px, #EDE3C8 14px, #EDE3C8 34px, rgba(0,0,0,0) 34px, rgba(0,0,0,0) 48px); border-radius: 3px; opacity: 0.85"></div></div>
+<div class="film-strip" style="position: absolute; top: -96px; bottom: -96px; right: 0; width: 54px; background: #0A0806; border-left: 2px solid rgba(237,227,200,0.25)"><div style="position: absolute; inset: 0 14px; background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 14px, #EDE3C8 14px, #EDE3C8 34px, rgba(0,0,0,0) 34px, rgba(0,0,0,0) 48px); border-radius: 3px; opacity: 0.85"></div></div>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+<div class="film-counter" style="display: flex; align-items: center; gap: 18px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 6vw, 88px); font-weight: 700; letter-spacing: -0.02em; color: #F4ECD6; text-shadow: 0 0 24px rgba(0,0,0,0.6)">
+<svg width="88" height="88" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 6v12L2.5 12zM21 6v12l-8.5-6z"></path></svg><span id="rwYear"></span></div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.3em; color: rgba(244,236,214,0.75)">RETOUR EN ARRIÈRE</div>
+</div>
+</div>
+</div>
+<div style="position: absolute; z-index: 2; left: 57px; right: 55px; bottom: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<div style="flex: 1 1 320px; display: flex; gap: 8px">
+<button class="chap" data-go="0" aria-label="Débuts" style="flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; border: 0; background: transparent; display: flex; flex-direction: column; justify-content: center; gap: 8px; text-align: left; color: #9A9DA3; font-size: 13px; font-weight: 500">
+<span style="display: block; height: 3px; width: 100%; background: #3A3D42"></span>
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">Débuts</span>
+</button>
+<button class="chap" data-go="1" aria-label="Monoplaces" style="flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; border: 0; background: transparent; display: flex; flex-direction: column; justify-content: center; gap: 8px; text-align: left; color: #9A9DA3; font-size: 13px; font-weight: 500">
+<span style="display: block; height: 3px; width: 100%; background: #3A3D42"></span>
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">Monoplaces</span>
+</button>
+<button class="chap" data-go="2" aria-label="Endurance" style="flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; border: 0; background: transparent; display: flex; flex-direction: column; justify-content: center; gap: 8px; text-align: left; color: #9A9DA3; font-size: 13px; font-weight: 500">
+<span style="display: block; height: 3px; width: 100%; background: #3A3D42"></span>
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">Endurance</span>
+</button>
+<button class="chap" data-go="3" aria-label="Le Mans 2025" style="flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; border: 0; background: transparent; display: flex; flex-direction: column; justify-content: center; gap: 8px; text-align: left; color: #9A9DA3; font-size: 13px; font-weight: 500">
+<span style="display: block; height: 3px; width: 100%; background: #3A3D42"></span>
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">Le Mans 2025</span>
+</button>
+<button class="chap" data-go="4" aria-label="Le Mans 2026" style="flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; border: 0; background: transparent; display: flex; flex-direction: column; justify-content: center; gap: 8px; text-align: left; color: #9A9DA3; font-size: 13px; font-weight: 500">
+<span style="display: block; height: 3px; width: 100%; background: #3A3D42"></span>
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">Le Mans 2026</span>
+</button>
+<button class="chap" data-go="5" aria-label="Aujourd’hui" style="flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; border: 0; background: transparent; display: flex; flex-direction: column; justify-content: center; gap: 8px; text-align: left; color: #9A9DA3; font-size: 13px; font-weight: 500">
+<span style="display: block; height: 3px; width: 100%; background: #3A3D42"></span>
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">Aujourd’hui</span>
+</button>
+
+</div>
+<div style="display: flex; gap: 8px">
+<button id="prev" aria-label="Diapositive précédente" style="width: 48px; height: 48px; border-radius: 50%; background: rgba(28,28,30,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10); color: #F2F2F0; display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button id="next" aria-label="Diapositive suivante" style="width: 48px; height: 48px; border-radius: 50%; background: rgba(28,28,30,0.62); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.10); color: #F2F2F0; display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+</main>
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin: 0 clamp(20px, 4vw, 56px); padding: 20px 0 32px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 14px; color: #9A9DA3">
+<div style="display: flex; flex-direction: column; gap: 6px"><div class="ptn"><span>Partenaires</span><a href="https://www.bodyfence.net/en/" target="_blank" rel="noopener" aria-label="Bodyfence"><img src="/assets/c07b44068f8466788ebbe193a82984e7.png" alt="Bodyfence, film de protection carrosserie" style="height: 22px"></a><a href="https://hexis-energy.com" target="_blank" rel="noopener" aria-label="Hexis Energy Drink"><img src="/assets/8b4a82bf3878feabba36a28558be9ae1.png" alt="Hexis Energy Drink" style="height: 34px"></a><a href="https://www.stilohelmets.com/" target="_blank" rel="noopener" aria-label="Stilo"><img src="/assets/4b47c95255f332727209eb4636f73b30.png" alt="Casques Stilo" style="height: 26px"></a><a href="https://lorige.com/home" target="_blank" rel="noopener" aria-label="Lorige"><img src="/assets/527e5aefdad1ed8e8758fc3fd19a382f.png" alt="Lorige, more than inspiration" style="height: 20px"></a></div><span>© 2027 Tom Dillmann</span></div>
+<nav aria-label="Réseaux sociaux" style="display: flex; flex-wrap: wrap; gap: 4px 24px">
+<a href="https://www.instagram.com/tomdillmann/" target="_blank" rel="noopener" style="color: #B4B7BC; display: inline-flex; align-items: center; min-height: 44px">Instagram</a>
+<a href="https://x.com/tomdillmann" target="_blank" rel="noopener" style="color: #B4B7BC; display: inline-flex; align-items: center; min-height: 44px">X</a>
+<a href="https://www.facebook.com/tomdillmannofficial" target="_blank" rel="noopener" style="color: #B4B7BC; display: inline-flex; align-items: center; min-height: 44px">Facebook</a>
+<a href="mailto:tom@tomdillmann.net" style="color: #B4B7BC; display: inline-flex; align-items: center; min-height: 44px">tom@tomdillmann.net</a>
+</nav>
+</footer>
+</div>
+
+<script>document.addEventListener("heroready",function(){document.querySelectorAll("img[loading=lazy]").forEach(function(i){i.loading="eager"})});</script><script>document.addEventListener("heroready",function(){var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))return;setTimeout(function(){["/trophies.html", "/assets/three/three.module.js", "/assets/three/jsm/controls/OrbitControls.js", "/assets/three/jsm/environments/RoomEnvironment.js", "/assets/three/jsm/geometries/RoundedBoxGeometry.js", "/assets/three/jsm/lights/RectAreaLightUniformsLib.js", "/assets/three/jsm/loaders/SVGLoader.js", "/assets/three/jsm/postprocessing/EffectComposer.js", "/assets/three/jsm/postprocessing/OutputPass.js", "/assets/three/jsm/postprocessing/RenderPass.js", "/assets/three/jsm/postprocessing/UnrealBloomPass.js"].forEach(function(u){var l=document.createElement("link");l.rel="prefetch";l.href=u;document.head.appendChild(l)})},2000)});</script>
+<script>
+(function(){
+var ACC='#FFD400', years=['Les débuts','2004','2015','2025','2026','2026'];
+var i=4, rw=false, touched=false, auto=null, rwTimer=null;
+var slides=[].slice.call(document.querySelectorAll('.slide')), chaps=[].slice.call(document.querySelectorAll('.chap'));
+var story=document.getElementById('story'), rwEl=document.getElementById('rw'), rwYear=document.getElementById('rwYear');
+var waitTap=null;
+function tryPlay(v){v.muted=true; v.setAttribute('muted',''); v.playsInline=true; var p=v.play(); if(p&&p.catch)p.catch(function(){
+  if(waitTap)return; waitTap=function(){document.removeEventListener('touchend',waitTap,true);document.removeEventListener('click',waitTap,true);waitTap=null;
+    var cur=document.querySelector('.slide:not([hidden]) video'); if(cur){cur.muted=true; var q=cur.play(); if(q&&q.catch)q.catch(function(){});}};
+  document.addEventListener('touchend',waitTap,true);document.addEventListener('click',waitTap,true);});}
+function render(){
+  slides.forEach(function(s){var on=+s.dataset.i===i, v=s.querySelector('video');
+    if(on&&s.hidden){s.hidden=false; if(v){v.muted=true; try{v.currentTime=0}catch(e){} tryPlay(v);}}
+    else if(!on&&!s.hidden){s.hidden=true; if(v)v.pause();}});
+  chaps.forEach(function(c,k){c.style.color=k===i?'#F2F2F0':'#9A9DA3'; c.firstElementChild.style.background=k===i?ACC:(k<i?'#8E9197':'#3A3D42'); if(k===i)c.setAttribute('aria-current','step'); else c.removeAttribute('aria-current');});
+  rwEl.hidden=!rw; rwYear.textContent=years[i];
+  story.className=rw?'film-on':''; story.style.filter=rw?'sepia(0.85) contrast(1.25) brightness(0.78) saturate(0.7)':'none';
+}
+function go(k){clearTimeout(auto); clearInterval(rwTimer); rw=false; touched=true; i=k; render();}
+function rewind(){clearTimeout(auto); clearInterval(rwTimer); var seq=[3,2,1,0], k=0; rw=true; touched=true; i=seq[0]; render();
+  rwTimer=setInterval(function(){k++; if(k>=seq.length){clearInterval(rwTimer); rw=false; i=0; render(); return;} i=seq[k]; render();},620);}
+chaps.forEach(function(c){c.addEventListener('click',function(){go(+c.dataset.go)})});
+document.getElementById('prev').addEventListener('click',function(){go(Math.max(0,i-1))});
+document.getElementById('next').addEventListener('click',function(){go(Math.min(5,i+1))});
+document.getElementById('rewindBtn').addEventListener('click',rewind);
+document.addEventListener('ended',function(e){var v=e.target; if(v&&v.matches&&v.matches('video[data-hero]')&&i===4&&!rw)rewind();},true);
+render();
+var hv=document.querySelector('video[data-hero][data-src]'), started=false, srcSet=false;
+function heroStart(){if(started)return; started=true; if(hv&&i===4){tryPlay(hv);}
+  auto=setTimeout(function(){if(!touched&&i===4&&!rw)rewind();},60000);
+  setTimeout(function(){document.dispatchEvent(new Event('heroready'))},1500);}
+function useSrc(u){if(srcSet)return; srcSet=true; hv.src=u; hv.addEventListener('canplay',heroStart,{once:true}); hv.load();}
+if(hv){var url=hv.getAttribute('data-src');
+  var mob=matchMedia('(pointer:coarse)').matches||(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType||'')));
+  if(mob){useSrc(url); hv.addEventListener('loadeddata',function(){if(!started)heroStart()},{once:true});}
+  var fb=setTimeout(function(){useSrc(url)},7000);
+  if(!mob)try{fetch(url).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(){clearTimeout(fb); useSrc(url);}).catch(function(){clearTimeout(fb);useSrc(url)});}catch(e){useSrc(url)}
+  setTimeout(heroStart,15000);
+} else heroStart();
+})();
+</script>
+</body>
+</html>
